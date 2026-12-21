@@ -10,6 +10,8 @@ import { usePathname, useRouter } from 'next/navigation';
  * point until they cover the screen, shows the destination page's name, swaps
  * the route underneath, then shrinks the tiles away outward from the same point.
  *
+ * Skipped on the mobile layout (< 768px) and for reduced motion.
+ *
  * Plain DOM + GSAP so React never re-renders the tiles. Next's <Link> skips its
  * own navigation when the click is defaultPrevented, so we drive the router.
  */
@@ -53,6 +55,8 @@ export const TileTransition: React.FC = () => {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Desktop/tablet only: below the md breakpoint (mobile navbar layout) pages switch normally.
+    const mobileLayout = window.matchMedia('(max-width: 767px)');
 
     const waitForPath = (target: string, timeoutMs: number) =>
       new Promise<void>((resolve) => {
@@ -154,7 +158,7 @@ export const TileTransition: React.FC = () => {
       const target = normalise(url.pathname);
       // Same page (incl. #hash jumps): leave it to the browser / Next.
       if (target === normalise(window.location.pathname)) return;
-      if (reduceMotion.matches) return;
+      if (reduceMotion.matches || mobileLayout.matches) return;
 
       e.preventDefault();
       if (busy.current) return;
