@@ -63,7 +63,7 @@ export default function ApproachPage() {
         </div>
 
         {/* 5 Stages Vertical Sequence */}
-        <div className="space-y-12 mb-24">
+        <div className="apex-band space-y-12 mb-24">
           {STEPS.map((step) => {
             return (
               <div

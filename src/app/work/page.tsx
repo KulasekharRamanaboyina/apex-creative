@@ -38,7 +38,7 @@ export default function WorkPage() {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
+        <div className="apex-band grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
           {CONCEPT_PROJECTS.map((project) => (
             <div
               key={project.id}
