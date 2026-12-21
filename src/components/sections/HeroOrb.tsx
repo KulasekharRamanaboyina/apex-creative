@@ -85,7 +85,14 @@ export const HeroOrb: React.FC<Props> = ({ play, onHoverLabel, className }) => {
         return geo;
       });
       const backGeo = new THREE.PlaneGeometry(TILE_WORLD_W, TILE_WORLD_H);
-      const backMat = new THREE.MeshBasicMaterial({ color: 0x1b1c1f, side: THREE.BackSide });
+      // Card backs follow the site theme: warm off-white in light, near-black in dark.
+      const backMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide });
+      const applyBackColor = () => {
+        backMat.color.set(document.documentElement.dataset.theme === 'dark' ? 0x1b1c1f : 0xe8e4dc);
+      };
+      applyBackColor();
+      const themeObserver = new MutationObserver(applyBackColor);
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
       // ---------- build sphere ----------
       const orb = new THREE.Group();
@@ -258,6 +265,7 @@ export const HeroOrb: React.FC<Props> = ({ play, onHoverLabel, className }) => {
         cancelAnimationFrame(rafId);
         io.disconnect();
         resizeObserver.disconnect();
+        themeObserver.disconnect();
         el.removeEventListener('pointerdown', onDown);
         el.removeEventListener('pointermove', onMove);
         el.removeEventListener('pointerup', onUp);
