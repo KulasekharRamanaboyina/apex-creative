@@ -126,6 +126,20 @@ export const HeroOrb: React.FC<Props> = ({ play, onHoverLabel, className }) => {
         }
       }
 
+      // ---------- hover pin ----------
+      // Gold pill with the service name, pinned just above the hovered (lifted)
+      // card by a thin line. Plain DOM, positioned each frame from the card's
+      // projected top edge so it rides along as the globe turns.
+      const pin = document.createElement('div');
+      pin.className = 'apex-orb-pin';
+      pin.setAttribute('aria-hidden', 'true');
+      pin.innerHTML =
+        '<span class="apex-orb-pin-pill"><span class="apex-orb-pin-name"></span><span class="apex-orb-pin-arrow">→</span></span><span class="apex-orb-pin-line"></span>';
+      const pinName = pin.querySelector('.apex-orb-pin-name') as HTMLSpanElement;
+      mount.appendChild(pin);
+      let pinTile: TileObj | null = null;
+      const pinAnchor = new THREE.Vector3();
+
       // ---------- sizing ----------
       const resize = () => {
         const w = mount.clientWidth || 1;
@@ -239,6 +253,13 @@ export const HeroOrb: React.FC<Props> = ({ play, onHoverLabel, className }) => {
         if (next !== hovered) {
           hovered = next;
           hoverCb.current?.(hovered ? hovered.label : null);
+          if (hovered) {
+            pinTile = hovered;
+            pinName.textContent = hovered.label;
+            pin.classList.add('is-on');
+          } else {
+            pin.classList.remove('is-on');
+          }
           if (!dragging) el.style.cursor = hovered ? 'pointer' : 'grab';
         }
 
@@ -251,6 +272,15 @@ export const HeroOrb: React.FC<Props> = ({ play, onHoverLabel, className }) => {
           t.mesh.scale.setScalar(1 + t.lift * 0.5);
           t.mat.color.setScalar(t.dim);
           t.mesh.renderOrder = isHover ? 10 : 0;
+        }
+
+        if (pinTile) {
+          // top-centre of the card, in screen pixels
+          pinTile.mesh.updateMatrixWorld();
+          pinAnchor.set(0, TILE_WORLD_H / 2, 0).applyMatrix4(pinTile.mesh.matrixWorld).project(camera);
+          const px = ((pinAnchor.x + 1) / 2) * mount.clientWidth;
+          const py = ((1 - pinAnchor.y) / 2) * mount.clientHeight;
+          pin.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
         }
 
         renderer.render(scene, camera);
@@ -281,6 +311,7 @@ export const HeroOrb: React.FC<Props> = ({ play, onHoverLabel, className }) => {
         tileGeos.forEach((g) => g.dispose());
         backGeo.dispose();
         backMat.dispose();
+        pin.remove();
         tiles.forEach((t) => (t.mat as Material).dispose());
         atlas.dispose();
         renderer.dispose();
