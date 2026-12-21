@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Moon, Sun } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Moon, Sun } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import lightThemeLogo from '@/assets/black-logo.png';
@@ -70,81 +70,126 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const navItems = [
-    { name: 'SERVICES', href: '/services' },
-    { name: 'APPROACH', href: '/approach' },
-    { name: 'ABOUT', href: '/about' },
-    { name: 'INSIGHTS', href: '/insights' }
+    { name: 'Services', href: '/services' },
+    { name: 'Approach', href: '/approach' },
+    { name: 'About', href: '/about' },
+    { name: 'Insights', href: '/insights' }
   ];
+
+  // Dock proximity: items near the cursor magnify, drop slightly and gain a pill.
+  // Written straight to a CSS variable so mouse moves never re-render React.
+  const dockRef = useRef<HTMLElement>(null);
+  const dockFrame = useRef(0);
+
+  const updateDock = (clientX: number | null) => {
+    cancelAnimationFrame(dockFrame.current);
+    dockFrame.current = requestAnimationFrame(() => {
+      const items = dockRef.current?.querySelectorAll<HTMLElement>('[data-dock-item]');
+      items?.forEach((el) => {
+        if (clientX === null) {
+          el.style.setProperty('--p', '0');
+          return;
+        }
+        const r = el.getBoundingClientRect();
+        const d = Math.abs(clientX - (r.left + r.width / 2));
+        const p = Math.max(0, 1 - d / 170);
+        el.style.setProperty('--p', (p * p).toFixed(3));
+      });
+    });
+  };
+
+  useEffect(() => () => cancelAnimationFrame(dockFrame.current), []);
+
+  const themeLabel = `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 md:pointer-events-none md:pt-3 ${
         mobileNavVisible || mobileMenuOpen ? 'translate-y-0' : '-translate-y-full md:translate-y-0'
-      } ${
-        mobileMenuOpen
-          ? 'bg-[#080908] py-2 shadow-sm'
-          : isScrolled
-          ? 'bg-[#f5f3ef]/95 backdrop-blur-md py-2 shadow-sm border-b border-[#080908]/10'
-          : 'bg-transparent py-3'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+      {/* Desktop: inset command-bar dock, centred */}
+      <div
+        className={`apex-dock pointer-events-auto mx-auto hidden w-fit items-center gap-1 rounded-full py-1.5 pl-4 pr-1.5 md:flex lg:gap-2 ${
+          isScrolled ? 'is-scrolled' : ''
+        }`}
+      >
+        <Link href="/" aria-label="APEX CREATIVE home" className="mr-2 inline-flex shrink-0 items-center focus:outline-none lg:mr-3">
+          <Image src={theme === 'light' ? lightThemeLogo : darkThemeLogo} alt="APEX CREATIVE" priority className="h-7 w-auto select-none object-contain" />
+        </Link>
 
-          {/* Logo Brand Touchpoint */}
+        <nav
+          ref={dockRef}
+          aria-label="Primary"
+          className="isolate flex items-center gap-0.5"
+          onMouseMove={(e) => updateDock(e.clientX)}
+          onMouseLeave={() => updateDock(null)}
+        >
+          {navItems.map(({ name, href }) => {
+            const isActive = pathname === href || (href !== '/' && pathname?.startsWith(href));
+            return (
+              <Link
+                key={name}
+                href={href}
+                data-dock-item
+                aria-current={isActive ? 'page' : undefined}
+                className={`apex-dock-item inline-flex h-10 items-center whitespace-nowrap rounded-full px-4 text-[14px] font-medium tracking-[-0.01em] ${isActive ? 'is-active' : ''}`}
+              >
+                {name}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <span aria-hidden="true" className="mx-1 h-5 w-px bg-[color-mix(in_srgb,var(--apex-black)_12%,transparent)]" />
+
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={themeLabel}
+          title={themeLabel}
+          className="navbar-theme-toggle apex-nav-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors"
+        >
+          {theme === 'light'
+            ? <Moon size={16} color="#080908" />
+            : <Sun size={16} color="#f5f3ef" />}
+        </button>
+        <Link
+          href="/contact"
+          className={`apex-nav-link hidden px-2.5 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200 lg:inline ${pathname === '/contact' ? 'is-active' : ''}`}
+        >
+          Contact
+        </Link>
+        <Link
+          href="/contact"
+          className="apex-dock-cta inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full pl-4 pr-1.5 text-[14px] font-semibold tracking-[-0.01em] transition-colors duration-200"
+        >
+          Start a project
+          <span className="apex-dock-cta-arrow inline-flex h-7 w-7 items-center justify-center rounded-full">
+            <ArrowRight size={14} strokeWidth={2.4} aria-hidden="true" />
+          </span>
+        </Link>
+      </div>
+
+      {/* Mobile: logo left, toggles right */}
+      {/* Its background lives here, not on <header>: the dark-theme bg overrides
+          match class substrings at every width and would paint a bar on desktop. */}
+      <div
+        className={`px-5 transition-colors duration-300 sm:px-8 md:hidden ${
+          mobileMenuOpen
+            ? 'bg-[#080908] py-2 shadow-sm'
+            : isScrolled
+            ? 'bg-[#f5f3ef]/95 backdrop-blur-md py-2 shadow-sm border-b border-[#080908]/10'
+            : 'bg-transparent py-3'
+        }`}
+      >
+        <div className="flex items-center justify-between">
           <Link href="/" className="inline-flex items-center group focus:outline-none">
-            <Image src={theme === 'light' ? lightThemeLogo : darkThemeLogo} alt="APEX CREATIVE" priority className="h-10 w-auto select-none object-contain" />
+            <Image src={theme === 'light' ? lightThemeLogo : darkThemeLogo} alt="APEX CREATIVE" priority className="h-9 w-auto select-none object-contain" />
           </Link>
 
-          {/* Desktop Multi-Page Route Links */}
-          <nav className="hidden md:ml-auto md:mr-8 md:flex items-center gap-8">
-            {navItems.map((item) => {
-              const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`text-xs font-heading font-bold uppercase tracking-wider py-1 relative group transition-colors duration-300 ${
-                    isActive ? 'text-[#ffc900]' : 'text-[#080908]/80 hover:text-[#080908]'
-                  }`}
-                >
-                  {item.name}
-                  <span
-                    className={`absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#ffc900] to-[#ffc900] transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                    }`}
-                  />
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop Contact CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-              className={`navbar-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:bg-[#ffc900] hover:text-[#080908] ${theme === 'dark' ? 'border-white/20 text-[#f5f3ef]' : 'border-[#080908]/15 text-[#080908]'}`}
-            >
-              {theme === 'light'
-                ? <Moon size={17} color="#080908" />
-                : <Sun size={17} color="#f5f3ef" />}
-            </button>
-            <Link
-              href="/contact"
-              className="relative inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#080908] text-[#f5f3ef] text-xs font-heading font-bold uppercase tracking-wider shadow-md hover:shadow-xl hover:shadow-[#ffc900]/20 transition-all duration-300 overflow-hidden group"
-            >
-              <span className="relative z-10">
-                Contact APEX
-              </span>
-              <div className="absolute inset-0 bg-gradient-to-r from-[#ffc900] via-[#ffc900] via-[#ffc900] to-[#ffc900] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </Link>
-          </div>
-
           {/* Mobile Menu Animated Toggler Button */}
-          <div className="md:hidden flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={toggleTheme}
