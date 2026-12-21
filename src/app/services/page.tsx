@@ -84,11 +84,11 @@ export default function ServicesOverviewPage() {
 
         {/* Pillars Architecture */}
         <div className="space-y-24 mb-24">
-          {PILLARS.map((pillar) => {
+          {PILLARS.map((pillar, pillarIdx) => {
             const pillarServices = SERVICES_DATA.filter(s => s.category === pillar.id);
 
             return (
-              <div key={pillar.id} id={pillar.id.toLowerCase()} className="space-y-8 scroll-mt-28">
+              <div key={pillar.id} id={pillar.id.toLowerCase()} className={`space-y-8 scroll-mt-28 ${pillarIdx % 2 === 1 ? 'apex-band' : ''}`}>
                 <div className="flex items-center gap-3 pb-4 border-b-2 border-[#080908]/10">
                   <h2 className="text-2xl sm:text-3xl font-heading font-black text-[#080908]">
                     {pillar.name}

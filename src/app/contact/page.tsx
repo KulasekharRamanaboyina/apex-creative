@@ -118,7 +118,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="apex-band grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
           {/* Left Column: Form */}
           <div className="lg:col-span-7 bg-[#f5f3ef] rounded-3xl p-8 sm:p-12 border border-[#080908]/10 shadow-xl">

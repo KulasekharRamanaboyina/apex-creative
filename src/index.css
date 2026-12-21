@@ -393,6 +393,10 @@
   background-color: rgb(8 9 8 / 92%) !important;
 }
 
+:root[data-theme='dark'] [class*="bg-[#080908]/80"].rounded-full {
+  background-color: rgb(245 243 239 / 85%) !important;
+}
+
 :root[data-theme='dark'] [class*="bg-[#f5f3ef]/10"] {
   background-color: rgb(8 9 8 / 10%) !important;
 }
@@ -478,39 +482,100 @@
   border-left-color: #ffc900 !important;
 }
 
-.about-advantage-section {
+/* ---- Alternating full-bleed bands (.apex-band) ----
+   A block marked .apex-band paints a full-width background behind itself and
+   renders in the opposite theme: black band in light theme, cream band in dark
+   theme. Inside it the usual colour classes are re-mapped exactly the way the
+   site's dark theme maps them (light theme), or restored to their literal
+   values (dark theme, beating the global dark overrides by one class). */
+.apex-band {
+  --band-bg: #080908;
   position: relative;
   isolation: isolate;
-  padding-block: 2rem;
+  z-index: 1;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  color: #f5f3ef;
+  --apex-black: #f5f3ef;
+  --apex-white: #080908;
 }
 
-.about-advantage-section::before {
+.apex-band::before {
+  content: '';
   position: absolute;
   z-index: -1;
   inset-block: 0;
   left: 50%;
   width: 100vw;
-  background: #f5f3ef;
-  content: '';
   transform: translateX(-50%);
+  background-color: var(--band-bg);
+  pointer-events: none;
 }
 
-:root[data-theme='dark'] .about-advantage-section [class*="text-[#080908]"] {
+:root[data-theme='dark'] .apex-band {
+  --band-bg: #f5f3ef;
+  color: #080908;
+  --apex-black: #080908;
+  --apex-white: #f5f3ef;
+}
+
+/* Light theme: band is black, so map classes like the dark theme does. */
+:root[data-theme='light'] .apex-band [class~="bg-[#f5f3ef]"] { background-color: #080908 !important; }
+:root[data-theme='light'] .apex-band [class~="bg-[#080908]"] { background-color: #f5f3ef !important; }
+:root[data-theme='light'] .apex-band [class*="bg-[#f5f3ef]/95"],
+:root[data-theme='light'] .apex-band [class*="bg-[#f5f3ef]/98"] { background-color: rgb(8 9 8 / 92%) !important; }
+:root[data-theme='light'] .apex-band [class*="bg-[#f5f3ef]/10"] { background-color: rgb(8 9 8 / 10%) !important; }
+:root[data-theme='light'] .apex-band [class*="bg-[#080908]/5"] { background-color: rgb(245 243 239 / 6%) !important; }
+:root[data-theme='light'] .apex-band [class*="bg-[#080908]/10"] { background-color: rgb(245 243 239 / 10%) !important; }
+:root[data-theme='light'] .apex-band [class*="bg-[#080908]/80"].rounded-full { background-color: rgb(245 243 239 / 85%) !important; }
+:root[data-theme='light'] .apex-band [class*="text-[#080908]"] { color: #f5f3ef !important; -webkit-text-fill-color: #f5f3ef; }
+:root[data-theme='light'] .apex-band [class*="text-[#080908]/40"],
+:root[data-theme='light'] .apex-band [class*="text-[#080908]/50"],
+:root[data-theme='light'] .apex-band [class*="text-[#080908]/55"] { color: rgb(245 243 239 / 55%) !important; -webkit-text-fill-color: rgb(245 243 239 / 55%); }
+:root[data-theme='light'] .apex-band [class*="text-[#080908]/60"],
+:root[data-theme='light'] .apex-band [class*="text-[#080908]/65"],
+:root[data-theme='light'] .apex-band [class*="text-[#080908]/70"],
+:root[data-theme='light'] .apex-band [class*="text-[#080908]/75"],
+:root[data-theme='light'] .apex-band [class*="text-[#080908]/80"] { color: rgb(245 243 239 / 75%) !important; -webkit-text-fill-color: rgb(245 243 239 / 75%); }
+:root[data-theme='light'] .apex-band [class*="text-[#f5f3ef]"] { color: #080908 !important; -webkit-text-fill-color: #080908; }
+:root[data-theme='light'] .apex-band [class*="border-[#080908]"] { border-color: rgb(245 243 239 / 16%) !important; }
+:root[data-theme='light'] .apex-band [class*="border-[#f5f3ef]"] { border-color: rgb(8 9 8 / 20%) !important; }
+
+/* Dark theme: band is cream, so restore the classes' literal colours. */
+:root[data-theme='dark'] .apex-band [class~="bg-[#f5f3ef]"] { background-color: #f5f3ef !important; }
+:root[data-theme='dark'] .apex-band [class~="bg-[#080908]"] { background-color: #080908 !important; }
+:root[data-theme='dark'] .apex-band [class*="bg-[#f5f3ef]/95"] { background-color: rgb(245 243 239 / 95%) !important; }
+:root[data-theme='dark'] .apex-band [class*="bg-[#f5f3ef]/98"] { background-color: rgb(245 243 239 / 98%) !important; }
+:root[data-theme='dark'] .apex-band [class*="bg-[#f5f3ef]/10"] { background-color: rgb(245 243 239 / 10%) !important; }
+:root[data-theme='dark'] .apex-band [class*="bg-[#080908]/80"].rounded-full { background-color: rgb(8 9 8 / 80%) !important; }
+:root[data-theme='dark'] .apex-band [class*="text-[#080908]"] { color: #080908 !important; -webkit-text-fill-color: #080908; }
+:root[data-theme='dark'] .apex-band [class*="text-[#080908]/40"],
+:root[data-theme='dark'] .apex-band [class*="text-[#080908]/50"],
+:root[data-theme='dark'] .apex-band [class*="text-[#080908]/55"] { color: rgb(8 9 8 / 55%) !important; -webkit-text-fill-color: rgb(8 9 8 / 55%); }
+:root[data-theme='dark'] .apex-band [class*="text-[#080908]/60"],
+:root[data-theme='dark'] .apex-band [class*="text-[#080908]/65"],
+:root[data-theme='dark'] .apex-band [class*="text-[#080908]/70"],
+:root[data-theme='dark'] .apex-band [class*="text-[#080908]/75"],
+:root[data-theme='dark'] .apex-band [class*="text-[#080908]/80"] { color: rgb(8 9 8 / 75%) !important; -webkit-text-fill-color: rgb(8 9 8 / 75%); }
+:root[data-theme='dark'] .apex-band [class*="text-[#f5f3ef]"] { color: #f5f3ef !important; -webkit-text-fill-color: #f5f3ef; }
+:root[data-theme='dark'] .apex-band [class*="border-[#080908]"] { border-color: rgb(8 9 8 / 12%) !important; }
+:root[data-theme='dark'] .apex-band [class*="border-[#f5f3ef]"] { border-color: rgb(245 243 239 / 20%) !important; }
+
+/* Both themes: brand-yellow surfaces keep dark text (placed last to win ties). */
+:root[data-theme] .apex-band [class~="bg-[#ffc900]"],
+:root[data-theme] .apex-band [class~="bg-[#ffc900]"] *,
+:root[data-theme] .apex-band .apex-gradient-bg,
+:root[data-theme] .apex-band .apex-gradient-bg *,
+:root[data-theme] .apex-band [class~="hover:bg-[#ffc900]"]:hover,
+:root[data-theme] .apex-band [class~="hover:bg-[#ffc900]"]:hover *,
+:root[data-theme] .apex-band [class*="hover:text-[#080908]"]:hover {
   color: #080908 !important;
-  -webkit-text-fill-color: #080908 !important;
+  -webkit-text-fill-color: #080908;
 }
 
-:root[data-theme='dark'] .about-advantage-section [class~="bg-[#f5f3ef]"] {
-  background-color: #f5f3ef !important;
-}
-
-:root[data-theme='dark'] .about-advantage-section [class*="border-[#080908]"] {
-  border-color: rgb(8 9 8 / 10%) !important;
-}
-
-:root[data-theme='dark'] .about-advantage-section .about-directive-card {
-  border-left-color: #ffc900 !important;
-}
+/* Yellow accents stay yellow on either band colour. */
+:root[data-theme] .apex-band [class~="text-[#ffc900]"] { color: #ffc900 !important; -webkit-text-fill-color: #ffc900; }
+:root[data-theme] .apex-band [class*="hover:text-[#ffc900]"]:hover,
+:root[data-theme] .apex-band .group:hover [class*="group-hover:text-[#ffc900]"] { color: #ffc900 !important; -webkit-text-fill-color: #ffc900; }
 
 :root[data-theme='dark'] .navbar-theme-toggle {
   color: #f5f3ef !important;
@@ -680,4 +745,52 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #ffc900;
+}
+
+/* ---- Tile page transition (TileTransition.tsx) ----
+   Full-screen grid of APEX-black squares that grow from / shrink toward the
+   click point; the destination page's name sits on top while covered. */
+.apex-tile-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 99990; /* above the navbar, below the first-load splash */
+  display: grid;
+  pointer-events: auto; /* swallow clicks mid-transition */
+}
+
+.apex-tile {
+  background-color: #080908;
+  transform: scale(0);
+  will-change: transform;
+}
+
+.apex-tile-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.apex-tile-label-kicker {
+  font-family: var(--font-inter), 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: #ffc900;
+  -webkit-text-fill-color: #ffc900;
+}
+
+.apex-tile-label-name {
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: #f5f3ef;
+  -webkit-text-fill-color: #f5f3ef;
 }

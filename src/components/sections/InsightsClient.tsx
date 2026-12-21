@@ -104,7 +104,8 @@ export const InsightsClient: React.FC<{ posts: Post[] }> = ({ posts }) => {
           </motion.div>
         )}
 
-        {/* Articles Grid */}
+        {/* Articles Grid (full-bleed band; stable wrapper so filtering keeps it) */}
+        <div className="apex-band">
         <AnimatePresence mode="wait">
           <motion.div
             key={selectedCategory}
@@ -162,6 +163,7 @@ export const InsightsClient: React.FC<{ posts: Post[] }> = ({ posts }) => {
             ))}
           </motion.div>
         </AnimatePresence>
+        </div>
 
       </div>
     </div>
