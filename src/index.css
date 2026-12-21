@@ -251,6 +251,25 @@
 .apex-hero-area-orb { grid-area: orb; }
 .apex-hero-area-copy { grid-area: copy; }
 
+/* Phones: the globe is limited by the screen width, so a full-screen hero
+   leaves big empty bands above and below it. Size the hero to its content
+   instead: a square globe box and equal gaps between title, globe and text. */
+@media (max-width: 767px) {
+  .apex-hero-screen {
+    height: auto;
+    min-height: 0;
+  }
+
+  .apex-hero-grid {
+    grid-template-rows: auto auto auto;
+    row-gap: 0.5rem;
+  }
+
+  .apex-hero-area-orb {
+    aspect-ratio: 1 / 1;
+  }
+}
+
 @media (min-width: 1024px) {
   .apex-hero-grid {
     grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
