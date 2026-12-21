@@ -34,7 +34,7 @@ export const LandingHero: React.FC = () => {
 
       {/* Phones: title / globe / copy stacked.  Desktop: title top-left, copy bottom-left, globe fills the right. */}
       <div className="apex-hero-grid relative z-10 mx-auto min-h-0 w-full max-w-7xl flex-1 2xl:max-w-[96rem] px-5 pb-6 sm:px-8 sm:pb-10 lg:gap-x-10 lg:pb-12">
-        <h1 className="apex-hero-area-title self-start pt-8 md:pt-4 font-heading text-[clamp(2.2rem,4.3vw,4.1rem)] font-extrabold leading-[0.95] tracking-[-0.045em] lg:pt-[23svh]">
+        <h1 className="apex-hero-area-title self-start pt-3 md:pt-4 font-heading text-[clamp(2.2rem,4.3vw,4.1rem)] font-extrabold leading-[0.95] tracking-[-0.045em] lg:pt-[23svh]">
           <span className="sr-only">Creative that reaches the apex.</span>
           {['Creative that', 'reaches the'].map((line, i) => (
             <span key={line} aria-hidden="true" className="block overflow-x-visible overflow-y-clip whitespace-nowrap pb-[0.08em]">
