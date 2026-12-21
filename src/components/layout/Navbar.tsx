@@ -156,12 +156,6 @@ export const Navbar: React.FC = () => {
         </button>
         <Link
           href="/contact"
-          className={`apex-nav-link hidden px-2.5 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200 lg:inline ${pathname === '/contact' ? 'is-active' : ''}`}
-        >
-          Contact
-        </Link>
-        <Link
-          href="/contact"
           className="apex-dock-cta inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full pl-4 pr-1.5 text-[14px] font-semibold tracking-[-0.01em] transition-colors duration-200"
         >
           Start a project
