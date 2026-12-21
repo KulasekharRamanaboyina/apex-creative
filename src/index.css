@@ -289,14 +289,6 @@
   -webkit-text-fill-color: #ffc900;
 }
 
-.apex-hero-chip {
-  color: var(--apex-black);
-  background-color: color-mix(in srgb, var(--apex-white) 70%, transparent);
-  border: 1px solid color-mix(in srgb, var(--apex-black) 12%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-
 .apex-footer-backdrop {
   background-image: linear-gradient(135deg, #f5f3ef 0%, #f1eee5 52%, #eee5c9 100%);
 }
@@ -815,4 +807,74 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   line-height: 1;
   color: #f5f3ef;
   -webkit-text-fill-color: #f5f3ef;
+}
+
+/* Hero globe: gold pill with the hovered tile's service name, pinned above
+   the lifted card by a thin line (HeroOrb.tsx positions it every frame). */
+.apex-orb-pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.apex-orb-pin-pill,
+.apex-orb-pin-line {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apex-orb-pin-pill {
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  padding: 0.45rem 0.55rem 0.45rem 0.95rem;
+  border-radius: 9999px;
+  background-color: #ffc900;
+  color: #080908;
+  -webkit-text-fill-color: #080908;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px -10px rgb(8 9 8 / 55%), 0 0 0 1px rgb(8 9 8 / 8%);
+  transform: translate(-50%, 6px) scale(0.92);
+}
+
+.apex-orb-pin-arrow {
+  display: inline-flex;
+  height: 1.35rem;
+  width: 1.35rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #080908;
+  color: #ffc900;
+  -webkit-text-fill-color: #ffc900;
+  font-size: 12px;
+}
+
+.apex-orb-pin-line {
+  bottom: 0;
+  height: 18px;
+  width: 1.5px;
+  background: linear-gradient(to bottom, #ffc900, rgb(255 201 0 / 25%));
+  transform: translateX(-50%) scaleY(0.3);
+  transform-origin: bottom;
+}
+
+.apex-orb-pin.is-on .apex-orb-pin-pill {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.apex-orb-pin.is-on .apex-orb-pin-line {
+  opacity: 1;
+  transform: translateX(-50%) scaleY(1);
 }
