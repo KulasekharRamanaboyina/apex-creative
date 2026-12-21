@@ -54,9 +54,9 @@ float snoise(vec2 v) {
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
 void main() {
-  vec2 uv = gl_FragCoord.xy / u_res;
-  float aspect = u_res.x / u_res.y;
-  vec2 p = vec2(uv.x * aspect, uv.y);
+  // Scale by the shorter side so blobs keep the same size on portrait screens.
+  float unit = min(u_res.x, u_res.y);
+  vec2 p = gl_FragCoord.xy / unit;
   float t = u_time * 0.045;
 
   // Domain-warped noise: large, slowly morphing blobs.
@@ -65,7 +65,7 @@ void main() {
   float blobs = smoothstep(0.42, 1.0, n * 0.5 + 0.5);
 
   // Soft glow drawn toward the pointer.
-  vec2 m = vec2(u_mouse.x * aspect, u_mouse.y);
+  vec2 m = u_mouse * u_res / unit;
   float d = distance(p, m);
   float glow = exp(-d * d * 3.5);
 
@@ -146,7 +146,8 @@ export const HeroShader: React.FC<{ className?: string }> = ({ className }) => {
       gl.uniform3fv(uBg, th.bg);
       gl.uniform3fv(uAccent, th.accent);
       gl.uniform3fv(uAccent2, th.accent2);
-      gl.uniform1f(uStrength, th.strength);
+      // Phones show far more of the field per blob; tone it down a touch.
+      gl.uniform1f(uStrength, th.strength * (window.innerWidth < 768 ? 0.8 : 1));
     };
     applyTheme();
 
@@ -163,7 +164,8 @@ export const HeroShader: React.FC<{ className?: string }> = ({ className }) => {
     resize();
 
     // Pointer, in canvas UV (0..1, y up), eased toward the target.
-    const mouse = { x: 0.68, y: 0.55 };
+    // No hover on phones: rest the glow behind the globe instead.
+    const mouse = window.innerWidth < 768 ? { x: 0.5, y: 0.45 } : { x: 0.68, y: 0.55 };
     const target = { ...mouse };
     const onPointer = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
