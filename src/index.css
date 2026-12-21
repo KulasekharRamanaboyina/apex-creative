@@ -115,6 +115,55 @@
     inset 0 -1px 0 color-mix(in srgb, #000000 30%, transparent);
 }
 
+/* Mobile capsule while the drawer is open: the inverse of the theme, so it
+   contrasts with the drawer (dark glass in light theme, light glass in dark). */
+:root .apex-dock.is-menu-open {
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, #ffffff 9%, transparent) 0%,
+      color-mix(in srgb, #ffffff 2%, transparent) 100%),
+    color-mix(in srgb, #080908 55%, transparent);
+  border-color: color-mix(in srgb, #ffffff 14%, transparent);
+  box-shadow:
+    0 16px 40px -14px rgb(0 0 0 / 60%),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 16%, transparent);
+}
+
+:root .apex-dock.is-menu-open .apex-nav-icon:hover {
+  background-color: rgb(255 255 255 / 10%);
+}
+
+:root[data-theme='dark'] .apex-dock.is-menu-open {
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, #ffffff 40%, transparent) 0%,
+      color-mix(in srgb, #ffffff 10%, transparent) 100%),
+    color-mix(in srgb, #f5f3ef 60%, transparent);
+  border-color: rgb(8 9 8 / 10%);
+  box-shadow:
+    0 14px 36px -14px rgb(8 9 8 / 28%),
+    inset 0 1px 0 rgb(255 255 255 / 70%);
+}
+
+:root[data-theme='dark'] .apex-dock.is-menu-open .apex-nav-icon:hover {
+  background-color: rgb(8 9 8 / 8%);
+}
+
+.apex-mobile-burger {
+  color: var(--apex-black);
+  background-color: color-mix(in srgb, var(--apex-black) 6%, transparent);
+}
+
+.apex-mobile-burger:active {
+  background-color: color-mix(in srgb, var(--apex-black) 12%, transparent);
+}
+
+.apex-mobile-burger.is-open {
+  color: #080908;
+  background-color: #ffc900;
+  box-shadow: 0 6px 16px -6px rgb(255 201 0 / 55%);
+}
+
 .apex-dock-item {
   --p: 0;
   position: relative;

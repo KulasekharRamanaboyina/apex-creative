@@ -171,43 +171,36 @@ export const Navbar: React.FC = () => {
         </Link>
       </div>
 
-      {/* Mobile: logo left, toggles right */}
-      {/* Its background lives here, not on <header>: the dark-theme bg overrides
-          match class substrings at every width and would paint a bar on desktop. */}
-      <div
-        className={`px-5 transition-colors duration-300 sm:px-8 md:hidden ${
-          mobileMenuOpen
-            ? 'bg-[#080908] py-2 shadow-sm'
-            : isScrolled
-            ? 'bg-[#f5f3ef]/95 backdrop-blur-md py-2 shadow-sm border-b border-[#080908]/10'
-            : 'bg-transparent py-3'
-        }`}
-      >
-        <div className="flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center group focus:outline-none">
-            <Image src={theme === 'light' ? lightThemeLogo : darkThemeLogo} alt="APEX CREATIVE" priority className="h-9 w-auto select-none object-contain" />
+      {/* Mobile: inset glass capsule, same material as the desktop dock.
+          While the drawer is open it inverts, to contrast with the drawer (black in
+          light theme; the global dark-theme overrides turn it cream in dark theme). */}
+      <div className="px-3 pt-2 sm:px-6 md:hidden">
+        <div
+          className={`apex-dock flex items-center justify-between rounded-full py-1.5 pl-4 pr-1.5 ${
+            mobileMenuOpen ? 'is-menu-open' : isScrolled ? 'is-scrolled' : ''
+          }`}
+        >
+          <Link href="/" aria-label="APEX CREATIVE home" className="inline-flex items-center focus:outline-none">
+            <Image src={(theme === 'light') !== mobileMenuOpen ? lightThemeLogo : darkThemeLogo} alt="APEX CREATIVE" priority className="h-7 w-auto select-none object-contain" />
           </Link>
 
-          {/* Mobile Menu Animated Toggler Button */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-              title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
-              className={`navbar-theme-toggle inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:bg-[#ffc900] hover:text-[#080908] ${theme === 'dark' ? 'border-white/20 text-[#f5f3ef]' : 'border-[#080908]/15 text-[#080908]'}`}
+              aria-label={themeLabel}
+              title={themeLabel}
+              className="navbar-theme-toggle apex-nav-icon inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors"
             >
               {theme === 'light'
-                ? <Moon size={17} color="#080908" />
-                : <Sun size={17} color="#f5f3ef" />}
+                ? <Moon size={17} color={mobileMenuOpen ? '#f5f3ef' : '#080908'} />
+                : <Sun size={17} color={mobileMenuOpen ? '#080908' : '#f5f3ef'} />}
             </button>
             <motion.button
               whileTap={{ scale: 0.92 }}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`relative w-11 h-11 rounded-2xl flex flex-col items-center justify-center transition-all duration-300 border focus:outline-none ${
-                mobileMenuOpen
-                  ? 'bg-[#ffc900] border-[#ffc900] text-[#080908] shadow-lg shadow-[#ffc900]/25'
-                  : 'bg-[#080908]/5 border-[#080908]/15 text-[#080908] hover:bg-[#080908] hover:text-[#f5f3ef]'
+              className={`apex-mobile-burger relative flex h-10 w-10 flex-col items-center justify-center rounded-full transition-all duration-300 focus:outline-none ${
+                mobileMenuOpen ? 'is-open' : ''
               }`}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
@@ -218,9 +211,7 @@ export const Navbar: React.FC = () => {
                 <motion.span
                   animate={mobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className={`w-5 h-[2px] rounded-full block transform-origin-center ${
-                  mobileMenuOpen ? 'bg-[#080908]' : 'bg-current'
-                  }`}
+                  className="block h-[2px] w-5 rounded-full bg-current"
                 />
 
                 {/* Middle Line */}
@@ -234,9 +225,7 @@ export const Navbar: React.FC = () => {
                 <motion.span
                   animate={mobileMenuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className={`w-5 h-[2px] rounded-full block transform-origin-center ${
-                  mobileMenuOpen ? 'bg-[#080908]' : 'bg-current'
-                  }`}
+                  className="block h-[2px] w-5 rounded-full bg-current"
                 />
               </div>
             </motion.button>
