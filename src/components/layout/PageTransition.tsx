@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RollingTextPreloader } from './RollingTextPreloader';
+import { markPreloaderDone } from '@/lib/preloader';
 
 export const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname();
@@ -12,7 +13,10 @@ export const PageTransition: React.FC<{ children: React.ReactNode }> = ({ childr
 
   // Initial splash: plays on every full page load / reload (~1.5s).
   // RollingTextPreloader calls this when its GSAP timeline completes.
-  const finishSplash = () => setIsLoading(false);
+  const finishSplash = () => {
+    setIsLoading(false);
+    markPreloaderDone();
+  };
 
   // Top Page Route Progress Bar on Navigation
   useEffect(() => {

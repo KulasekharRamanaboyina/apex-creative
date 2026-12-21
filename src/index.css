@@ -39,6 +39,193 @@
   font-size: clamp(3.25rem, min(11.4vw, 14svh), 10.5rem);
 }
 
+/* ---- Navbar (sentence-case links + solid pill, theme-aware via --apex-* vars) ---- */
+.apex-nav-link {
+  color: color-mix(in srgb, var(--apex-black) 62%, transparent);
+  -webkit-text-fill-color: currentColor;
+}
+
+.apex-nav-link:hover,
+.apex-nav-link.is-active {
+  color: var(--apex-black);
+}
+
+.apex-nav-icon:hover {
+  background-color: color-mix(in srgb, var(--apex-black) 8%, transparent);
+}
+
+.apex-nav-cta {
+  background-color: var(--apex-black);
+  color: var(--apex-white);
+  -webkit-text-fill-color: currentColor;
+}
+
+.apex-nav-cta:hover {
+  background-color: #ffc900;
+  color: #080908;
+}
+
+/* ---- Command-bar dock (desktop) ----
+   Inset floating capsule. Each dock item gets --p (0..1) from the cursor's
+   proximity in Navbar.tsx: it drives magnification, a small drop and a pill. */
+/* Frosted glass: low-opacity tint + heavy blur, a light sheen gradient,
+   a bright top rim and a faint inner edge so it reads as a pane of glass. */
+.apex-dock {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, #ffffff 22%, transparent) 0%,
+      color-mix(in srgb, #ffffff 4%, transparent) 100%),
+    color-mix(in srgb, var(--apex-white) 38%, transparent);
+  border: 1px solid color-mix(in srgb, #ffffff 45%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+  box-shadow:
+    0 14px 36px -14px rgb(8 9 8 / 28%),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 70%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--apex-black) 6%, transparent);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+:root[data-theme='dark'] .apex-dock {
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, #ffffff 9%, transparent) 0%,
+      color-mix(in srgb, #ffffff 2%, transparent) 100%),
+    color-mix(in srgb, #080908 40%, transparent);
+  border-color: color-mix(in srgb, #ffffff 14%, transparent);
+  box-shadow:
+    0 16px 40px -14px rgb(0 0 0 / 60%),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 16%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000000 30%, transparent);
+}
+
+.apex-dock.is-scrolled {
+  box-shadow:
+    0 18px 42px -16px rgb(8 9 8 / 38%),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 70%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--apex-black) 6%, transparent);
+}
+
+:root[data-theme='dark'] .apex-dock.is-scrolled {
+  box-shadow:
+    0 18px 44px -14px rgb(0 0 0 / 70%),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 16%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, #000000 30%, transparent);
+}
+
+.apex-dock-item {
+  --p: 0;
+  position: relative;
+  color: color-mix(in srgb, var(--apex-black) 62%, transparent);
+  -webkit-text-fill-color: currentColor;
+  transform: translateY(calc(var(--p) * 3px)) scale(calc(1 + var(--p) * 0.12));
+  margin-inline: calc(var(--p) * 5px);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.apex-dock-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--apex-black) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--apex-black) 10%, transparent);
+  opacity: var(--p);
+  transition: opacity 0.18s ease;
+}
+
+.apex-dock-item:hover,
+.apex-dock-item:focus-visible {
+  color: var(--apex-black);
+}
+
+.apex-dock-item.is-active {
+  color: var(--apex-white);
+}
+
+.apex-dock-item.is-active::before {
+  opacity: 1;
+  background-color: var(--apex-black);
+  border-color: transparent;
+  box-shadow: 0 4px 12px -4px rgb(8 9 8 / 35%);
+}
+
+.apex-dock-cta {
+  background-color: #ffc900;
+  color: #080908;
+  -webkit-text-fill-color: #080908;
+  box-shadow: 0 6px 16px -6px rgb(255 201 0 / 55%);
+}
+
+.apex-dock-cta:hover {
+  background-color: #ffd633;
+}
+
+.apex-dock-cta-arrow {
+  background-color: #080908;
+  color: #ffc900;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apex-dock-cta:hover .apex-dock-cta-arrow {
+  transform: translateX(2px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-dock-item {
+    transform: none;
+    margin-inline: 0;
+  }
+}
+
+/* ---- Orb gallery landing hero ---- */
+/* Exactly one screen tall on load. svh = height with the mobile browser bars
+   showing, so nothing is hidden behind them. Very short screens may scroll. */
+.apex-hero-screen {
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+}
+
+.apex-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'title' 'orb' 'copy';
+}
+
+.apex-hero-area-title { grid-area: title; }
+.apex-hero-area-orb { grid-area: orb; }
+.apex-hero-area-copy { grid-area: copy; }
+
+@media (min-width: 1024px) {
+  .apex-hero-grid {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: 'title orb' 'copy orb';
+  }
+}
+.apex-serif-accent {
+  font-family: var(--font-serif-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #ffc900;
+  -webkit-text-fill-color: #ffc900;
+}
+
+.apex-hero-chip {
+  color: var(--apex-black);
+  background-color: color-mix(in srgb, var(--apex-white) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--apex-black) 12%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
 .apex-footer-backdrop {
   background-image: linear-gradient(135deg, #f5f3ef 0%, #f1eee5 52%, #eee5c9 100%);
 }
@@ -185,18 +372,23 @@
 
 :root[data-theme='dark'] .apex-gradient-bg {
   color: #080908 !important;
+  -webkit-text-fill-color: #080908;
 }
 
 :root[data-theme='dark'] .apex-gradient-bg * {
   color: #080908 !important;
+  -webkit-text-fill-color: #080908;
 }
 
-:root[data-theme='dark'] [class*="bg-[#ffc900]"] {
+/* Dark text on solid brand-yellow surfaces (and on hover-yellow surfaces while hovered).
+   Match the exact class token: a substring match also caught `selection:bg-[#ffc900]`
+   on <body>, which forced every element's colour dark and hid currentColor icons. */
+:root[data-theme='dark'] [class~="bg-[#ffc900]"],
+:root[data-theme='dark'] [class~="bg-[#ffc900]"] *,
+:root[data-theme='dark'] [class~="hover:bg-[#ffc900]"]:hover,
+:root[data-theme='dark'] [class~="hover:bg-[#ffc900]"]:hover * {
   color: #080908 !important;
-}
-
-:root[data-theme='dark'] [class*="bg-[#ffc900]"] * {
-  color: #080908 !important;
+  -webkit-text-fill-color: #080908;
 }
 
 :root[data-theme='dark'] [class*="hover:text-[#080908]"]:hover {
