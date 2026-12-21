@@ -34,7 +34,7 @@ export const LandingHero: React.FC = () => {
 
       {/* Phones: title / globe / copy stacked.  Desktop: title top-left, copy bottom-left, globe fills the right. */}
       <div className="apex-hero-grid relative z-10 mx-auto min-h-0 w-full max-w-7xl flex-1 2xl:max-w-[96rem] px-5 pb-6 sm:px-8 sm:pb-10 lg:gap-x-10 lg:pb-12">
-        <h1 className="apex-hero-area-title self-start pt-4 font-heading text-[clamp(2.2rem,4.3vw,4.1rem)] font-extrabold leading-[0.95] tracking-[-0.045em] lg:pt-[23svh]">
+        <h1 className="apex-hero-area-title self-start pt-10 md:pt-4 font-heading text-[clamp(2.2rem,4.3vw,4.1rem)] font-extrabold leading-[0.95] tracking-[-0.045em] lg:pt-[23svh]">
           <span className="sr-only">Creative that reaches the apex.</span>
           {['Creative that', 'reaches the'].map((line, i) => (
             <span key={line} aria-hidden="true" className="block overflow-x-visible overflow-y-clip whitespace-nowrap pb-[0.08em]">
@@ -53,13 +53,13 @@ export const LandingHero: React.FC = () => {
 
         {/* ---------- Globe ---------- */}
         <div className="apex-hero-area-orb relative -mx-5 flex min-h-[160px] flex-col items-center pt-3 sm:mx-0 lg:pt-4">
-          {/* hint / hovered tile name */}
+          {/* hint / hovered tile name (not on phones) */}
           <motion.div
             variants={fadeUp}
             custom={1.1}
             initial="hidden"
             animate={state}
-            className="apex-hero-chip pointer-events-none relative z-10 flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-xs font-medium sm:h-9"
+            className="apex-hero-chip pointer-events-none relative z-10 hidden h-8 md:flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-xs font-medium sm:h-9"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5 opacity-60" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5v-2a1.5 1.5 0 0 1 3 0V12m0-1v-.5a1.5 1.5 0 0 1 3 0V12m0 0v-.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-5-2.7L4.2 15.6a1.6 1.6 0 0 1 2.6-1.8L8 15" />

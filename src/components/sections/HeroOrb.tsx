@@ -137,8 +137,12 @@ export const HeroOrb: React.FC<Props> = ({ play, onHoverLabel, className }) => {
         const vFov = (camera.fov * Math.PI) / 180;
         const distV = fit / Math.tan(vFov / 2);
         const distH = fit / (Math.tan(vFov / 2) * camera.aspect);
-        // portrait boxes (phones): let the sphere use the height and run slightly past the sides
-        camera.position.z = camera.aspect < 1 ? Math.max(distV, distH * 0.85) : Math.max(distV, distH);
+        // Phones (< 768px): keep the whole sphere inside the screen width, with room
+        // for a tapped tile's hover lift (LIFT 0.45 ≈ 0.19 R) at the left/right edges.
+        // Larger portrait boxes (tablets): let it use the height and run slightly past the sides.
+        const phone = window.innerWidth < 768;
+        const sideFit = phone ? 1.1 : camera.aspect < 1 ? 0.85 : 1;
+        camera.position.z = Math.max(distV, distH * sideFit);
         camera.updateProjectionMatrix();
       };
       resize();
