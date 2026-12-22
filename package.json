@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "predev": "node scripts/ensure-wasm-swc.mjs",
+    "dev": "next dev --webpack",
+    "prebuild:local": "node scripts/ensure-wasm-swc.mjs",
+    "build:local": "next build --webpack",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -26,6 +29,8 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@img/sharp-wasm32": "^0.35.6",
+    "@next/swc-wasm-nodejs": "^16.5.3",
     "@tailwindcss/postcss": "^4.0.7",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^22.13.4",
