@@ -4,6 +4,7 @@ import { HomeCapabilities } from '@/components/sections/HomeCapabilities';
 import { HomeMethodology } from '@/components/sections/HomeMethodology';
 import { BrandGradientDivider } from '@/components/brand/BrandGradientDivider';
 import { constructMetadata } from '@/lib/seo/metadata';
+import { PinnedPanels } from '@/components/layout/PinnedPanels';
 
 export const metadata = constructMetadata({
   title: 'APEX CREATIVE — Ideas · Visuals · Impact',
@@ -13,11 +14,13 @@ export const metadata = constructMetadata({
 export default function HomePage() {
   return (
     <div className="bg-[#f5f3ef] text-[#080908]">
+    <PinnedPanels>
 
       {/* 01 — ATTRACTIVE LANDING HERO */}
-      <LandingHero />
-
-      <BrandGradientDivider height="h-[2px]" animated={true} />
+      <div>
+        <LandingHero />
+        <BrandGradientDivider height="h-[2px]" animated={true} />
+      </div>
 
       {/* 02 — WHAT APEX IS (BUSINESS POSITIONING STATEMENT) */}
       <section className="py-20 sm:py-28 bg-[#080908] text-[#f5f3ef] relative overflow-hidden">
@@ -159,6 +162,7 @@ export default function HomePage() {
         </div>
       </section>
 
+    </PinnedPanels>
     </div>
   );
 }
