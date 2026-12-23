@@ -74,7 +74,7 @@ export default function ApproachPage() {
         </div>
 
         {/* 5 Stages Vertical Sequence */}
-        <div className="apex-band mb-24">
+        <div className="mb-24">
           <ApproachShowcase steps={STEPS} />
         </div>
 
