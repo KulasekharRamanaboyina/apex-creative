@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/'],
     },
-    sitemap: 'https://apexcreative.co.in/sitemap.xml',
+    sitemap: 'https://apexcreative.online/sitemap.xml',
   };
 }

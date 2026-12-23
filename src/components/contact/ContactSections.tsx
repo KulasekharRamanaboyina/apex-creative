@@ -5,6 +5,7 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Check, Copy } from 'lucide-react';
 import { SERVICE_PILLARS } from '@/lib/services/data';
+import { submitEnquiry } from '@/lib/contact/submit';
 
 const EASE = [0.76, 0, 0.24, 1] as const;
 const MAX_WORDS = 150;
@@ -130,6 +131,8 @@ const Blank: React.FC<
 
 export const ContactForm: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
+  const [honeypot, setHoneypot] = useState('');
   const [form, setForm] = useState({ name: '', email: '', company: '', message: '' });
   const [interests, setInterests] = useState<string[]>([]);
 
@@ -150,8 +153,18 @@ export const ContactForm: React.FC = () => {
     setForm({ ...form, message: words.length <= MAX_WORDS ? e.target.value : words.slice(0, MAX_WORDS).join(' ') });
   };
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === 'sending') return;
+    setStatus('sending');
+    try {
+      await submitEnquiry({ ...form, interests, website: honeypot });
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
+      return;
+    }
+    setStatus('idle');
     setSubmitted(true);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ['#ffc900', '#080908', '#f5f3ef'] });
@@ -161,6 +174,7 @@ export const ContactForm: React.FC = () => {
   const reset = () => {
     setForm({ name: '', email: '', company: '', message: '' });
     setInterests([]);
+    setStatus('idle');
     setSubmitted(false);
   };
 
@@ -256,12 +270,44 @@ export const ContactForm: React.FC = () => {
                     />
                   </div>
 
+                  {/* Spam trap: hidden from people, often filled in by bots. */}
+                  <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label>
+                      Website
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </label>
+                  </div>
+
                   <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-                    <button type="submit" className="ab-btn ab-btn-gold min-h-14 cursor-pointer px-10 text-base">
-                      Send enquiry
+                    <button
+                      type="submit"
+                      disabled={status === 'sending'}
+                      className="ab-btn ab-btn-gold min-h-14 cursor-pointer px-10 text-base disabled:cursor-wait disabled:opacity-70"
+                    >
+                      {status === 'sending' ? 'Sending…' : 'Send enquiry'}
                     </button>
                     <p className="text-sm text-[var(--ab-muted)]">Everything you share stays confidential.</p>
                   </div>
+
+                  {status === 'error' && (
+                    <p role="alert" className="mt-6 max-w-xl border-l-[3px] border-[var(--ab-gold)] pl-4 text-base leading-relaxed">
+                      Your enquiry didn&apos;t send. Check your connection and try again, or email us at{' '}
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}`}
+                        className="font-semibold underline decoration-[var(--ab-gold)] decoration-2 underline-offset-4"
+                      >
+                        {CONTACT_EMAIL}
+                      </a>
+                      .
+                    </p>
+                  )}
                 </motion.form>
               ) : (
                 <motion.div
