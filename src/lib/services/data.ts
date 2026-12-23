@@ -10,6 +10,51 @@ export interface ServiceDetail {
   whyItMatters: string;
 }
 
+/**
+ * The four core services we sell. Each entry in SERVICES_DATA is something
+ * included in one of these, not a service of its own.
+ */
+export const SERVICE_PILLARS: {
+  id: ServiceDetail['category'];
+  name: string;
+  short: string;
+  summary: string;
+  intro: string;
+}[] = [
+  {
+    id: 'BRAND',
+    name: 'Brand strategy & identity',
+    short: 'Brand',
+    summary: 'Positioning, identity systems and the rules that keep them consistent.',
+    intro:
+      'We work out what makes you different and who it matters to, then turn that into an identity system with guidelines your team can actually follow.',
+  },
+  {
+    id: 'CREATIVE',
+    name: 'Creative & content',
+    short: 'Creative',
+    summary: 'Design, content, photography, video and motion that carry the brand.',
+    intro:
+      'Everything people see and watch: campaign design, articles, product shoots, edits and motion, all made to the same standard and in the same voice.',
+  },
+  {
+    id: 'DIGITAL',
+    name: 'Websites & systems',
+    short: 'Websites',
+    summary: 'Websites, landing pages, online stores, CRM, ERP and dashboards.',
+    intro:
+      'Websites, landing pages and online stores that load fast and convert, plus the CRM, ERP and dashboards behind them, designed, built and connected in-house.',
+  },
+  {
+    id: 'GROWTH',
+    name: 'Growth marketing',
+    short: 'Growth',
+    summary: 'Paid, organic and lifecycle channels, measured and improved over time.',
+    intro:
+      'Search, social, paid media and email run as one plan, with reporting that shows what each channel brings in and where the next budget should go.',
+  },
+];
+
 export const SERVICES_DATA: ServiceDetail[] = [
   // 1. BRANDING
   {
@@ -235,6 +280,34 @@ export const SERVICES_DATA: ServiceDetail[] = [
     whyItMatters: 'Your website is your global flagship digital headquarters; exceptional design converts visitors into clients.'
   },
 
+  // LANDING PAGES
+  {
+    slug: 'landing-pages',
+    title: 'Landing Pages',
+    category: 'DIGITAL',
+    shortDescription: 'Focused campaign and product pages built to turn ad and email traffic into sign-ups and sales.',
+    heroStatement: 'One page, one offer, one action: landing pages designed and built to convert the traffic you already pay for.',
+    capabilities: [
+      'Campaign & Product Launch Landing Pages',
+      'Conversion-Focused Copy Structure & Layout',
+      'Lead Capture Forms & CRM Hand-off',
+      'A/B Testing Variants & Experiment Setup',
+      'Fast-Loading, Mobile-First Builds'
+    ],
+    deliverables: [
+      'Designed & Built Landing Page (Desktop & Mobile)',
+      'Form, Pixel & Analytics Event Setup',
+      'A/B Test Variant Ready to Launch',
+      'Editable Page Template for Future Campaigns'
+    ],
+    process: [
+      { step: '01', name: 'Offer & Audience', desc: 'Defining the single action the page exists for and who it is speaking to.' },
+      { step: '02', name: 'Design & Copy', desc: 'Structuring headline, proof and call to action so the page reads in seconds.' },
+      { step: '03', name: 'Build & Test', desc: 'Shipping a fast page with tracking in place, then testing variants against each other.' }
+    ],
+    whyItMatters: 'Sending paid traffic to a generic homepage wastes budget; a focused page gives every visitor one clear next step.'
+  },
+
   // 9. E-COMMERCE
   {
     slug: 'ecommerce',
@@ -261,6 +334,90 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { step: '03', name: 'Launch & CRO', desc: 'Optimizing page speed, testing payment gateways, and tracking conversion funnels.' }
     ],
     whyItMatters: 'E-commerce success hinges on combining luxury visual presentation with instant, frictionless purchasing.'
+  },
+
+  // CRM SYSTEMS
+  {
+    slug: 'crm-systems',
+    title: 'CRM Systems',
+    category: 'DIGITAL',
+    shortDescription: 'CRM setup, custom pipelines and integrations so every lead and customer lives in one place.',
+    heroStatement: 'A CRM your team actually uses: pipelines that match how you sell, connected to your website, ads and email.',
+    capabilities: [
+      'CRM Selection, Setup & Data Migration',
+      'Custom Sales Pipelines, Stages & Fields',
+      'Website, Form & Ad Lead Integrations',
+      'Automated Follow-ups, Tasks & Notifications',
+      'Custom CRM Dashboards & Reporting'
+    ],
+    deliverables: [
+      'Configured CRM with Your Pipelines & Fields',
+      'Migrated Contact & Deal Records',
+      'Connected Lead Sources & Automations',
+      'Team Training Session & Usage Guide'
+    ],
+    process: [
+      { step: '01', name: 'Sales Process Mapping', desc: 'Documenting how leads arrive, who owns them and what moves a deal forward.' },
+      { step: '02', name: 'Build & Integrate', desc: 'Configuring the CRM and connecting it to your site, forms, ads and inbox.' },
+      { step: '03', name: 'Launch & Adoption', desc: 'Migrating data, training the team and refining the setup after real use.' }
+    ],
+    whyItMatters: 'Leads lost in inboxes and spreadsheets are revenue lost; one shared system makes every opportunity visible.'
+  },
+
+  // ERP SYSTEMS
+  {
+    slug: 'erp-systems',
+    title: 'ERP Systems',
+    category: 'DIGITAL',
+    shortDescription: 'ERP implementation and custom modules connecting inventory, orders, finance and operations.',
+    heroStatement: 'Run operations from one system: inventory, orders, purchasing and finance connected instead of scattered across tools.',
+    capabilities: [
+      'ERP Planning, Selection & Implementation',
+      'Inventory, Order & Purchasing Workflows',
+      'Custom Modules, Forms & Approval Flows',
+      'E-Commerce, CRM & Accounting Integrations',
+      'Operational Dashboards & Role-Based Access'
+    ],
+    deliverables: [
+      'Configured ERP Covering Agreed Modules',
+      'Migrated Product, Customer & Supplier Data',
+      'Integrations with Store, CRM & Accounting',
+      'Process Documentation & Team Training'
+    ],
+    process: [
+      { step: '01', name: 'Operations Audit', desc: 'Mapping current workflows, tools and hand-offs to find what the ERP must cover.' },
+      { step: '02', name: 'Configure & Extend', desc: 'Setting up core modules and building custom pieces where off-the-shelf falls short.' },
+      { step: '03', name: 'Migrate & Go Live', desc: 'Moving data across, running both systems in parallel, then switching over with support.' }
+    ],
+    whyItMatters: 'When stock, orders and finance live in separate tools, every decision waits on manual reconciliation.'
+  },
+
+  // DASHBOARDS
+  {
+    slug: 'dashboards',
+    title: 'Dashboards',
+    category: 'DIGITAL',
+    shortDescription: 'Custom business dashboards that bring sales, marketing and operations data into one clear view.',
+    heroStatement: 'See how the business is doing at a glance: live dashboards built around the numbers your team actually decides on.',
+    capabilities: [
+      'KPI Definition & Metric Mapping',
+      'Data Connections to CRM, ERP, Store & Ad Platforms',
+      'Custom Web Dashboards & Admin Panels',
+      'Role-Based Views for Leadership & Teams',
+      'Automated Alerts & Scheduled Reports'
+    ],
+    deliverables: [
+      'Live Dashboard Connected to Your Data Sources',
+      'Defined Metric Glossary',
+      'Role-Based Access Setup',
+      'Team Walkthrough & Handover'
+    ],
+    process: [
+      { step: '01', name: 'Decide What Matters', desc: 'Agreeing the questions the dashboard must answer and the metrics behind them.' },
+      { step: '02', name: 'Connect the Data', desc: 'Linking your CRM, ERP, store and marketing tools into one reliable source.' },
+      { step: '03', name: 'Design & Launch', desc: 'Building clear, fast views for each team, then refining them after real use.' }
+    ],
+    whyItMatters: 'When numbers live in five different tools, decisions wait on spreadsheets; one dashboard puts the answer in front of you.'
   },
 
   // 10. VIDEO EDITING

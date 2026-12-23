@@ -1,29 +1,45 @@
 import Link from 'next/link';
+import { PageHero } from '@/components/layout/PageHero';
+
+const LINKS = [
+  { href: '/services', label: 'Services' },
+  { href: '/approach', label: 'Approach' },
+  { href: '/about', label: 'About' },
+  { href: '/insights', label: 'Insights' },
+];
 
 export default function NotFoundPage() {
   return (
-    <div className="bg-[#f5f3ef] text-[#080908] min-h-[80vh] flex items-center justify-center pt-32 pb-24 text-center">
-      <div className="max-w-xl mx-auto px-4 space-y-6">
-        <h1 className="text-6xl font-heading font-black text-[#080908]">404</h1>
-
-        <h2 className="text-2xl font-heading font-bold uppercase tracking-tight text-[#080908]">
-          PAGE NOT <span className="apex-gradient-text">FOUND</span>
-        </h2>
-
-        <p className="text-sm text-[#080908]/70 font-sans leading-relaxed">
-          The route you requested does not exist or has been relocated within our site architecture.
-        </p>
-
-        <div>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#080908] text-[#f5f3ef] text-xs font-heading font-bold uppercase tracking-wider hover:bg-[#ffc900] hover:text-[#080908] transition-colors"
-          >
-            <span>← Return to Homepage</span>
-          </Link>
-        </div>
-      </div>
+    <div className="apex-page">
+      <PageHero
+        lines={['Page not', 'found.']}
+        intro="The page you're looking for doesn't exist or has moved. Try one of these instead."
+        actions={
+          <>
+            <Link href="/" className="ab-btn ab-btn-gold">
+              Back to home
+            </Link>
+            <Link href="/contact" className="ab-btn ab-btn-ghost">
+              Contact us
+            </Link>
+          </>
+        }
+      >
+        <nav aria-label="Popular pages" className="mt-14 border-t border-[var(--ab-line)] sm:mt-16">
+          <ul className="grid grid-cols-2 lg:grid-cols-4">
+            {LINKS.map((l, i) => (
+              <li key={l.href} className={`border-b border-[var(--ab-line)] lg:border-b-0 ${i % 2 ? 'border-l' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
+                <Link
+                  href={l.href}
+                  className={`block py-6 ${i === 0 ? '' : i === 2 ? 'lg:pl-6' : 'pl-4 lg:pl-6'} font-heading text-2xl font-black tracking-tight transition-colors hover:text-[var(--ab-hi)] sm:text-3xl`}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHero>
     </div>
   );
 }
-

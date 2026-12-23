@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { SERVICES_DATA, getServiceBySlug } from '@/lib/services/data';
+import { ArrowUpRight } from 'lucide-react';
+import { SERVICES_DATA, SERVICE_PILLARS, getServiceBySlug } from '@/lib/services/data';
 import { constructMetadata } from '@/lib/seo/metadata';
+import { ServiceDetailHero, ServiceProcess } from '@/components/services/ServicesSections';
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -22,11 +24,20 @@ export async function generateMetadata({ params }: ServicePageProps) {
   }
 
   return constructMetadata({
-    title: `${service.title} Services | APEX CREATIVE`,
+    title: service.title,
     description: service.shortDescription,
-    canonicalUrl: `/services/${service.slug}`
+    canonicalUrl: `/services/${service.slug}`,
   });
 }
+
+const shortTitle = (title: string) => title.replace(/\s*\(.*\)$/, '');
+
+/** Lowercase for use mid-sentence, keeping acronyms like SEO, CRM, ERP. */
+const inSentence = (title: string) =>
+  shortTitle(title)
+    .split(' ')
+    .map((w) => (w.length > 1 && /^[A-Z0-9&]+$/.test(w) ? w : w.toLowerCase()))
+    .join(' ');
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const resolvedParams = await params;
@@ -36,127 +47,167 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     notFound();
   }
 
-  const relatedServices = SERVICES_DATA.filter(
-    s => s.category === service.category && s.slug !== service.slug
-  ).slice(0, 3);
+  const pillar = SERVICE_PILLARS.find((p) => p.id === service.category) ?? SERVICE_PILLARS[0];
+  const related = SERVICES_DATA.filter((s) => s.category === service.category && s.slug !== service.slug);
+  const otherPillars = SERVICE_PILLARS.filter((p) => p.id !== service.category);
+
+  // Browse order follows the Services page: by service, then as listed.
+  const ordered = SERVICE_PILLARS.flatMap((p) => SERVICES_DATA.filter((s) => s.category === p.id));
+  const next = ordered[(ordered.findIndex((s) => s.slug === service.slug) + 1) % ordered.length];
+
 
   return (
-    <div className="bg-[#f5f3ef] text-[#080908] pt-32 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="apex-page">
+      <ServiceDetailHero title={shortTitle(service.title)} statement={service.heroStatement} pillar={pillar} />
 
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs font-mono text-[#080908]/50 mb-8">
-          <Link href="/services" className="hover:text-[#ffc900]">SERVICES</Link>
-          <span>/</span>
-          <span className="text-[#ffc900] font-bold uppercase">{service.category}</span>
-          <span>/</span>
-          <span className="text-[#080908] font-bold">{service.title}</span>
-        </div>
-
-        {/* Hero */}
-        <div className="max-w-4xl mb-20">
-          <h1 className="text-4xl sm:text-6xl font-heading font-black tracking-tight uppercase leading-[0.95] mb-6">
-            {service.title.split(' ')[0]} <span className="apex-gradient-text">{service.title.split(' ').slice(1).join(' ') || 'CAPABILITY'}</span>
-          </h1>
-          <p className="text-xl sm:text-2xl text-[#080908]/80 font-sans font-medium leading-relaxed mb-8">
-            "{service.heroStatement}"
-          </p>
-          <div className="p-6 rounded-2xl bg-[#080908]/5 border border-[#080908]/10 text-xs font-sans text-[#080908]/80 leading-relaxed">
-            <strong className="font-heading font-bold text-[#080908] block mb-1">Capability Scope Overview</strong>
-            {service.shortDescription}
-          </div>
-        </div>
-
-        {/* Grid: Capabilities & Deliverables */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
-          {/* Capabilities */}
-          <div className="lg:col-span-7 bg-[#f5f3ef] rounded-3xl p-8 sm:p-10 border border-[#080908]/10 shadow-lg space-y-6">
-            <h2 className="text-2xl font-heading font-black text-[#080908] pb-4 border-b border-[#080908]/10">
-              Core Capabilities
-            </h2>
-            <div className="space-y-4">
-              {service.capabilities.map((cap, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 rounded-2xl bg-[#080908]/5 border border-[#080908]/10">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ffc900] shrink-0 mt-2" />
-                  <span className="text-xs sm:text-sm font-heading font-bold text-[#080908]">{cap}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Deliverables */}
-          <div className="lg:col-span-5 bg-[#080908] text-[#f5f3ef] rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between space-y-6">
-            <div>
-              <h2 className="text-2xl font-heading font-black text-[#f5f3ef] pb-4 border-b border-white/10 mb-6">
-                Engineered Deliverables
-              </h2>
-              <div className="space-y-3">
-                {service.deliverables.map((del, i) => (
-                  <div key={i} className="p-3.5 rounded-xl bg-[#f5f3ef]/[0.05] border border-white/10 text-xs font-mono text-[#f5f3ef]/90">
-                    {del}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#f5f3ef]/[0.06] border border-white/10 text-[11px] font-mono text-[#f5f3ef]/70">
-              <strong className="text-[#ffc900] block mb-1">Why It Matters:</strong>
+      {/* Why it matters + how scoping works (no fixed package) */}
+      <section className="ab-paper py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+          <div>
+            <h2 className="text-sm font-semibold text-[var(--ab-muted)]">Why it matters</h2>
+            <p className="mt-4 font-heading text-[clamp(2rem,4vw,3.5rem)] font-black leading-[1.04] tracking-[-0.035em]">
               {service.whyItMatters}
-            </div>
+            </p>
+          </div>
+          <div className="border-t-2 border-[var(--ab-fg)] pt-6 lg:pb-2">
+            <p className="text-lg leading-relaxed">{service.shortDescription}</p>
+            <p className="mt-4 text-lg leading-relaxed text-[var(--ab-muted)]">
+              There&apos;s no fixed package. We shape the work around your goals, timeline and budget, and it can
+              grow as you do.
+            </p>
+            <Link href="/contact" className="ab-btn ab-btn-ghost mt-8">
+              Tell us what you need
+            </Link>
           </div>
         </div>
+      </section>
 
-        {/* Execution Process */}
-        <div className="mb-24">
-          <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#080908] mb-8 text-center">
-            EXECUTION <span className="apex-gradient-text">PROCESS</span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {service.process.map((prc) => (
-              <div key={prc.step} className="p-8 rounded-3xl bg-[#f5f3ef] border border-[#080908]/10 shadow-lg space-y-3">
-                <span className="text-3xl font-heading font-black text-[#ffc900]">{prc.step}</span>
-                <h3 className="text-lg font-heading font-bold text-[#080908]">{prc.name}</h3>
-                <p className="text-xs text-[#080908]/70 font-sans leading-relaxed">{prc.desc}</p>
-              </div>
-            ))}
+      {/* Process */}
+      <section id="process" className="ab-inverse scroll-mt-16 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <h2 className="max-w-2xl font-heading text-[clamp(2.25rem,5vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.04em]">
+              How we run it
+            </h2>
+            <Link
+              href="/approach"
+              className="-my-2.5 w-fit py-2.5 text-base font-semibold underline decoration-[var(--ab-gold)] decoration-2 underline-offset-4 hover:text-[var(--ab-hi)]"
+            >
+              See our full process
+            </Link>
           </div>
+          <ServiceProcess steps={service.process} />
         </div>
+      </section>
 
-        {/* Related Services */}
-        {relatedServices.length > 0 && (
-          <div className="mb-24 pt-12 border-t border-[#080908]/10">
-            <h3 className="text-xl font-heading font-bold text-[#080908] mb-6">Related Pillar Capabilities</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedServices.map((rel) => (
-                <div key={rel.slug} className="p-6 rounded-2xl bg-[#f5f3ef] border border-[#080908]/10 shadow-sm flex flex-col justify-between">
-                  <div>
-                    <h4 className="text-base font-heading font-bold text-[#080908] mb-2">{rel.title}</h4>
-                    <p className="text-xs text-[#080908]/70 line-clamp-2">{rel.shortDescription}</p>
-                  </div>
-                  <Link href={`/services/${rel.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#ffc900] hover:text-[#ffc900] transition-colors">
-                    <span>View Capability</span>
+      {/* More in this service */}
+      {related.length > 0 && (
+        <section className="ab-paper py-24 sm:py-28">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <h2 className="border-b-2 border-[var(--ab-fg)] pb-5 font-heading text-[clamp(1.75rem,3.4vw,2.75rem)] font-black uppercase leading-[0.95] tracking-[-0.035em]">
+              Also in {pillar.name}
+            </h2>
+            <ul className="grid sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+              {related.map((rel) => (
+                <li key={rel.slug} className="border-b border-[var(--ab-line)]">
+                  <Link
+                    href={`/services/${rel.slug}`}
+                    className="group relative flex h-full items-start justify-between gap-4 py-6 outline-none focus-visible:ring-2 focus-visible:ring-[var(--ab-gold)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--ab-bg)]"
+                  >
+                    <span
+                      aria-hidden
+                      className="absolute bottom-[-1px] left-0 h-[2px] w-0 bg-[var(--ab-gold)] transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:w-full"
+                    />
+                    <span className="min-w-0">
+                      <span className="block font-heading text-xl font-black tracking-tight sm:text-2xl">
+                        {shortTitle(rel.title)}
+                      </span>
+                      <span className="mt-2 block text-base leading-relaxed text-[var(--ab-muted)]">
+                        {rel.shortDescription}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden
+                      className="mt-1 size-5 shrink-0 opacity-30 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100 sm:size-6"
+                      strokeWidth={2.25}
+                    />
                   </Link>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        )}
+        </section>
+      )}
 
-        {/* CTA */}
-        <div className="text-center bg-[#080908] text-[#f5f3ef] p-12 rounded-3xl space-y-6">
-          <h3 className="text-3xl font-heading font-black">DISCUSS YOUR {service.title.toUpperCase()} BRIEF</h3>
-          <p className="text-sm text-[#f5f3ef]/70 max-w-xl mx-auto">
-            Partner with APEX Creative to engineer your {service.title.toLowerCase()} strategy.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full apex-gradient-bg text-[#f5f3ef] font-heading font-bold text-xs uppercase tracking-wider hover:scale-105 transition-transform"
-          >
-            <span>Initiate Project Brief</span>
-          </Link>
+      {/* The other three services */}
+      <section className="ab-inverse py-24 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <h2 className="max-w-2xl font-heading text-[clamp(2.25rem,5vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.04em]">
+              Works well with
+            </h2>
+            <p className="max-w-md text-lg leading-relaxed text-[var(--ab-muted)]">
+              The same team runs all four services, so adding one later doesn&apos;t mean briefing someone new.
+            </p>
+          </div>
+          <ul className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-[var(--ab-line)] md:grid-cols-3">
+            {otherPillars.map((p) => (
+              <li key={p.id} className="bg-[var(--ab-bg)]">
+                <Link
+                  href={`/services#${p.id.toLowerCase()}`}
+                  className="group flex h-full flex-col justify-between gap-10 p-8 outline-none transition-colors hover:bg-[var(--ab-fg)] hover:text-[var(--ab-bg)] focus-visible:bg-[var(--ab-fg)] focus-visible:text-[var(--ab-bg)] sm:p-10"
+                >
+                  <span>
+                    <span className="block font-heading text-2xl font-black tracking-tight sm:text-3xl">{p.name}</span>
+                    <span className="mt-3 block text-base leading-relaxed text-[var(--ab-muted)] transition-colors group-hover:text-[var(--ab-bg)] group-focus-visible:text-[var(--ab-bg)]">
+                      {p.summary}
+                    </span>
+                  </span>
+                  <ArrowUpRight aria-hidden className="size-7 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={2.25} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
+      </section>
 
-      </div>
+      {/* Next service */}
+      <section className="ab-paper">
+        <Link
+          href={`/services/${next.slug}`}
+          className="group block border-t border-[var(--ab-line)] outline-none focus-visible:bg-[var(--ab-fg)] focus-visible:text-[var(--ab-bg)]"
+        >
+          <span className="mx-auto flex max-w-7xl items-end justify-between gap-8 px-5 py-16 sm:px-8 sm:py-24">
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold text-[var(--ab-muted)]">Next up</span>
+              <span className="mt-3 block font-heading text-[clamp(2.5rem,7vw,6.5rem)] font-black uppercase leading-[0.9] tracking-[-0.045em] transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-x-4">
+                {shortTitle(next.title)}
+              </span>
+            </span>
+            <span className="grid size-16 shrink-0 place-items-center rounded-full border-2 border-[var(--ab-fg)] transition-colors duration-500 group-hover:border-[var(--ab-gold)] group-hover:bg-[var(--ab-gold)] group-hover:text-[#080908] sm:size-24">
+              <ArrowUpRight aria-hidden className="size-7 rotate-45 sm:size-10" strokeWidth={2.25} />
+            </span>
+          </span>
+        </Link>
+      </section>
+
+      {/* Call to action */}
+      <section className="ab-gold py-24 sm:py-28">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="max-w-3xl font-heading text-[clamp(2.5rem,6vw,5.5rem)] font-black uppercase leading-[0.9] tracking-[-0.045em]">
+            Have a project in mind?
+          </h2>
+          <div className="flex flex-col items-start gap-5">
+            <p className="max-w-sm text-lg leading-relaxed">
+              Tell us what you need from {inSentence(service.title)} and we&apos;ll come back with next
+              steps.
+            </p>
+            <Link href="/contact" className="ab-btn ab-btn-ink">
+              Start a project
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

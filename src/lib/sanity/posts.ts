@@ -208,7 +208,7 @@ Structuring content into interconnected topic clusters allows search algorithms 
     publishedAt: '2026-08-14',
     updatedAt: '2026-08-16',
     readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1542744094-3a3172720189?auto=format&fit=crop&w=1200&q=80',
+    image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=80',
     tags: ['Creative Direction', 'Brand Psychology', 'Visual Craft', 'Conversion'],
     content: `
 # The Psychology of High-Converting Creative Direction

@@ -36,19 +36,13 @@ export const LandingHero: React.FC = () => {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#080908_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.03]" />
 
       {/* Phones: title / globe / copy stacked.  Desktop: title top-left, copy bottom-left, globe fills the right. */}
-      <div className="apex-hero-grid relative z-10 mx-auto min-h-0 w-full max-w-7xl flex-1 2xl:max-w-[96rem] px-5 pb-6 sm:px-8 sm:pb-10 lg:gap-x-10 lg:pb-12">
-        <h1 className="apex-hero-area-title self-start pt-3 md:pt-4 font-heading text-[clamp(2.2rem,4.3vw,4.1rem)] font-extrabold leading-[0.95] tracking-[-0.045em] lg:pt-[23svh]">
-          <span className="sr-only">Creative that reaches the apex.</span>
-          {['Creative that', 'reaches the'].map((line, i) => (
-            <span key={line} aria-hidden="true" className="block overflow-x-visible overflow-y-clip whitespace-nowrap pb-[0.08em]">
+      <div className="apex-page apex-hero-grid relative z-10 mx-auto min-h-0 w-full max-w-7xl flex-1 2xl:max-w-[96rem] px-5 pb-6 sm:px-8 sm:pb-10 lg:gap-x-10 lg:pb-12">
+        <h1 className="ab-clear apex-hero-area-title self-start pt-3 font-heading text-[clamp(2.25rem,3.7vw,4.5rem)] font-black uppercase leading-[0.88] tracking-[-0.045em] md:pt-4 lg:pt-[16svh]">
+          <span className="sr-only">Make your brand impossible to ignore.</span>
+          {['Make your', 'brand', 'impossible', 'to ignore.'].map((line, i) => (
+            <span key={line} aria-hidden="true" className="block overflow-x-visible overflow-y-clip whitespace-nowrap pb-[0.06em]">
               <motion.span variants={lineUp} custom={i} initial="hidden" animate={state} className="block">
                 {line}
-                {i === 1 && (
-                  <>
-                    {' '}
-                    <span className="apex-serif-accent">apex.</span>
-                  </>
-                )}
               </motion.span>
             </span>
           ))}
@@ -67,13 +61,13 @@ export const LandingHero: React.FC = () => {
         </div>
 
         {/* ---------- Supporting copy + CTAs ---------- */}
-        <div className="apex-hero-area-copy flex flex-col items-start self-end md:pt-3 lg:pt-0 lg:pb-[7svh]">
+        <div className="ab-clear apex-hero-area-copy flex flex-col items-start self-end md:pt-3 lg:pt-0 lg:pb-[7svh]">
           <motion.p
             variants={fadeUp}
             custom={0.7}
             initial="hidden"
             animate={state}
-            className="max-w-sm text-sm leading-relaxed text-[#080908]/70 sm:text-base"
+            className="max-w-md text-base leading-relaxed text-[var(--ab-muted)] sm:text-lg"
           >
             Strategy, visual craft, 3D direction and digital growth, brought together under one roof.
           </motion.p>
@@ -85,19 +79,12 @@ export const LandingHero: React.FC = () => {
             animate={state}
             className="mt-4 grid w-full grid-cols-2 gap-3 sm:mt-6 sm:flex sm:w-auto sm:flex-wrap"
           >
-            <Link
-              href="/services"
-              className="apex-gradient-bg inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] font-semibold shadow-lg shadow-[#ffc900]/25 transition-transform duration-300 hover:-translate-y-0.5 sm:px-6 sm:py-3"
-            >
+            <Link href="/services" className="ab-btn ab-btn-gold whitespace-nowrap px-4 sm:px-6">
               <span className="sm:hidden">Our services</span>
               <span className="hidden sm:inline">Explore our services</span>
             </Link>
-            <Link
-              href="/contact"
-              className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#080908]/20 px-4 py-2.5 text-[13px] font-semibold sm:px-6 sm:py-3 text-[#080908] transition-colors duration-300 hover:border-[#ffc900] hover:bg-[#ffc900] hover:text-[#080908]"
-            >
+            <Link href="/contact" className="ab-btn ab-btn-ghost whitespace-nowrap px-4 sm:px-6">
               Start a project
-              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
           </motion.div>
 
@@ -106,7 +93,7 @@ export const LandingHero: React.FC = () => {
             custom={0.9}
             initial="hidden"
             animate={state}
-            className="mt-5 hidden text-[11px] font-medium uppercase tracking-[0.18em] text-[#080908]/50 sm:block"
+            className="mt-6 hidden text-sm font-medium text-[var(--ab-muted)] sm:block"
           >
             Branding · Design · 3D &amp; Motion · Web · SEO
           </motion.p>
