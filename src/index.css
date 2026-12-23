@@ -878,3 +878,32 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   opacity: 1;
   transform: translateX(-50%) scaleY(1);
 }
+
+/* ---- Approach service showcase (.apex-showcase) ----
+   Rows invert on hover. Colours live in variables (not literal colour
+   classes) so the global theme overrides above can't catch hover states. */
+.apex-showcase {
+  --sc-bg: #f5f3ef;
+  --sc-fg: #080908;
+  --sc-muted: rgb(8 9 8 / 60%);
+  --sc-line: rgb(8 9 8 / 12%);
+  --sc-hover-bg: #080908;
+  --sc-hover-fg: #f5f3ef;
+  --sc-accent: #ffc900;
+}
+
+/* Dark theme sets an inherited -webkit-text-fill-color on the page wrapper,
+   which would pin the cards' text to cream; follow `color` instead. */
+.apex-showcase,
+.apex-showcase * {
+  -webkit-text-fill-color: currentColor;
+}
+
+:root[data-theme='dark'] .apex-showcase {
+  --sc-bg: #080908;
+  --sc-fg: #f5f3ef;
+  --sc-muted: rgb(245 243 239 / 60%);
+  --sc-line: rgb(245 243 239 / 14%);
+  --sc-hover-bg: #f5f3ef;
+  --sc-hover-fg: #080908;
+}
