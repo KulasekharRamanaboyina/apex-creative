@@ -84,7 +84,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
       name: 'APEX CREATIVE',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://apexcreative.agency/brand/logo/apex-logo-primary.png'
+        url: 'https://apexcreative.online/brand/logo/apex-logo-primary.png'
       }
     }
   };

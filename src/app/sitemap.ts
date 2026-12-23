@@ -5,7 +5,7 @@ import { INITIAL_POSTS } from '@/lib/sanity/posts';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://apexcreative.co.in';
+  const baseUrl = 'https://apexcreative.online';
 
   const staticRoutes = [
     '',
