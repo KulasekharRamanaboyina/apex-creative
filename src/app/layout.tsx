@@ -30,7 +30,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'APEX CREATIVE — IDEAS · VISUALS · IMPACT',
+  title: 'APEX CREATIVE — Ideas · Visuals · Impact',
   description: 'Official website of APEX CREATIVE. A new, ambitious creative design and digital marketing agency built to combine strategy, craft, and digital growth.',
   icons: {
     icon: apexLogo.src,

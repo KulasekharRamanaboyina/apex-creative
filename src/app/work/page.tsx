@@ -1,121 +1,95 @@
 import Link from 'next/link';
 import { CONCEPT_PROJECTS } from '@/lib/work/data';
 import { constructMetadata } from '@/lib/seo/metadata';
+import { PageHero } from '@/components/layout/PageHero';
+import { crop } from '@/lib/insights/format';
 
 export const metadata = constructMetadata({
-  title: 'Work & Creative Lab — APEX Self-Initiated Concepts',
-  description: 'Explore APEX Creative Lab explorations, self-initiated brand concepts, and 3D motion experiments. All work is clearly labeled as concept explorations.'
+  title: 'Work',
+  description:
+    'Self-initiated concepts from APEX Creative: brand identity, digital experience and creative direction explorations, each clearly labelled as a concept.',
+  canonicalUrl: '/work',
 });
 
 export default function WorkPage() {
   return (
-    <div className="bg-[#f5f3ef] text-[#080908] pt-32 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="apex-page">
+      <PageHero
+        lines={['Studio', 'concepts.']}
+        intro="We're a new studio, so instead of client logos we're sharing self-initiated concepts: the thinking and craft we bring to real briefs. Every project on this page is a concept, not client work."
+        actions={
+          <>
+            <Link href="/contact" className="ab-btn ab-btn-gold">
+              Start a project
+            </Link>
+            <Link href="/services" className="ab-btn ab-btn-ghost">
+              See services
+            </Link>
+          </>
+        }
+      />
 
-        {/* Header */}
-        <div className="max-w-4xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080908]/5 text-xs font-mono font-bold uppercase tracking-widest text-[#ffc900] mb-4">
-            <span>Creative Lab Explorations</span>
-          </div>
-          <h1 className="text-4xl sm:text-6xl font-heading font-black tracking-tight uppercase leading-[0.95] mb-6">
-            WORK & <span className="apex-gradient-text">EXPERIMENTS</span>
-          </h1>
-          <p className="text-lg text-[#080908]/75 font-sans leading-relaxed">
-            As a new studio, we present our self-initiated lab explorations to demonstrate our strategic thinking, visual design quality, and technical capabilities.
-          </p>
-        </div>
-
-        {/* Mandatory Transparency Notice Box */}
-        <div className="p-6 rounded-2xl bg-[#080908] text-[#f5f3ef] mb-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-white/10 shadow-xl">
-          <div className="flex items-center gap-3">
-            <p className="text-xs font-mono leading-relaxed text-[#f5f3ef]/80">
-              <strong className="text-[#f5f3ef] uppercase font-bold">Governance Integrity Protocol:</strong> All projects below are self-initiated APEX Creative Lab concepts. They demonstrate what we can create for our future partners.
-            </p>
-          </div>
-          <span className="px-3 py-1 rounded-full bg-[#f5f3ef]/10 text-[10px] font-mono text-[#f5f3ef]/70 whitespace-nowrap shrink-0">
-            100% Truth Standard
-          </span>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="apex-band grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
-          {CONCEPT_PROJECTS.map((project) => (
-            <div
+      <section className="ab-paper py-24 sm:py-32">
+        <ul className="mx-auto flex max-w-7xl flex-col gap-24 px-5 sm:gap-32 sm:px-8">
+          {CONCEPT_PROJECTS.map((project, i) => (
+            <li
               key={project.id}
-              className="bg-[#f5f3ef] rounded-3xl overflow-hidden border border-[#080908]/10 shadow-lg hover:shadow-2xl transition-all duration-500 flex flex-col justify-between group"
+              className="group grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
             >
-              {/* Image Container */}
-              <div className="relative h-72 sm:h-80 w-full overflow-hidden bg-[#080908]">
+              <div className={`relative aspect-[4/3] overflow-hidden bg-[var(--ab-line)] ${i % 2 ? 'lg:order-last' : ''}`}>
                 <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
+                  src={crop(project.image, 1200, 900)}
+                  srcSet={`${crop(project.image, 800, 600)} 800w, ${crop(project.image, 1200, 900)} 1200w, ${crop(project.image, 1600, 1200)} 1600w`}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  alt=""
+                  loading={i === 0 ? undefined : 'lazy'}
+                  className="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-[1.04]"
                 />
-
-                {/* Badge Overlay */}
-                <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                  <span className="px-3 py-1.5 rounded-full bg-[#ffc900] text-[#080908] text-[11px] font-mono font-bold uppercase shadow-md">
-                    {project.badge}
-                  </span>
-                  <span className="px-3 py-1 rounded-full bg-[#080908]/80 backdrop-blur-md text-[#f5f3ef] text-[10px] font-mono font-bold">
-                    {project.category}
-                  </span>
-                </div>
               </div>
 
-              {/* Text Info */}
-              <div className="p-8 flex flex-col justify-between flex-grow space-y-6">
-                <div>
-                  <h2 className="text-2xl font-heading font-black text-[#080908] group-hover:text-[#ffc900] transition-colors flex items-center justify-between mb-2">
-                    <span>{project.title}</span>
-                  </h2>
-                  <p className="text-xs font-mono text-[#ffc900] font-semibold mb-3">
-                    {project.tagline}
-                  </p>
-                  <p className="text-sm text-[#080908]/75 font-sans leading-relaxed">
-                    {project.overview}
-                  </p>
-                </div>
+              <div>
+                <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--ab-muted)]">
+                  <span className="font-semibold text-[var(--ab-fg)]">{project.category}</span>
+                  <span>Concept</span>
+                </p>
+                <h2 className="mt-4 font-heading text-[clamp(2rem,4vw,3.5rem)] font-black uppercase leading-[0.92] tracking-[-0.04em]">
+                  {project.title}
+                </h2>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--ab-muted)]">{project.overview}</p>
 
-                <div className="space-y-2 pt-4 border-t border-[#080908]/10">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#080908]/50 font-bold block">
-                    Exploration Focus
-                  </span>
-                  <ul className="space-y-1 text-xs text-[#080908]/80 font-sans">
-                    {project.designExploration.map((exp, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[#ffc900] font-bold">•</span>
-                        <span>{exp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-4 border-t border-[#080908]/10 flex items-center justify-between text-xs font-heading font-bold text-[#ffc900]">
-                  <span>LAB SPECIFICATIONS</span>
-                  <span>{project.specs[0].value}</span>
-                </div>
+                <h3 className="mt-10 font-heading text-lg font-black">What we made</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {project.deliverables.map((d) => (
+                    <li
+                      key={d}
+                      className="inline-flex min-h-9 items-center rounded-full border border-[var(--ab-line)] px-4 text-sm font-semibold"
+                    >
+                      {d}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
+      </section>
 
-        {/* CTA */}
-        <div className="text-center bg-[#080908] text-[#f5f3ef] p-12 rounded-3xl space-y-6">
-          <h3 className="text-3xl font-heading font-black">WANT TO BE OUR FIRST FLAGSHIP CLIENT?</h3>
-          <p className="text-sm text-[#f5f3ef]/70 max-w-xl mx-auto">
-            Partner with APEX Creative to build your next brand identity or digital experience.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full apex-gradient-bg text-[#f5f3ef] font-heading font-bold text-xs uppercase tracking-wider hover:scale-105 transition-transform"
-          >
-            <span>Initiate Project Brief</span>
-          </Link>
+      {/* Call to action */}
+      <section className="ab-gold py-24 sm:py-28">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="max-w-3xl font-heading text-[clamp(2.5rem,6vw,5.5rem)] font-black uppercase leading-[0.9] tracking-[-0.045em]">
+            Be one of our first clients
+          </h2>
+          <div className="flex flex-col items-start gap-5">
+            <p className="max-w-sm text-lg leading-relaxed">
+              Bring us a real brief and get the same attention you see here, from one senior team.
+            </p>
+            <Link href="/contact" className="ab-btn ab-btn-ink">
+              Start a project
+            </Link>
+          </div>
         </div>
-
-      </div>
+      </section>
     </div>
   );
 }
-

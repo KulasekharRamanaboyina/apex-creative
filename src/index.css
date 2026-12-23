@@ -115,40 +115,6 @@
     inset 0 -1px 0 color-mix(in srgb, #000000 30%, transparent);
 }
 
-/* Mobile capsule while the drawer is open: the inverse of the theme, so it
-   contrasts with the drawer (dark glass in light theme, light glass in dark). */
-:root .apex-dock.is-menu-open {
-  background:
-    linear-gradient(180deg,
-      color-mix(in srgb, #ffffff 9%, transparent) 0%,
-      color-mix(in srgb, #ffffff 2%, transparent) 100%),
-    color-mix(in srgb, #080908 55%, transparent);
-  border-color: color-mix(in srgb, #ffffff 14%, transparent);
-  box-shadow:
-    0 16px 40px -14px rgb(0 0 0 / 60%),
-    inset 0 1px 0 color-mix(in srgb, #ffffff 16%, transparent);
-}
-
-:root .apex-dock.is-menu-open .apex-nav-icon:hover {
-  background-color: rgb(255 255 255 / 10%);
-}
-
-:root[data-theme='dark'] .apex-dock.is-menu-open {
-  background:
-    linear-gradient(180deg,
-      color-mix(in srgb, #ffffff 40%, transparent) 0%,
-      color-mix(in srgb, #ffffff 10%, transparent) 100%),
-    color-mix(in srgb, #f5f3ef 60%, transparent);
-  border-color: rgb(8 9 8 / 10%);
-  box-shadow:
-    0 14px 36px -14px rgb(8 9 8 / 28%),
-    inset 0 1px 0 rgb(255 255 255 / 70%);
-}
-
-:root[data-theme='dark'] .apex-dock.is-menu-open .apex-nav-icon:hover {
-  background-color: rgb(8 9 8 / 8%);
-}
-
 .apex-mobile-burger {
   color: var(--apex-black);
   background-color: color-mix(in srgb, var(--apex-black) 6%, transparent);
@@ -287,95 +253,6 @@
   letter-spacing: -0.01em;
   color: #ffc900;
   -webkit-text-fill-color: #ffc900;
-}
-
-.apex-footer-backdrop {
-  background-image: linear-gradient(135deg, #f5f3ef 0%, #f1eee5 52%, #eee5c9 100%);
-}
-
-.apex-footer-backtop,
-.apex-footer-section-title {
-  color: #ffc900 !important;
-  -webkit-text-fill-color: #ffc900 !important;
-}
-
-.apex-footer-social,
-.apex-footer-backtop {
-  background-color: #ffc900 !important;
-}
-
-.apex-footer-social {
-  color: #080908 !important;
-  -webkit-text-fill-color: #080908 !important;
-}
-
-.apex-footer-social svg {
-  fill: currentColor;
-}
-
-.apex-footer-social:hover {
-  color: #080908 !important;
-  -webkit-text-fill-color: #080908 !important;
-  background-color: #e6b600 !important;
-}
-
-.apex-footer-backtop {
-  color: #080908 !important;
-  -webkit-text-fill-color: #080908 !important;
-}
-
-.apex-footer-backtop:hover {
-  background-color: #e6b600 !important;
-}
-
-:root[data-theme='dark'] .apex-footer {
-  background-color: #080908 !important;
-  background-image: linear-gradient(135deg, #080908 0%, #111109 48%, #201b08 100%);
-  color: #f5f3ef;
-}
-
-:root[data-theme='dark'] .apex-footer [class*="text-[#f5f3ef]"],
-:root[data-theme='dark'] .apex-footer [class~="text-white"],
-:root[data-theme='dark'] .apex-footer [class*="text-[#080908]"] {
-  color: #f5f3ef !important;
-  -webkit-text-fill-color: #f5f3ef;
-}
-
-:root[data-theme='dark'] .apex-footer [class*="bg-[#ffc900]"] {
-  color: #080908 !important;
-}
-
-:root[data-theme='dark'] .apex-footer [class*="bg-[#ffc900]"] * {
-  color: #080908 !important;
-}
-
-:root[data-theme='dark'] .apex-footer .apex-gradient-bg,
-:root[data-theme='dark'] .apex-footer .apex-gradient-bg * {
-  color: #080908 !important;
-  -webkit-text-fill-color: #080908;
-}
-
-:root[data-theme='dark'] .apex-footer [class*="hover:text-[#080908]"]:hover {
-  color: #080908 !important;
-}
-
-:root[data-theme='light'] .apex-footer {
-  background-color: #f5f3ef !important;
-  color: #080908;
-}
-
-:root[data-theme='light'] .apex-footer [class*="text-[#f5f3ef]"],
-:root[data-theme='light'] .apex-footer [class~="text-white"] {
-  color: #080908 !important;
-  -webkit-text-fill-color: #080908;
-}
-
-:root[data-theme='light'] .apex-footer [class*="bg-[#f5f3ef]/10"] {
-  background-color: rgb(8 9 8 / 8%) !important;
-}
-
-:root[data-theme='light'] .apex-footer [class*="border-white"] {
-  border-color: rgb(8 9 8 / 14%) !important;
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
@@ -906,4 +783,108 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   --sc-line: rgb(245 243 239 / 14%);
   --sc-hover-bg: #f5f3ef;
   --sc-hover-fg: #080908;
+}
+
+/* ---- Redesigned pages: About, Services (.apex-page) ----
+   Theme colours live in variables, not literal colour classes, so the global
+   theme overrides can't repaint them. Sections pick a surface: paper (page
+   colour), inverse (opposite colour) or gold. */
+.apex-page {
+  --ab-paper: #f5f3ef;
+  --ab-ink: #080908;
+  --ab-gold: #ffc900;
+}
+
+:root[data-theme='dark'] .apex-page {
+  --ab-paper: #080908;
+  --ab-ink: #f5f3ef;
+}
+
+.apex-page,
+.apex-page * {
+  -webkit-text-fill-color: currentColor;
+}
+
+.apex-page .ab-paper {
+  --ab-bg: var(--ab-paper);
+  --ab-fg: var(--ab-ink);
+  background-color: var(--ab-bg);
+  color: var(--ab-fg);
+  --ab-muted: color-mix(in srgb, var(--ab-fg) 64%, transparent);
+  --ab-line: color-mix(in srgb, var(--ab-fg) 14%, transparent);
+}
+
+.apex-page .ab-inverse {
+  --ab-bg: var(--ab-ink);
+  --ab-fg: var(--ab-paper);
+  background-color: var(--ab-bg);
+  color: var(--ab-fg);
+  --ab-muted: color-mix(in srgb, var(--ab-fg) 64%, transparent);
+  --ab-line: color-mix(in srgb, var(--ab-fg) 16%, transparent);
+}
+
+/* Highlight text: gold on dark surfaces, ink on light ones (gold on cream is unreadable) */
+.apex-page .ab-paper { --ab-hi: var(--ab-fg); }
+.apex-page .ab-inverse { --ab-hi: var(--ab-gold); }
+:root[data-theme='dark'] .apex-page .ab-paper { --ab-hi: var(--ab-gold); }
+:root[data-theme='dark'] .apex-page .ab-inverse { --ab-hi: var(--ab-fg); }
+
+/* Text colours of the paper surface without painting a background (home hero
+   keeps its own shader backdrop). */
+.apex-page .ab-clear {
+  --ab-bg: var(--ab-paper);
+  --ab-fg: var(--ab-ink);
+  color: var(--ab-fg);
+  --ab-muted: color-mix(in srgb, var(--ab-fg) 64%, transparent);
+  --ab-line: color-mix(in srgb, var(--ab-fg) 18%, transparent);
+  --ab-hi: var(--ab-fg);
+}
+
+.apex-page .ab-gold {
+  --ab-bg: #ffc900;
+  --ab-fg: #080908;
+  background-color: var(--ab-bg);
+  color: var(--ab-fg);
+}
+
+.apex-page .ab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.apex-page .ab-btn:focus-visible {
+  outline: 2px solid var(--ab-gold);
+  outline-offset: 3px;
+}
+
+.apex-page .ab-btn-gold { background-color: #ffc900; color: #080908; }
+.apex-page .ab-btn-gold:hover { background-color: var(--ab-fg); color: var(--ab-bg); }
+.apex-page .ab-btn-ghost { border: 1.5px solid var(--ab-line); color: var(--ab-fg); }
+.apex-page .ab-btn-ghost:hover { border-color: var(--ab-fg); }
+.apex-page .ab-btn-ink { background-color: #080908; color: #f5f3ef; }
+.apex-page .ab-btn-ink:hover { transform: translateY(-2px); }
+.apex-page .ab-btn-ink:focus-visible { outline-color: #080908; }
+
+/* Service strip: slow loop, pauses on hover or keyboard focus */
+.apex-page .ab-strip { overflow: hidden; }
+.apex-page .ab-strip-track { animation: ab-strip 55s linear infinite; }
+.apex-page .ab-strip:hover .ab-strip-track,
+.apex-page .ab-strip:focus-within .ab-strip-track { animation-play-state: paused; }
+
+@keyframes ab-strip {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-page .ab-strip { overflow-x: auto; }
+  .apex-page .ab-strip-track { animation: none; }
 }

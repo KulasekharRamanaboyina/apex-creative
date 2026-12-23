@@ -171,11 +171,11 @@ export const Navbar: React.FC = () => {
       <div className="px-3 pt-2 sm:px-6 md:hidden">
         <div
           className={`apex-dock flex items-center justify-between rounded-full py-1.5 pl-4 pr-1.5 ${
-            mobileMenuOpen ? 'is-menu-open' : isScrolled ? 'is-scrolled' : ''
+            mobileMenuOpen || isScrolled ? 'is-scrolled' : ''
           }`}
         >
-          <Link href="/" aria-label="APEX CREATIVE home" className="inline-flex items-center focus:outline-none">
-            <Image src={(theme === 'light') !== mobileMenuOpen ? lightThemeLogo : darkThemeLogo} alt="APEX CREATIVE" priority className="h-7 w-auto select-none object-contain" />
+          <Link href="/" aria-label="APEX CREATIVE home" className="-my-2 inline-flex items-center py-2 focus:outline-none">
+            <Image src={theme === 'light' ? lightThemeLogo : darkThemeLogo} alt="APEX CREATIVE" priority className="h-7 w-auto select-none object-contain" />
           </Link>
 
           <div className="flex items-center gap-1.5">
@@ -187,8 +187,8 @@ export const Navbar: React.FC = () => {
               className="navbar-theme-toggle apex-nav-icon inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors"
             >
               {theme === 'light'
-                ? <Moon size={17} color={mobileMenuOpen ? '#f5f3ef' : '#080908'} />
-                : <Sun size={17} color={mobileMenuOpen ? '#080908' : '#f5f3ef'} />}
+                ? <Moon size={17} color="#080908" />
+                : <Sun size={17} color="#f5f3ef" />}
             </button>
             <motion.button
               whileTap={{ scale: 0.92 }}
@@ -238,69 +238,69 @@ export const Navbar: React.FC = () => {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             id="mobile-navigation-drawer"
-            className="fixed inset-0 z-40 h-dvh w-screen overflow-y-auto border-b border-white/10 bg-[#080908] px-6 pb-8 pt-24 text-[#f5f3ef] shadow-2xl shadow-black/40 md:hidden"
+            className="apex-page fixed inset-0 z-40 md:hidden"
           >
-            <div className="mx-auto flex max-w-lg flex-col">
-              <div className="py-6">
-                <span className="mb-2 block text-[9px] font-mono uppercase tracking-[0.22em] text-white/45">
-                  Ideas · Visuals · Impact
-                </span>
-                <h2 className="font-heading text-[2rem] font-black uppercase leading-[0.95] tracking-tight text-[#f5f3ef]">
-                  Move with <span className="apex-gradient-text">intent.</span>
-                </h2>
-              </div>
-
-              {navItems.map((item, idx) => {
-                const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
-                return (
-                  <motion.div
-                    key={item.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.32, delay: idx * 0.055 }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`group flex min-h-[4.25rem] items-center justify-between border-b border-white/10 py-3 transition-colors ${
-                        isActive
-                          ? 'text-[#ffc900]'
-                          : 'text-[#f5f3ef] hover:text-[#ffc900]'
-                      }`}
-                    >
-                      <span className="flex min-w-0 items-baseline gap-5">
-                        <span className="font-mono text-[10px] font-bold tracking-widest text-[#ffc900]/70">
-                          0{idx + 1}
-                        </span>
-                        <span className="truncate font-heading text-2xl font-black uppercase leading-none tracking-tight sm:text-3xl">{item.name}</span>
-                      </span>
-                      <ArrowUpRight size={19} className="ml-3 shrink-0 text-[#ffc900] transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" />
-                    </Link>
-                  </motion.div>
-                );
-              })}
+            <div className="ab-paper flex h-dvh w-screen flex-col overflow-y-auto px-5 pb-8 pt-28 sm:px-8">
+              <nav aria-label="Mobile" className="border-t border-[var(--ab-line)]">
+                <ul>
+                  {navItems.map((item, idx) => {
+                    const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
+                    return (
+                      <motion.li
+                        key={item.name}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: 0.05 + idx * 0.05 }}
+                      >
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          aria-current={isActive ? 'page' : undefined}
+                          className="group flex min-h-[4.5rem] items-center justify-between gap-4 border-b border-[var(--ab-line)] py-3"
+                        >
+                          <span className="flex min-w-0 items-center gap-3">
+                            <span
+                              aria-hidden
+                              className={`size-2.5 shrink-0 rounded-full bg-[var(--ab-gold)] transition-opacity ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                            />
+                            <span className="truncate font-heading text-[clamp(2rem,9vw,2.75rem)] font-black uppercase leading-none tracking-[-0.04em] transition-transform duration-300 group-active:translate-x-1">
+                              {item.name}
+                            </span>
+                          </span>
+                          <ArrowUpRight
+                            aria-hidden
+                            className="size-6 shrink-0 text-[var(--ab-muted)] transition-colors group-hover:text-[var(--ab-fg)]"
+                          />
+                        </Link>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+              </nav>
 
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: 0.28 }}
-                className="pt-6"
+                transition={{ duration: 0.4, delay: 0.3 }}
+                className="mt-auto flex flex-col gap-6 pt-12"
               >
-                <span className="mb-3 block text-[9px] font-mono uppercase tracking-[0.2em] text-white/45">
-                  Have a big idea?
-                </span>
+                <p className="max-w-xs text-lg leading-relaxed text-[var(--ab-muted)]">
+                  Have a project in mind? Tell us what you&apos;re building.
+                </p>
                 <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-14 w-full items-center justify-between rounded-full apex-gradient-bg px-6 text-xs font-heading font-black uppercase tracking-[0.16em] shadow-xl shadow-[#ffc900]/20 transition-transform active:scale-[0.98]"
+                  className="ab-btn ab-btn-gold w-full justify-center"
                 >
-                  <span>Start a Project</span>
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#080908]/10">
-                    <ArrowUpRight size={16} />
-                  </span>
+                  Start a project
                 </Link>
+                <a
+                  href="mailto:hello@apexcreative.online"
+                  className="self-start text-base font-semibold underline decoration-[var(--ab-gold)] decoration-2 underline-offset-4"
+                >
+                  hello@apexcreative.online
+                </a>
               </motion.div>
-
             </div>
           </motion.div>
           )}

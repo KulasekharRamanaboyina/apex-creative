@@ -229,13 +229,14 @@ export const HeroOrb: React.FC<Props> = ({ play, onHoverLabel, className }) => {
       if (playRef.current) startIntro();
 
       // ---------- loop ----------
-      const clock = new THREE.Clock();
+      const timer = new THREE.Timer();
       const tmp = new THREE.Vector3();
       let rafId = 0;
       let visible = true;
 
       const frame = () => {
-        const dt = Math.min(clock.getDelta(), 0.05);
+        timer.update();
+        const dt = Math.min(timer.getDelta(), 0.05);
 
         if (!dragging) {
           velX *= 0.95;
@@ -297,6 +298,7 @@ export const HeroOrb: React.FC<Props> = ({ play, onHoverLabel, className }) => {
 
       cleanup = () => {
         cancelAnimationFrame(rafId);
+        timer.dispose();
         io.disconnect();
         resizeObserver.disconnect();
         themeObserver.disconnect();
