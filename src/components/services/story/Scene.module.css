@@ -1,0 +1,39 @@
+/* One step's picture: a 60em-wide flat board that fits between the navbar and the step links.
+   Only one scene is on at a time. */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  container-type: size;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  line-height: 1.1;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
+}
+
+.scene[data-on='true'] { opacity: 1; visibility: visible; transition: opacity 0.4s ease 0.3s, visibility 0s; }
+
+/* Off-stage scenes hold still, so they play from the start when they come on */
+.scene[data-on='false'] *,
+.scene[data-on='false'] *::after { animation: none; }
+
+.board {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 0.25rem);
+  width: 60em;
+  height: var(--h);
+  /* Fits between the navbar and the step links */
+  --h: 44em;
+  font-size: min(1.52cqi, calc((100cqb - 8rem) / 46.5));
+  transform: translate(-50%, -50%);
+}
+
+.board > div { position: absolute; inset: 0; }
+
+/* Phones: a wider, shorter board */
+@container (max-width: 560px) {
+  .board { --h: 37em; font-size: min(1.56cqi, calc((100cqb - 7rem) / 37)); }
+}

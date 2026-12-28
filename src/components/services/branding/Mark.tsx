@@ -30,6 +30,3 @@ export const Mark: React.FC<{
     )}
   </svg>
 );
-
-/** Shrinks long names so they stay on one line: the em size that fits `width` em. */
-export const fitName = (name: string, width: number, max: number) => Math.min(max, width / (Array.from(name).length * 0.64));

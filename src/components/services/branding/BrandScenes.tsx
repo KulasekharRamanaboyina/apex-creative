@@ -1,14 +1,9 @@
 import React from 'react';
 import { Check, Heart, MessageCircle, X } from 'lucide-react';
 import { MISUSES, SAME_AGAIN, type Brand, type BrandColours, type LogoStyle, type Misuse, type Place, type ToneId } from './content';
-import { Mark, fitName } from './Mark';
+import { Scene, fitName } from '../story/Scene';
+import { Mark } from './Mark';
 import s from './Brand.module.css';
-
-const Scene: React.FC<{ on: boolean; children: React.ReactNode }> = ({ on, children }) => (
-  <div className={s.scene} data-on={on} aria-hidden>
-    <div className={s.board}>{children}</div>
-  </div>
-);
 
 /** The logo as it's used: mark plus name, or the name alone. */
 const Logo: React.FC<{ style: LogoStyle; brand: Brand; name: string; width?: number; max?: number }> = ({
@@ -27,7 +22,7 @@ const Logo: React.FC<{ style: LogoStyle; brand: Brand; name: string; width?: num
 /* ---- Idea: a wall of the same words, and one that says something ---- */
 
 export const IdeaScene: React.FC<{ on: boolean; brand: Brand; name: string; colours: BrandColours }> = ({ on, brand, name, colours }) => (
-  <Scene on={on}>
+  <Scene on={on} className={s.scene}>
     <div key={brand.id} className={s.crowd}>
       {SAME_AGAIN.map((word, i) => (
         <span key={word} style={{ '--i': i, gridArea: `${Math.floor(i / 4) + 1} / ${(i % 4) + 1}` } as React.CSSProperties}>
@@ -53,7 +48,7 @@ export const LogoScene: React.FC<{ on: boolean; brand: Brand; name: string; colo
 }) => {
   const small = style === 'word' ? 'initial' : style;
   return (
-    <Scene on={on}>
+    <Scene on={on} className={s.scene}>
       <div className={s.logoGrid}>
         <div key={`${brand.id}-${style}-${on}`} className={s.drawing} style={{ backgroundColor: c.paper, color: c.onPaper ?? c.main }}>
           <i className={s.guides} />
@@ -94,7 +89,7 @@ const contrast = (a: string, b: string) => {
 };
 
 export const ColourScene: React.FC<{ on: boolean; brand: Brand; name: string; colours: BrandColours }> = ({ on, brand, name, colours: c }) => (
-  <Scene on={on}>
+  <Scene on={on} className={s.scene}>
     <div key={c.id} className={s.bars}>
       <div style={{ '--grow': 5.4, '--i': 0, backgroundColor: c.main, color: c.on } as React.CSSProperties}>
         <Mark style="symbol" symbol={brand.symbol} name={name} className={s.cropped} />
@@ -131,7 +126,7 @@ export const VoiceScene: React.FC<{ on: boolean; brand: Brand; name: string; col
   colours: c,
   tone,
 }) => (
-  <Scene on={on}>
+  <Scene on={on} className={s.scene}>
     <div className={s.poster} style={{ color: c.ink }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img key={brand.id} src={brand.image} alt="" decoding="async" draggable={false} />
@@ -166,7 +161,7 @@ export const PlacesScene: React.FC<{ on: boolean; brand: Brand; name: string; co
   const vars = { '--main': c.main, '--on': c.on, '--paper': c.paper, '--ink': c.ink, '--accent': c.accent, '--mark': c.onPaper ?? c.main } as React.CSSProperties;
 
   return (
-    <Scene on={on}>
+    <Scene on={on} className={s.scene}>
       <div className={s.places} style={vars}>
         <div className={s.place} data-slot={slot('sign')} data-place="sign">
           <div className={s.shop}>
@@ -229,7 +224,7 @@ export const RulesScene: React.FC<{ on: boolean; brand: Brand; name: string; col
     </span>
   );
   return (
-    <Scene on={on}>
+    <Scene on={on} className={s.scene}>
       <div className={s.rules}>
         <div className={s.right} style={{ backgroundColor: c.paper, color: c.onPaper ?? c.main }}>
           <span className={s.clear}>{logo}</span>

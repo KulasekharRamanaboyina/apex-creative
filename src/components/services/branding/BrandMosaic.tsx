@@ -4,7 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { EASE } from '../story/StageFrame';
 import { BRANDS, type Brand } from './content';
-import { Mark, fitName } from './Mark';
+import { fitName } from '../story/Scene';
+import { Mark } from './Mark';
 import s from './Brand.module.css';
 
 /** One tile of the wall. When the brand changes, the new one wipes over the old. */
