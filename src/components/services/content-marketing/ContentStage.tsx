@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { GOLD, INK, StageFrame, type HeroState, type Tone } from '../story/StageFrame';
+import { GOLD, INK, PAGE, StageFrame, type HeroState, type Tone } from '../story/StageFrame';
 import { DraftScene, HeadlineScene, IncludedScene, LastScene, QuestionScene, ReuseScene, RhythmScene } from './ContentScenes';
 import { FrontPage } from './FrontPage';
 import { RAIL, STEP, type Age, type Angle, type Cut, type Delivery, type Edit, type Pace, type Topic } from './content';
@@ -32,12 +32,12 @@ export const ContentStage: React.FC<{
   return (
     <StageFrame
       description="Animation: a customer's question becoming an article, then being edited, cut into smaller pieces and planned over a month."
-      tone={hero ? PAPER : toneFor(step)}
+      tone={hero ? PAGE : toneFor(step)}
       rail={RAIL}
       step={step}
       hero={hero}
       reduceMotion={reduceMotion}
-      paleHero
+      plainHero
     >
       <FrontPage on={ready && hero !== null} playing={hero?.playing === true && !reduceMotion} name={typedName} />
       <QuestionScene {...scene(STEP.question)} />

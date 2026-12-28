@@ -14,6 +14,8 @@ export interface Tone {
 
 export const GOLD: Tone = { bg: '#ffc900', fg: '#080908' };
 export const INK: Tone = { bg: '#0b0c0b', fg: '#f5f3ef' };
+/** The page's own colours: white in the light theme, black in the dark one. Every hero uses this. */
+export const PAGE: Tone = { bg: 'var(--ab-paper)', fg: 'var(--ab-ink)' };
 
 export interface RailStep {
   id: string;
@@ -32,16 +34,18 @@ export const StageFrame: React.FC<{
   rail: readonly RailStep[];
   step: number;
   hero: HeroState;
+  /** Keeps the pause button after the hero, for a stage that goes on playing. */
+  player?: HeroState;
   reduceMotion: boolean;
   /** Keeps the hero image crisp where it meets the text column. */
   sharpHero?: boolean;
-  /** For a pale hero image: dark step links on it instead of a dark fade behind them. */
-  paleHero?: boolean;
+  /** For a hero image already in the page's colours: no fade behind the step links. */
+  plainHero?: boolean;
   style?: React.CSSProperties;
   onPointerMove?: React.PointerEventHandler<HTMLDivElement>;
   onPointerLeave?: React.PointerEventHandler<HTMLDivElement>;
   children: React.ReactNode;
-}> = ({ description, tone, rail, step, hero, reduceMotion, sharpHero = false, paleHero = false, style, onPointerMove, onPointerLeave, children }) => (
+}> = ({ description, tone, rail, step, hero, player = hero, reduceMotion, sharpHero = false, plainHero = false, style, onPointerMove, onPointerLeave, children }) => (
   <div
     className={s.stage}
     style={{ ...style, color: tone.fg }}
@@ -67,7 +71,7 @@ export const StageFrame: React.FC<{
     </div>
 
     {children}
-    <div className={s.fade} data-on={hero !== null && !paleHero} data-edge={sharpHero ? 'sharp' : undefined} aria-hidden />
+    <div className={s.fade} data-on={hero !== null && !plainHero} data-edge={sharpHero ? 'sharp' : undefined} aria-hidden />
 
     <div className={s.rail}>
       <nav aria-label="Design steps" className={s.steps}>
@@ -77,15 +81,15 @@ export const StageFrame: React.FC<{
           </a>
         ))}
       </nav>
-      {hero && !reduceMotion && (
+      {player && !reduceMotion && (
         <button
           type="button"
           className={s.toggle}
-          data-pale={paleHero}
-          onClick={hero.toggle}
-          aria-label={hero.playing ? 'Pause animation' : 'Play animation'}
+          style={{ backgroundColor: tone.fg, color: tone.bg }}
+          onClick={player.toggle}
+          aria-label={player.playing ? 'Pause animation' : 'Play animation'}
         >
-          {hero.playing ? <Pause aria-hidden /> : <Play aria-hidden />}
+          {player.playing ? <Pause aria-hidden /> : <Play aria-hidden />}
         </button>
       )}
     </div>

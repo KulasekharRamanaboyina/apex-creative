@@ -1,0 +1,232 @@
+/* The editing suite: a film on a monitor above its timeline. Flat, sized in em from the
+   stage. Elements rest in their finished state; animations only play them in. */
+
+.hero,
+.scene { font-family: var(--font-inter), Inter, sans-serif; }
+.hero p,
+.hero b,
+.scene p,
+.scene b { margin: 0; font-family: var(--font-montserrat), Montserrat, sans-serif; font-weight: 900; letter-spacing: -0.05em; }
+
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
+@keyframes wipeUp { from { clip-path: inset(100% 0 0 0); } }
+@keyframes push { from { transform: scale(var(--from)); } to { transform: scale(calc(var(--from) + 0.09)); } }
+@keyframes rise { from { transform: translateY(105%); } }
+
+/* ---- The picture ---- */
+.layer { position: absolute; inset: 0; }
+.layer[data-spare='true'] { opacity: 0; }
+
+/* Hard cuts, with a slow push in while a shot is up */
+.shot { --from: 1; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--x) 50%; background-position: var(--x) 50%; background-size: cover; transform-origin: var(--x) 50%; visibility: hidden; }
+.shot[data-active='true'] { visibility: visible; animation: push 4s linear both; }
+.shot[data-close='true'] { --from: 1.7; transform: scale(1.7); }
+[data-playing='false'] .shot { animation-play-state: paused !important; }
+
+.card { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: #ffc900; color: #080908; text-align: center; visibility: hidden; }
+.card[data-active='true'] { visibility: visible; }
+.card p { line-height: 0.92; text-transform: uppercase; animation: wipe 0.5s cubic-bezier(0.76, 0, 0.24, 1) backwards; }
+
+/* ---- Hero ---- */
+.hero {
+  --line: 2rem;
+  --pic: 5.5rem;
+  --sound: 2.25rem;
+  --below: 4.75rem;
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  background-color: var(--ab-paper);
+  color: var(--ab-ink);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s 0.6s;
+}
+.hero[data-on='true'] { opacity: 1; visibility: visible; transition: opacity 0.6s ease, visibility 0s; }
+.heroScreen { container-type: size; position: absolute; inset: 0 0 calc(var(--line) + var(--pic) + var(--sound) + var(--below) + 1.75rem); overflow: hidden; background-color: #080908; }
+/* Keeps the words readable over any shot */
+.heroScreen::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(0deg, rgb(8 9 8 / 82%), rgb(8 9 8 / 48%) 55%, transparent); }
+.heroScreen:has([data-card='true'])::after { display: none; }
+.heroLine { position: absolute; z-index: 1; left: 2.5rem; right: 1.5rem; bottom: 1.75rem; color: #ffffff; line-height: 0.88; text-transform: uppercase; }
+.heroLine span { display: block; width: fit-content; animation: wipe 0.35s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 0.14s) backwards; }
+.heroLine[data-card='true'] { color: #080908; }
+
+.heroTracks { position: absolute; inset: auto 0 var(--below); height: calc(var(--line) + var(--pic) + var(--sound) + 1.75rem); overflow: hidden; }
+.strip {
+  --t: 0;
+  --film: calc(var(--secs) * 14cqi);
+  position: absolute;
+  inset: 1.25rem auto 0 0;
+  display: flex;
+  will-change: transform;
+  transform: translateX(calc(28cqi - (1 + var(--t) * var(--films)) * var(--film)));
+}
+.stripFilm { flex: none; display: flex; flex-wrap: wrap; align-content: flex-start; width: var(--film); }
+.stripClip { flex: 1 1 0; min-width: 0; padding-right: 3px; }
+.stripClip span { display: block; height: var(--line); padding: 0 0.625rem; overflow: hidden; background-color: #ffc900; color: #080908; font-size: 0.875rem; font-weight: 700; line-height: var(--line); white-space: nowrap; }
+.stripClip:nth-child(5) span { background-color: var(--ab-ink); color: var(--ab-paper); }
+.stripClip > div { position: relative; height: var(--pic); margin-top: 3px; overflow: hidden; background-color: #ffc900; color: #080908; }
+.stripClip img { width: 100%; height: 100%; object-fit: cover; }
+.stripClip b { display: grid; place-items: center; height: 100%; padding: 0 0.5rem; font-size: min(1.25rem, var(--fit)); line-height: 1; text-align: center; text-transform: uppercase; }
+/* The clip being shown */
+.stripClip > div::after { content: ''; position: absolute; inset: 0; border: 4px solid #ffc900; opacity: 0; }
+.stripClip[data-active='true'] > div::after { opacity: 1; }
+.stripClip:nth-child(5)[data-active='true'] > div::after { border-color: var(--ab-ink); }
+.stripWave { flex: 0 0 100%; display: flex; align-items: center; gap: 3px; height: var(--sound); margin-top: 3px; }
+.stripWave i { flex: 1; min-width: 0; background-color: currentColor; }
+.heroHead { position: absolute; left: 28cqi; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background-color: var(--ab-ink); box-shadow: 0 0 0 1px var(--ab-paper); }
+.heroHead span { position: absolute; left: 0; top: 0; padding: 0 0.5rem; background-color: var(--ab-ink); color: var(--ab-paper); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.25rem; white-space: nowrap; }
+
+/* ---- The suite ---- */
+.suite { --m: calc(var(--h) - 10.2em); --clips: 8.8em; --edge: #0b0c0b; }
+.suite:is([data-mode='pace'], [data-mode='captions']) { --edge: #ffc900; }
+.suite[data-mode='colour'] { --edge: var(--ab-paper); }
+.suite[data-mode='sound'] { --m: calc(var(--h) * 0.37); --clips: 5em; }
+.suite[data-mode='captions'] { --m: calc(var(--h) - 10.6em); --clips: 5.4em; }
+
+.monitor { container-type: size; position: absolute; inset: 0 0 auto; height: var(--m); overflow: hidden; background-color: #080908; transition: height 0.8s cubic-bezier(0.76, 0, 0.24, 1); }
+.suite[data-mode='takes'] .monitor { opacity: 0; }
+.timeline { position: absolute; inset: calc(var(--m) + 1.4em) 0 0; display: flex; flex-direction: column; transition: top 0.8s cubic-bezier(0.76, 0, 0.24, 1); }
+
+.tag { position: absolute; left: 0; bottom: 0; padding: 0.55em 0.8em; background-color: #080908; color: #ffffff; font-size: 1.9em; font-weight: 700; line-height: 1; }
+.tag[data-side='right'] { left: auto; right: 0; background-color: #ffc900; color: #080908; }
+
+.clips { flex: none; display: flex; gap: 0.35em; height: var(--clips); transition: height 0.8s cubic-bezier(0.76, 0, 0.24, 1); }
+.clip { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background-color: #080908; animation: wipe 0.45s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 0.06s) backwards; }
+.clip img { width: 100%; height: 100%; object-fit: cover; object-position: var(--x) 50%; opacity: 0.55; }
+.clip img[data-close='true'] { transform: scale(1.7); transform-origin: var(--x) 50%; }
+.clip[data-active='true'] img { opacity: 1; }
+.clip[data-title='true'] { display: grid; place-items: center; background-color: #ffc900; color: #080908; }
+/* On the yellow stages the title card turns black, so it still stands out */
+.suite:is([data-mode='pace'], [data-mode='captions']) :is(.card, .clip[data-title='true']) { background-color: #080908; color: #ffc900; }
+.suite[data-mode='pace'] .tag { background-color: #ffffff; color: #080908; }
+.clip b { padding: 0 0.3em; line-height: 1; text-align: center; text-transform: uppercase; }
+
+.playhead { --t: 0; position: absolute; left: calc(var(--t) * 100%); top: -0.9em; bottom: 0; width: 0.4em; margin-left: -0.2em; background-color: currentColor; box-shadow: 0 0 0 0.18em var(--edge); pointer-events: none; }
+.playhead::before { content: ''; position: absolute; left: 50%; top: 0; width: 2em; height: 1.7em; background-color: currentColor; clip-path: polygon(0 0, 100% 0, 100% 45%, 50% 100%, 0 45%); translate: -50% 0; }
+.suite[data-mode='takes'] .playhead,
+.suite[data-mode='takes'] .timeline input { display: none; }
+
+/* Invisible, over the whole timeline: drag it, or use the arrow keys */
+.timeline input { position: absolute; z-index: 1; inset: -0.9em 0 0; width: 100%; height: auto; margin: 0; opacity: 0; appearance: none; cursor: ew-resize; touch-action: pan-y; }
+.timeline input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+.timeline input::-webkit-slider-runnable-track { height: 100%; }
+.timeline input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+.timeline input:focus-visible + .playhead { outline: 0.3em solid currentColor; outline-offset: 0.3em; }
+
+/* ---- Takes ---- */
+.takes { position: absolute; inset: 0 0 auto; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); gap: 0.6em; height: var(--m); }
+.take { position: relative; overflow: hidden; background-color: #242624; animation: wipeUp 0.4s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 0.05s) backwards; }
+.take img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.take:not([data-fault='none']) { opacity: 0.6; animation: wipeUp 0.4s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 0.05s) backwards, drop 0.4s ease 1s backwards; }
+@keyframes drop { from { opacity: 1; } }
+.take span { position: absolute; left: 0; bottom: 0; padding: 0.4em 0.6em; background-color: #080908; color: #ffffff; font-size: 1.6em; font-weight: 600; line-height: 1.1; animation: wipe 0.35s ease calc(1s + var(--i) * 0.05s) backwards; }
+.take[data-fault='none']::after { content: ''; position: absolute; inset: 0; border: 0.6em solid #ffc900; animation: wipe 0.5s cubic-bezier(0.76, 0, 0.24, 1) calc(1.3s + var(--i) * 0.05s) backwards; }
+.take svg { position: absolute; z-index: 1; right: 0; top: 0; width: 4em; height: 4em; background-color: #ffc900; animation: wipeUp 0.3s ease calc(1.6s + var(--i) * 0.05s) backwards; }
+.take path { fill: none; stroke: #080908; stroke-width: 5; }
+.take[data-fault='blur'] img { filter: blur(0.6em); }
+.take[data-fault='dark'] img { filter: brightness(0.3); }
+.take[data-fault='bright'] img { filter: brightness(2.3) contrast(0.8); }
+.take[data-fault='crooked'] img { transform: rotate(16deg) scale(1.5); }
+.take[data-fault='close'] img { transform: scale(4); }
+.take[data-fault='missed'] img { transform: scale(2.2) translate(24%, -20%); }
+.take[data-fault='shaky'] img { filter: blur(0.12em); animation: shake 0.24s steps(2) 6 0.2s; }
+@keyframes shake { from { transform: translate(-0.7em, 0.4em) scale(1.12); } to { transform: translate(0.7em, -0.4em) scale(1.12); } }
+.take[data-fault='thumb']::before { content: ''; position: absolute; z-index: 1; right: -3em; top: -3.5em; width: 11em; height: 10em; border-radius: 50%; background-color: #080908; }
+/* The keepers land on the timeline */
+.suite[data-mode='takes'] .clip { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(2s + var(--i) * 0.14s) backwards; }
+.suite[data-mode='takes'] .clips { overflow: hidden; }
+.suite[data-mode='takes'] .clip img { opacity: 1; }
+
+/* ---- Sound ---- */
+.waves { position: relative; flex: 1; display: flex; flex-direction: column; gap: 0.6em; min-height: 0; overflow: hidden; opacity: 0; }
+.suite[data-mode='sound'] .waves { padding-top: 0.9em; opacity: 1; transition: opacity 0.4s ease 0.4s; }
+.wave { position: relative; flex: 1; display: flex; align-items: center; gap: 0.22em; min-height: 0; }
+.wave i { flex: 1; min-width: 0; height: 100%; background-color: #f5f3ef; transform: scaleY(var(--v)); transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1); }
+.wave:first-child i { background-color: #ffc900; }
+.wave span { position: absolute; left: 0; top: 0; padding: 0.35em 0.6em; background-color: #f5f3ef; color: #080908; font-size: 1.7em; font-weight: 700; line-height: 1; }
+.wave:first-child span { background-color: #ffc900; }
+.unplayed { --t: 0; position: absolute; inset: 0 0 0 calc(var(--t) * 100%); background-color: rgb(11 12 11 / 55%); }
+
+/* ---- Colour ---- */
+.layer[data-grade='camera'] img { filter: saturate(0.3) contrast(0.62) brightness(1.22); }
+.layer[data-grade='warm'] img { filter: sepia(0.3) saturate(1.5) contrast(1.06); }
+.layer[data-grade='mono'] img { filter: grayscale(1) contrast(1.2); }
+.layer[data-grade='natural'] img { filter: saturate(1.12) contrast(1.04); }
+.camera { clip-path: inset(0 60% 0 0); animation: grade 1.3s cubic-bezier(0.76, 0, 0.24, 1) 0.4s backwards; }
+@keyframes grade { from { clip-path: inset(0); } }
+.split { position: absolute; left: 40%; top: 0; bottom: 0; width: 0.5em; margin-left: -0.25em; background-color: #ffc900; animation: slide 1.3s cubic-bezier(0.76, 0, 0.24, 1) 0.4s backwards; }
+@keyframes slide { from { left: 100%; } }
+
+/* ---- Captions ---- */
+.lines { flex: none; display: flex; gap: 0.35em; height: 0; overflow: hidden; transition: height 0.8s cubic-bezier(0.76, 0, 0.24, 1), margin 0.8s cubic-bezier(0.76, 0, 0.24, 1); }
+.suite[data-mode='captions'] .lines { height: 3.4em; margin-bottom: 0.4em; }
+.lines span { flex: 1 1 0; min-width: 0; padding: 0 0.4em; overflow: hidden; background-color: #080908; color: #ffffff; font-size: 1.6em; font-weight: 700; line-height: 2.125; text-align: center; white-space: nowrap; }
+.lines span[data-active='true'] { background-color: #ffffff; color: #080908; }
+.lines span[data-title='true'] { visibility: hidden; }
+.monitor .small { position: absolute; left: 0; right: 0; bottom: 0.7em; font-family: inherit; font-size: 2.5em; font-weight: 600; letter-spacing: -0.01em; line-height: 1; text-align: center; }
+.small span { display: inline-block; padding: 0.35em 0.6em; background-color: #080908; color: #ffffff; }
+.big { position: absolute; left: 0.25em; bottom: 0.22em; color: #ffffff; line-height: 1; text-transform: uppercase; }
+.big span { display: block; width: fit-content; padding: 0.02em 0.14em; background-color: #080908; animation: wipe 0.25s cubic-bezier(0.76, 0, 0.24, 1) calc(0.08s + var(--i) * 0.28s) backwards; }
+.big span:last-child { background-color: #ffc900; color: #080908; }
+
+/* ---- Sizes: the frame changes shape and keeps hold of the subject ---- */
+.layer[data-dim='true'] { opacity: 0.32; }
+.window {
+  --w: 100cqi;
+  --left: clamp(0px, var(--f) * 100cqi - var(--w) / 2, 100cqi - var(--w));
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--left);
+  width: var(--w);
+  overflow: hidden;
+  transition: left 0.7s cubic-bezier(0.76, 0, 0.24, 1), width 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.window[data-shape='square'] { --w: 100cqb; }
+.window[data-shape='tall'] { --w: 56.25cqb; }
+.window > div { position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--left)); width: 100cqi; transition: left 0.7s cubic-bezier(0.76, 0, 0.24, 1); }
+/* The title sits in the middle of the frame, whatever its shape */
+.window .card { inset: 0 auto 0 var(--left); width: var(--w); }
+.window::after { content: ''; position: absolute; inset: 0; border: 0.6em solid #ffc900; }
+.use { position: absolute; right: 0; top: 0; padding: 0.55em 0.8em; background-color: #ffc900; color: #080908; font-size: 1.9em; font-weight: 700; line-height: 1; animation: wipe 0.4s cubic-bezier(0.76, 0, 0.24, 1) 0.3s backwards; }
+
+/* ---- What you get ---- */
+.handover { display: flex; gap: 1.2em; }
+.full { position: relative; flex: 1; align-self: center; height: 33.75em; overflow: hidden; animation: wipe 0.7s cubic-bezier(0.76, 0, 0.24, 1) backwards; }
+.full img,
+.short img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.play { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 11em; height: 11em; background-color: #ffc900; color: #080908; }
+.play svg { width: 5em; height: 5em; fill: currentColor; }
+.full p { position: absolute; left: 0; bottom: 0; padding: 0.3em 0.4em; background-color: #080908; color: #ffffff; line-height: 0.95; text-transform: uppercase; }
+.short { position: relative; flex: 1; align-self: center; height: 33.5em; overflow: hidden; color: #080908; animation: wipeUp 0.6s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 0.12s) backwards; }
+.short p { position: absolute; left: 0; top: 0; padding: 0.12em 0.2em; background-color: #ffc900; font-size: 7em; line-height: 0.9; }
+.short span { position: absolute; left: 0; bottom: 0; padding: 0.5em 0.7em; background-color: #080908; color: #ffffff; font-size: 1.9em; font-weight: 700; line-height: 1; }
+.handover[data-open='captions'],
+.handover[data-open='sound'] { flex-direction: column; gap: 0.7em; }
+.cue { flex: 1; display: flex; align-items: center; gap: 2em; padding: 0 2em; background-color: #ffffff; color: #080908; animation: wipe 0.5s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--i) * 0.1s) backwards; }
+.cue:last-child { background-color: #080908; color: #ffc900; }
+.cue span { width: 3.2em; font-size: 2.1em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cue p { line-height: 1; white-space: nowrap; }
+.handover .wave { padding: 1em 1.4em; background-color: #080908; animation: wipe 0.6s cubic-bezier(0.76, 0, 0.24, 1) backwards; }
+
+@media (max-width: 1023px) {
+  .hero { --line: 0rem; --pic: 3rem; --sound: 0rem; --below: 4rem; }
+  .heroScreen { bottom: calc(var(--pic) + var(--below) + 0.75rem); }
+  .heroTracks { height: calc(var(--pic) + 0.75rem); }
+  .strip { top: 0.5rem; }
+  .stripClip span,
+  .stripWave,
+  .heroHead span { display: none; }
+  .stripClip > div { margin: 0; }
+  .stripClip b { padding: 0 0.25rem; font-size: min(0.8125rem, var(--fit)); }
+  .heroLine { left: 1.25rem; bottom: 1rem; }
+}
+
+@container (max-width: 560px) {
+  .full { height: 100%; }
+  .short { height: 100%; }
+  .take span { font-size: 1.9em; }
+  .tag,
+  .use { font-size: 2.2em; }
+}

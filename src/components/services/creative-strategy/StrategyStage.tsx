@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { GOLD, INK, StageFrame, type HeroState } from '../story/StageFrame';
+import { GOLD, INK, PAGE, StageFrame, type HeroState } from '../story/StageFrame';
 import { StrategyHero } from './StrategyHero';
 import { AudienceScene, BriefScene, GapScene, IdeaScene, MessageScene, PlanScene } from './StrategyScenes';
 import {
@@ -39,7 +39,7 @@ export const StrategyStage: React.FC<{
   return (
     <StageFrame
       description="Animation: a sample campaign being planned step by step, from the people it is for to a finished brief."
-      tone={hero ? INK : toneFor(step)}
+      tone={hero ? PAGE : toneFor(step)}
       rail={RAIL}
       step={step}
       hero={hero}

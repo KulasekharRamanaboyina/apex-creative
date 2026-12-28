@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { Bell, Check } from 'lucide-react';
-import { EASE, GOLD, INK, StageFrame, type HeroState } from '../story/StageFrame';
+import { EASE, GOLD, INK, PAGE, StageFrame, type HeroState } from '../story/StageFrame';
 import { DEVICES, RAIL, STEP, VITALS, type Business, type Device, type Layout, type Palette } from './content';
 import { HeroWall } from './HeroWall';
 import { LookScene } from './LookScene';
@@ -85,7 +85,7 @@ export const BuildStage: React.FC<BuildStageProps> = ({
   const planning = hero === null && step === STEP.plan;
   const wording = hero === null && step === STEP.words;
   const looking = hero === null && step === STEP.look;
-  const tone = hero ? INK : toneFor(step, palette);
+  const tone = hero ? PAGE : toneFor(step, palette);
   const poses = step === STEP.screens ? TOGETHER[device] : live ? LIVE : ALONE;
 
   /* The set leans gently towards the pointer */

@@ -180,7 +180,7 @@ export const StoryHero: React.FC<{
 }> = ({ pillarName, pillarHref, lines, intro, name, onName, next, ready }) => (
   <section
     data-step="hero"
-    className={`ab-ink ${GUTTER} flex flex-col justify-center pb-16 pt-10 lg:min-h-[100svh] lg:pb-8 lg:pt-20`}
+    className={`ab-paper ${GUTTER} flex flex-col justify-center pb-16 pt-10 lg:min-h-[100svh] lg:pb-8 lg:pt-20`}
   >
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-2 text-sm text-[var(--ab-muted)]">
