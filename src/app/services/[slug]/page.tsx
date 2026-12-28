@@ -5,6 +5,7 @@ import { SERVICES_DATA, SERVICE_PILLARS, getServiceBySlug } from '@/lib/services
 import { constructMetadata } from '@/lib/seo/metadata';
 import { ServiceDetailHero, ServiceProcess } from '@/components/services/ServicesSections';
 import { BrandingStory } from '@/components/services/branding/BrandingStory';
+import { ContentMarketingStory } from '@/components/services/content-marketing/ContentMarketingStory';
 import { CreativeStrategyStory } from '@/components/services/creative-strategy/CreativeStrategyStory';
 import { GraphicDesignStory } from '@/components/services/graphic-design/GraphicDesignStory';
 import { WebsiteDesignStory } from '@/components/services/website-design/WebsiteDesignStory';
@@ -12,6 +13,7 @@ import type { StoryProps } from '@/components/services/story/StoryParts';
 
 const STORIES: Record<string, React.ComponentType<StoryProps> | undefined> = {
   branding: BrandingStory,
+  'content-marketing': ContentMarketingStory,
   'creative-strategy': CreativeStrategyStory,
   'graphic-design': GraphicDesignStory,
   'website-design': WebsiteDesignStory,

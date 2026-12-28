@@ -35,11 +35,13 @@ export const StageFrame: React.FC<{
   reduceMotion: boolean;
   /** Keeps the hero image crisp where it meets the text column. */
   sharpHero?: boolean;
+  /** For a pale hero image: dark step links on it instead of a dark fade behind them. */
+  paleHero?: boolean;
   style?: React.CSSProperties;
   onPointerMove?: React.PointerEventHandler<HTMLDivElement>;
   onPointerLeave?: React.PointerEventHandler<HTMLDivElement>;
   children: React.ReactNode;
-}> = ({ description, tone, rail, step, hero, reduceMotion, sharpHero = false, style, onPointerMove, onPointerLeave, children }) => (
+}> = ({ description, tone, rail, step, hero, reduceMotion, sharpHero = false, paleHero = false, style, onPointerMove, onPointerLeave, children }) => (
   <div
     className={s.stage}
     style={{ ...style, color: tone.fg }}
@@ -65,7 +67,7 @@ export const StageFrame: React.FC<{
     </div>
 
     {children}
-    <div className={s.fade} data-on={hero !== null} data-edge={sharpHero ? 'sharp' : undefined} aria-hidden />
+    <div className={s.fade} data-on={hero !== null && !paleHero} data-edge={sharpHero ? 'sharp' : undefined} aria-hidden />
 
     <div className={s.rail}>
       <nav aria-label="Design steps" className={s.steps}>
@@ -79,6 +81,7 @@ export const StageFrame: React.FC<{
         <button
           type="button"
           className={s.toggle}
+          data-pale={paleHero}
           onClick={hero.toggle}
           aria-label={hero.playing ? 'Pause animation' : 'Play animation'}
         >
