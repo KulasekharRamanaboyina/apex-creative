@@ -1,0 +1,208 @@
+/* One flat poster, sized in em from the stage. Only the APEX colours.
+   The poster's parts are placed in cq units, so they follow it as it changes size. */
+
+.wall {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  font-family: var(--font-inter), Inter, sans-serif;
+  --go: 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+  /* The parts follow the sheet while it resizes, so they need less time of their own */
+  --follow: 0.5s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.lines,
+.poster,
+.side,
+.mix,
+.sheet {
+  --h: 44em;
+  --ph: 36em; /* the poster on its press sheet */
+  /* Fits between the navbar and the step links */
+  font-size: min(1.52cqi, calc((100cqb - 8rem) / 46.5));
+}
+
+/* ---- The sheet ---- */
+.poster {
+  --w: calc(var(--h) * 0.75);
+  container-type: size;
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  top: calc(50% + 0.25rem - var(--h) / 2);
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background-color: var(--ground);
+  color: var(--main);
+  transition: left var(--go), top var(--go), width var(--go), height var(--go), background-color 0.6s ease;
+}
+.poster[data-view='hero'] { left: 0; top: 0; width: 100%; height: 100%; }
+.poster[data-view='solo'] { --w: var(--h); left: calc(50% - 30em); }
+.poster[data-view='square'] { --w: var(--h); }
+.poster[data-view='print'] { --h: var(--ph); }
+.poster[data-view='wide'] { --w: 60em; --h: 28em; }
+.poster[data-view='story'] { --w: calc(var(--h) * 0.53); }
+
+/* ---- The picture ---- */
+.art {
+  position: absolute;
+  left: 8cqw;
+  top: 13cqw;
+  width: 80cqw;
+  height: 80cqw;
+  overflow: visible;
+  transition: left var(--follow), top var(--follow), width var(--follow), height var(--follow);
+}
+.art path { transition: transform 0.95s cubic-bezier(0.7, 0, 0.2, 1), fill 0.6s ease; }
+.ground { fill: var(--ground); }
+.main { fill: var(--main); }
+.second { fill: var(--second); }
+
+/* ---- The words ---- */
+.top {
+  position: absolute;
+  left: 6cqw;
+  right: 6cqw;
+  top: 5cqw;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: 4.1cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: transform var(--go), opacity 0.4s ease, color 0.6s ease;
+}
+.top span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.top span:last-child { flex: none; }
+
+.headline {
+  position: absolute;
+  left: 5.5cqw;
+  bottom: 5cqw;
+  margin: 0;
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: min(18.5cqw, calc(var(--fit) * 88cqw));
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  transform-origin: 0 100%;
+  transition: left var(--follow), bottom var(--follow), font-size var(--follow), transform var(--follow), opacity 0.4s ease, color 0.6s ease;
+}
+.headline > span { display: block; overflow: hidden; padding: 0.04em 0.08em 0.16em 0; margin-bottom: -0.16em; }
+.headline > span > span { display: block; animation: up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards; }
+@keyframes up { from { transform: translateY(115%); } }
+
+/* Hero: the whole stage is the poster */
+.poster[data-view='hero'] .art { --a: min(92cqw, calc(100cqh - 11rem)); left: calc(100cqw - var(--a) - 2.5rem); top: 5.5rem; width: var(--a); height: var(--a); }
+.poster[data-view='hero'] .headline { left: 2.5rem; bottom: 6.75rem; font-size: calc(var(--fit) * (100cqw - min(92cqw, 100cqh - 11rem) - 4.5rem)); }
+.poster[data-view='hero'] .top { left: 2.5rem; right: 2.5rem; top: 5.5rem; font-size: 1.125rem; }
+
+/* Only the picture */
+.poster[data-view='solo'] .art { left: 8cqw; top: 8cqw; width: 84cqw; height: 84cqw; }
+.poster[data-view='solo'] .top,
+.poster[data-view='solo'] .headline { opacity: 0; }
+
+.poster[data-view='square'] .art { left: 38cqw; top: 11cqw; width: 56cqw; height: 56cqw; }
+.poster[data-view='square'] .headline { font-size: min(17cqw, calc(var(--fit) * 80cqw)); }
+.poster[data-view='square'] .top { font-size: 3.4cqw; top: 4.5cqw; }
+.poster[data-view='wide'] .art { left: 3cqw; top: 4cqh; width: 92cqh; height: 92cqh; }
+.poster[data-view='wide'] .headline { left: 49cqw; bottom: 8cqh; font-size: min(17cqw, calc(var(--fit) * 48cqw)); }
+.poster[data-view='wide'] .top { left: 49.5cqw; right: 3cqw; top: 8cqh; font-size: 2.6cqw; }
+.poster[data-view='story'] .art { left: 4cqw; top: 24cqw; width: 92cqw; height: 92cqw; }
+.poster[data-view='story'] .headline { font-size: min(23cqw, calc(var(--fit) * 90cqw)); bottom: 8cqw; }
+.poster[data-view='story'] .top { flex-direction: column; gap: 0.1em; font-size: 6.6cqw; top: 6cqw; }
+
+/* Louder and quieter */
+.poster[data-volume='whisper'] .headline { font-size: 6.4cqw; }
+.poster[data-volume='whisper'] .art { top: 20cqw; }
+.poster[data-volume='shout'] .headline { left: 5cqw; bottom: -1cqw; font-size: min(33cqw, calc(var(--fit) * 112cqw)); transform: rotate(90deg) translate(-117cqw, 0); }
+.poster[data-volume='shout'] .art { left: 60cqw; top: 40cqw; width: 88cqw; height: 88cqw; }
+
+/* Without a grid, nothing quite lines up */
+.poster[data-loose='true'] .art { left: 17cqw; top: 6cqw; }
+.poster[data-loose='true'] .headline { left: 13cqw; bottom: 11cqw; transform: rotate(-7deg); }
+.poster[data-loose='true'] .top { transform: translate(5cqw, 3cqw) rotate(3deg); }
+
+.grid {
+  --line: color-mix(in srgb, var(--main) 55%, transparent);
+  position: absolute;
+  inset: 5cqw 5.5cqw;
+  border: 1px solid var(--line);
+  background-image:
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / 6)),
+    repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px calc(100% / 8));
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--go);
+}
+.grid[data-on='true'] { clip-path: inset(0); }
+
+/* The same grid, carried on across the wall */
+.lines {
+  --cx: calc(var(--h) * 0.75 * 0.89 / 6);
+  --cy: calc(var(--h) * 0.925 / 8);
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, #3a3e3a 1px, transparent 1px), linear-gradient(0deg, #3a3e3a 1px, transparent 1px);
+  background-size: var(--cx) var(--cy);
+  background-position: calc(50% + var(--cx) / 2) calc(50% + var(--cy) / 2 + 0.25rem);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.lines[data-on='true'] { opacity: 1; }
+
+.roller { position: absolute; left: 0; right: 0; top: 100%; height: 14%; background-color: #4a4d4a; animation: roll 1s cubic-bezier(0.6, 0, 0.4, 1) backwards; }
+@keyframes roll { from { top: -14%; } }
+
+/* ---- Beside the poster ---- */
+.side,
+.mix,
+.sheet { position: absolute; left: calc(50% - 30em); top: calc(50% + 0.25rem - var(--h) / 2); width: 60em; height: var(--h); opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+.side[data-on='true'],
+.mix[data-on='true'],
+.sheet[data-on='true'] { opacity: 1; transition: opacity 0.4s ease 0.5s; }
+
+.side { left: calc(50% + 15.2em); width: 14.8em; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 0.8em; }
+.part { display: grid; grid-template: 1fr auto / auto 1fr; align-items: center; column-gap: 1em; padding: 0.9em 1.3em 1em; background-color: #080908; color: #f5f3ef; transition: opacity 0.4s ease; }
+.part[data-used='false'] { opacity: 0.35; }
+.part svg { width: 5em; height: 5em; fill: #ffc900; }
+.part b { justify-self: end; font-family: var(--font-montserrat), Montserrat, sans-serif; font-size: 4em; font-weight: 900; line-height: 1; letter-spacing: -0.05em; }
+.part span { grid-column: 1 / -1; font-size: 1.6em; font-weight: 600; line-height: 1.1; }
+
+.mix { left: calc(50% + 20em); width: 5em; display: flex; flex-direction: column; box-shadow: 0 0 0 0.35em currentColor; }
+.mix i { flex: 1; transition: background-color 0.6s ease; }
+.mix i:nth-child(1) { flex: 6; }
+.mix i:nth-child(2) { flex: 3; }
+
+/* The press sheet: bigger than the poster, with marks showing where to trim */
+.sheet { left: calc(50% - 20em); width: 40em; background-color: #ffffff; color: #080908; }
+.trim { --o: 2.6em; position: absolute; inset: calc((var(--h) - var(--ph)) / 2) calc(20em - var(--ph) * 0.375); }
+.trim::before,
+.trim::after { content: ''; position: absolute; }
+/* Lines at each corner that stop short of the poster */
+.trim::before { inset: 0 -3.2em; border: solid currentColor; border-width: 0.14em 0; clip-path: polygon(0 -1em, var(--o) -1em, var(--o) calc(100% + 1em), calc(100% - var(--o)) calc(100% + 1em), calc(100% - var(--o)) -1em, 100% -1em, 100% calc(100% + 1em), 0 calc(100% + 1em)); }
+.trim::after { inset: -3.2em 0; border: solid currentColor; border-width: 0 0.14em; clip-path: polygon(-1em 0, calc(100% + 1em) 0, calc(100% + 1em) var(--o), -1em var(--o), -1em calc(100% - var(--o)), calc(100% + 1em) calc(100% - var(--o)), calc(100% + 1em) 100%, -1em 100%); }
+.inks { position: absolute; left: 1.6em; top: 50%; display: grid; gap: 0.8em; translate: 0 -50%; }
+.inks i { width: 2.8em; height: 2.8em; border-radius: 50%; box-shadow: inset 0 0 0 0.16em #080908; transition: background-color 0.4s ease; }
+.inks i[data-inked='true'] { background-color: var(--ink); }
+.note { position: absolute; right: 1.2em; top: 50%; font-size: 1.4em; font-weight: 600; line-height: 1; white-space: nowrap; writing-mode: vertical-rl; translate: 0 -50%; }
+
+@media (max-width: 1023px) {
+  .poster[data-view='hero'] .art { --a: calc(100cqh - 8.2rem); left: calc(100cqw - var(--a) - 1.25rem); top: 4.8rem; }
+  .poster[data-view='hero'] .headline { left: 1.25rem; bottom: 5.75rem; font-size: min(3.4rem, calc(var(--fit) * (100cqw - 100cqh + 8.2rem - 2.5rem))); }
+  .poster[data-view='hero'] .top { left: 1.25rem; right: 1.25rem; top: 4.8rem; font-size: 0.875rem; }
+  .poster[data-view='hero'] .top span:last-child { display: none; }
+}
+
+/* Phones: a wider, shorter board */
+@container (max-width: 560px) {
+  .lines,
+  .poster,
+  .side,
+  .mix,
+  .sheet { --h: 37em; --ph: 30em; font-size: min(1.56cqi, calc((100cqb - 7rem) / 37)); }
+  .poster[data-view='solo'] { left: calc(50% - 30em); }
+  .side { left: calc(50% + 8.2em); width: 21.8em; }
+}
