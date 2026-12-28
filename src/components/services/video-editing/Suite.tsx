@@ -15,7 +15,8 @@ import {
   type Pace,
   type Shape,
 } from './content';
-import { Shots, fitWords } from './Shots';
+import { fitWords } from '../story/Scene';
+import { Shots } from './Shots';
 import { useFilmClock } from './useFilmClock';
 import { musicWave, voiceWave } from './waves';
 import s from './Video.module.css';

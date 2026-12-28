@@ -1,8 +1,7 @@
 import React from 'react';
 import { Play } from 'lucide-react';
-import { Scene } from '../story/Scene';
+import { Scene, fitWords } from '../story/Scene';
 import { INCLUDED, clipsFor, type Delivery, type Film } from './content';
-import { fitWords } from './Shots';
 import { Wave } from './Suite';
 import { musicWave, roomWave, voiceWave } from './waves';
 import s from './Video.module.css';
