@@ -41,7 +41,6 @@
   top: 52%;
   height: 0.13em;
   background-color: #080908;
-  transform: scaleX(0);
   transform-origin: left;
 }
 
@@ -60,15 +59,16 @@
 .headline[data-short='true'] { font-size: 9em; }
 
 .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.13em; margin-bottom: -0.1em; }
-.word > span { display: inline-block; padding-right: 0.06em; transform: translateY(115%); }
+.word > span { display: inline-block; padding-right: 0.06em; }
 
 .word > .key {
   padding: 0 0.14em 0.04em 0.1em;
-  background: linear-gradient(#080908, #080908) no-repeat left / 0% 100%;
+  background: linear-gradient(#080908, #080908) no-repeat left / 100% 100%;
+  color: #ffc900;
 }
 
 .next { display: flex; align-items: center; justify-content: space-between; gap: 2em; }
-.who { flex: 1; opacity: 0; font-size: 2.1em; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.who { flex: 1; font-size: 2.1em; font-weight: 600; line-height: 1.25; text-wrap: balance; }
 
 .action {
   position: relative;
@@ -81,7 +81,6 @@
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  opacity: 0;
 }
 
 .pointer {
@@ -92,7 +91,6 @@
   height: 2em;
   fill: #080908;
   stroke: #ffffff;
-  opacity: 0;
 }
 
 /* ---- Five-second count ---- */
@@ -171,8 +169,4 @@
   .clock { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scene { transition: none !important; }
-  .scene *,
-  .scene *::after { animation-duration: 0s !important; animation-delay: 0s !important; }
-}
+/* Reduced motion: the stage switches every animation off, which leaves the finished state above */

@@ -1,8 +1,9 @@
 'use client';
 
 import React from 'react';
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
-import { Bell, Check, Pause, Play } from 'lucide-react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { Bell, Check } from 'lucide-react';
+import { EASE, GOLD, INK, StageFrame, type HeroState } from '../story/StageFrame';
 import { DEVICES, RAIL, STEP, VITALS, type Business, type Device, type Layout, type Palette } from './content';
 import { HeroWall } from './HeroWall';
 import { LookScene } from './LookScene';
@@ -10,8 +11,6 @@ import { PlanScene } from './PlanScene';
 import { SampleSite, toDomain } from './SampleSite';
 import { WordsScene } from './WordsScene';
 import s from './BuildStage.module.css';
-
-const EASE = [0.76, 0, 0.24, 1] as const;
 
 /* ---- Where each screen sits ---- */
 
@@ -42,9 +41,6 @@ const TURN: Record<number, { rotateX: number; rotateY: number; rotateZ: number; 
 
 /* ---- Stage colour per step ---- */
 
-const GOLD = { bg: '#ffc900', fg: '#080908' };
-const INK = { bg: '#0b0c0b', fg: '#f5f3ef' };
-
 const toneFor = (step: number, palette: Palette) => {
   if (step === STEP.plan || step === STEP.speed) return INK;
   if (step === STEP.look) return { bg: palette.fg, fg: palette.bg };
@@ -68,7 +64,7 @@ interface BuildStageProps {
   /** Splash screen has lifted, so the entrance can be seen. */
   ready: boolean;
   /** Set while the hero is in view: the stage shows the wall of websites instead of the build. */
-  hero: { playing: boolean; toggle: () => void } | null;
+  hero: HeroState;
 }
 
 export const BuildStage: React.FC<BuildStageProps> = ({
@@ -114,36 +110,25 @@ export const BuildStage: React.FC<BuildStageProps> = ({
     '--p-accent': palette.accent,
     '--p-on': palette.on,
     '--p-soft': palette.soft,
-    color: tone.fg,
   } as React.CSSProperties;
 
   return (
-    <div className={s.stage} style={vars} data-build-stage onPointerMove={handlePointer} onPointerLeave={settle}>
-      <p className="sr-only">
-        Animation: a sample website being designed step by step, from a plain sketch to a live site.
-      </p>
-
-      {/* Each new stage colour wipes up over the last */}
-      <div className={s.backdrop} style={{ backgroundColor: tone.bg }} aria-hidden>
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={tone.bg}
-            className={s.wash}
-            style={{ backgroundColor: tone.bg }}
-            initial={reduceMotion ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
-            animate={{ clipPath: 'inset(0% 0% 0% 0%)', zIndex: 1 }}
-            exit={{ zIndex: 0, opacity: 0.999 }}
-            transition={{ duration: 0.9, ease: EASE, zIndex: { duration: 0 } }}
-          />
-        </AnimatePresence>
-      </div>
-
+    <StageFrame
+      description="Animation: a sample website being designed step by step, from a plain sketch to a live site."
+      tone={tone}
+      rail={RAIL}
+      step={step}
+      hero={hero}
+      reduceMotion={reduceMotion}
+      style={vars}
+      onPointerMove={handlePointer}
+      onPointerLeave={settle}
+    >
       <motion.div className={s.wallLean} style={{ rotateX, rotateY }}>
         <HeroWall on={ready && hero !== null} playing={hero?.playing === true && !reduceMotion} name={typedName} />
       </motion.div>
       <PlanScene on={planning} name={name} layout={layout} business={business} />
       <WordsScene on={wording} business={business} />
-      <div className={s.fade} data-on={hero !== null} aria-hidden />
 
       <div className={s.body} aria-hidden>
         <div className={s.scene}>
@@ -214,26 +199,6 @@ export const BuildStage: React.FC<BuildStageProps> = ({
 
       {/* After the devices, so it gets the pointer */}
       <LookScene on={looking} name={name} business={business} palette={palette} reduceMotion={reduceMotion} />
-
-      <div className={s.rail}>
-        <nav aria-label="Design steps" className={s.steps}>
-          {RAIL.map((r) => (
-            <a key={r.id} href={`#${r.id}`} data-done={!hero && step >= r.step} aria-current={!hero && step === r.step ? 'step' : undefined}>
-              {r.label}
-            </a>
-          ))}
-        </nav>
-        {hero && !reduceMotion && (
-          <button
-            type="button"
-            className={s.toggle}
-            onClick={hero.toggle}
-            aria-label={hero.playing ? 'Pause animation' : 'Play animation'}
-          >
-            {hero.playing ? <Pause aria-hidden /> : <Play aria-hidden />}
-          </button>
-        )}
-      </div>
-    </div>
+    </StageFrame>
   );
 };

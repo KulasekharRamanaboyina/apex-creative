@@ -4,7 +4,14 @@ import { ArrowUpRight } from 'lucide-react';
 import { SERVICES_DATA, SERVICE_PILLARS, getServiceBySlug } from '@/lib/services/data';
 import { constructMetadata } from '@/lib/seo/metadata';
 import { ServiceDetailHero, ServiceProcess } from '@/components/services/ServicesSections';
+import { BrandingStory } from '@/components/services/branding/BrandingStory';
 import { WebsiteDesignStory } from '@/components/services/website-design/WebsiteDesignStory';
+import type { StoryProps } from '@/components/services/story/StoryParts';
+
+const STORIES: Record<string, React.ComponentType<StoryProps> | undefined> = {
+  branding: BrandingStory,
+  'website-design': WebsiteDesignStory,
+};
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -50,10 +57,12 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   const pillar = SERVICE_PILLARS.find((p) => p.id === service.category) ?? SERVICE_PILLARS[0];
   const related = SERVICES_DATA.filter((s) => s.category === service.category && s.slug !== service.slug);
-  // Website design has its own interactive page.
-  if (service.slug === 'website-design') {
+
+  // These services have their own interactive page.
+  const Story = STORIES[service.slug];
+  if (Story) {
     return (
-      <WebsiteDesignStory
+      <Story
         pillarName={pillar.name}
         pillarHref={`/services#${pillar.id.toLowerCase()}`}
         related={related.map((s) => ({ slug: s.slug, title: shortTitle(s.title), description: s.shortDescription }))}
