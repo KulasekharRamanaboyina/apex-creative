@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/ensure-wasm-swc.mjs",
+    "predev": "node scripts/ensure-wasm-swc.mjs && node scripts/ensure-wasm-tailwind.mjs",
     "dev": "next dev --webpack",
-    "prebuild:local": "node scripts/ensure-wasm-swc.mjs",
+    "prebuild:local": "node scripts/ensure-wasm-swc.mjs && node scripts/ensure-wasm-tailwind.mjs",
     "build:local": "next build --webpack",
     "build": "next build",
     "start": "next start",

@@ -873,6 +873,23 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 .apex-page .ab-btn-ink:hover { transform: translateY(-2px); }
 .apex-page .ab-btn-ink:focus-visible { outline-color: #080908; }
 
+/* Black in both themes, for sections that sit against dark imagery */
+.apex-page .ab-ink {
+  --ab-bg: #080908;
+  --ab-fg: #f5f3ef;
+  --ab-hi: #ffc900;
+  background-color: var(--ab-bg);
+  color: var(--ab-fg);
+  --ab-muted: color-mix(in srgb, var(--ab-fg) 68%, transparent);
+  --ab-line: color-mix(in srgb, var(--ab-fg) 28%, transparent);
+}
+
+/* Website design page: the navbar sits over the gold build stage for the whole
+   page, so its glass is more solid there to keep the links readable. */
+:root[data-theme]:has([data-build-stage]) .apex-dock {
+  background: color-mix(in srgb, var(--apex-white) 90%, transparent);
+}
+
 /* Service strip: slow loop, pauses on hover or keyboard focus */
 .apex-page .ab-strip { overflow: hidden; }
 .apex-page .ab-strip-track { animation: ab-strip 55s linear infinite; }

@@ -1,0 +1,192 @@
+/* One page twice: the client's brand, with a stock template over it that wipes away.
+   Everything is sized in em from the stage's width and height. */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* level with the devices, so it gets the pointer */
+  container-type: size;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
+}
+
+.scene[data-on='true'] { opacity: 1; visibility: visible; transition: opacity 0.4s ease 0.3s, visibility 0s; }
+
+.board {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 0.25rem);
+  width: 60em;
+  height: 44em;
+  /* Fits between the navbar and the step links */
+  font-size: min(1.52cqi, calc((100cqb - 8rem) / 46.5));
+  transform: translate(-50%, -50%);
+  touch-action: pan-y;
+}
+
+.board p { margin: 0; }
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: 6em minmax(0, 1fr) 6em / 30em minmax(0, 1fr);
+  background-color: var(--p-bg);
+  color: var(--p-fg);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.nav {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2em;
+  padding: 0 2.6em;
+  white-space: nowrap;
+}
+
+.nav b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 2.3em;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.nav > span { display: flex; gap: 1.4em; font-size: 1.4em; font-weight: 600; }
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 1em 0 2.6em;
+  background-color: var(--p-accent);
+  color: var(--p-on);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.headline {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 4.7em;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.headline[data-long='true'] { font-size: 4.1em; }
+
+.copy .sub { margin-top: 0.9em; font-size: 1.6em; line-height: 1.35; text-wrap: balance; }
+
+.action {
+  margin-top: 1.1em;
+  padding: 0.85em 1.4em;
+  background-color: var(--p-on);
+  color: var(--p-accent);
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 1.8em;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.photo { position: relative; overflow: hidden; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* The brand's type and colours */
+.system { grid-column: 1 / -1; display: grid; grid-template-columns: 11em 19em 1fr; }
+
+.system > span {
+  display: flex;
+  align-items: flex-end;
+  padding: 0.6em 0.8em;
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.system > .type {
+  align-items: center;
+  padding: 0 0 0 0.6em;
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-size: 4em;
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  text-transform: none;
+}
+
+/* ---- Template ---- */
+.template { background-color: #efefef; color: #8b8b8b; }
+
+.template .nav b,
+.template .headline,
+.template .action,
+.template .system > .type { font-family: Arial, Helvetica, sans-serif; font-weight: 400; letter-spacing: 0; }
+
+.template .copy { background-color: #e6e6e6; color: inherit; }
+.template .action { background-color: #cfcfcf; color: #777777; }
+.template .photo { background-color: #d9d9d9; }
+/* Centred in the strip that stays visible */
+.template .photo svg { position: absolute; right: 2.9em; top: 50%; width: 5em; height: 5em; color: #a3a3a3; transform: translateY(-50%); }
+.template .system > span { background-color: #dddddd; }
+.template .system > span:nth-child(odd) { background-color: #cccccc; }
+
+/* ---- Dividing line ---- */
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.4em;
+  margin-left: -0.2em;
+  background-color: #ffffff;
+  cursor: ew-resize;
+}
+
+.handle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 4.4em;
+  height: 4.4em;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #080908;
+  transform: translate(-50%, -50%);
+}
+
+.handle svg { width: 2.2em; height: 2.2em; }
+
+.yours,
+.theirs {
+  position: absolute;
+  top: 5.2em;
+  padding: 0.5em 0.8em;
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.yours { right: 100%; background-color: #080908; color: #ffffff; }
+.theirs { left: 100%; background-color: #ffffff; color: #5c5c5c; }
+
+/* Phones: drop the type and colour strip so the page can be read */
+@container (max-width: 560px) {
+  .board { width: 60em; height: 37em; font-size: min(1.56cqi, calc((100cqb - 7rem) / 37)); }
+  .page { grid-template-rows: 6em minmax(0, 1fr); }
+  .system { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .scene * { transition: none !important; }
+}
