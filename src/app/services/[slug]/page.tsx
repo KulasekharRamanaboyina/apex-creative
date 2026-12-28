@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { SERVICES_DATA, SERVICE_PILLARS, getServiceBySlug } from '@/lib/services/data';
 import { constructMetadata } from '@/lib/seo/metadata';
 import { ServiceDetailHero, ServiceProcess } from '@/components/services/ServicesSections';
+import { WebsiteDesignStory } from '@/components/services/website-design/WebsiteDesignStory';
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -49,6 +50,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   const pillar = SERVICE_PILLARS.find((p) => p.id === service.category) ?? SERVICE_PILLARS[0];
   const related = SERVICES_DATA.filter((s) => s.category === service.category && s.slug !== service.slug);
+  // Website design has its own interactive page.
+  if (service.slug === 'website-design') {
+    return (
+      <WebsiteDesignStory
+        pillarName={pillar.name}
+        pillarHref={`/services#${pillar.id.toLowerCase()}`}
+        related={related.map((s) => ({ slug: s.slug, title: shortTitle(s.title), description: s.shortDescription }))}
+      />
+    );
+  }
+
   const otherPillars = SERVICE_PILLARS.filter((p) => p.id !== service.category);
 
   // Browse order follows the Services page: by service, then as listed.
