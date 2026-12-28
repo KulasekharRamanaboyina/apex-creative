@@ -1,10 +1,7 @@
 import React from 'react';
+import { fitWords } from '../story/Scene';
 import { small, type Clip, type Film } from './content';
 import s from './Video.module.css';
-
-/** Sizes a name by its longest word, so it can wrap but never break. */
-export const fitWords = (text: string, room: number, max: number) =>
-  Math.min(max, room / (Math.max(...text.split(/\s+/).map((w) => Array.from(w).length)) * 0.72));
 
 /** The film's picture. All shots are on the page, so a cut never waits for an image. */
 export const Shots: React.FC<{ film: Film; clip: Clip; name?: string; room?: number }> = ({ film, clip, name, room = 52 }) => (

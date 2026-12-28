@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { FILMS, clipsFor, lengthOf, small } from './content';
-import { Shots, fitWords } from './Shots';
+import { fitWords } from '../story/Scene';
+import { Shots } from './Shots';
 import { useFilmClock } from './useFilmClock';
 import { voiceWave } from './waves';
 import s from './Video.module.css';

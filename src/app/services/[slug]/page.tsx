@@ -8,6 +8,7 @@ import { BrandingStory } from '@/components/services/branding/BrandingStory';
 import { ContentMarketingStory } from '@/components/services/content-marketing/ContentMarketingStory';
 import { CreativeStrategyStory } from '@/components/services/creative-strategy/CreativeStrategyStory';
 import { GraphicDesignStory } from '@/components/services/graphic-design/GraphicDesignStory';
+import { MotionGraphicsStory } from '@/components/services/motion-graphics/MotionGraphicsStory';
 import { VideoEditingStory } from '@/components/services/video-editing/VideoEditingStory';
 import { WebsiteDesignStory } from '@/components/services/website-design/WebsiteDesignStory';
 import type { StoryProps } from '@/components/services/story/StoryParts';
@@ -17,6 +18,7 @@ const STORIES: Record<string, React.ComponentType<StoryProps> | undefined> = {
   'content-marketing': ContentMarketingStory,
   'creative-strategy': CreativeStrategyStory,
   'graphic-design': GraphicDesignStory,
+  'motion-graphics': MotionGraphicsStory,
   'video-editing': VideoEditingStory,
   'website-design': WebsiteDesignStory,
 };
