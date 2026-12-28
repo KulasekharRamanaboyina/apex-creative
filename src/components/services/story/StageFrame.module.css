@@ -13,20 +13,20 @@
 .backdrop,
 .wash { position: absolute; inset: 0; }
 
-/* Joins the wall to the black hero, and keeps the step links readable */
+/* Joins the wall to the hero text, and keeps the step links readable */
 .fade {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: linear-gradient(0deg, #080908 3rem, transparent 9rem), linear-gradient(90deg, #080908, transparent 16%);
+  background-image: linear-gradient(0deg, var(--ab-paper) 3rem, transparent 9rem), linear-gradient(90deg, var(--ab-paper), transparent 16%);
   opacity: 0;
   transition: opacity 0.5s ease;
 }
 
 .fade[data-on='true'] { opacity: 1; }
 /* For a hero image with clean edges: only the step links need it */
-.stage .fade[data-edge='sharp'] { background-image: linear-gradient(0deg, rgb(8 9 8 / 92%) 2.5rem, transparent 6.5rem); }
+.stage .fade[data-edge='sharp'] { background-image: linear-gradient(0deg, color-mix(in srgb, var(--ab-paper) 92%, transparent) 2.5rem, transparent 6.5rem); }
 
 /* ---- Step rail ---- */
 .rail {
@@ -70,12 +70,9 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background-color: #f5f3ef;
-  color: #080908;
   cursor: pointer;
 }
 
-.toggle[data-pale='true'] { background-color: #080908; color: #f5f3ef; }
 .toggle svg { width: 1rem; height: 1rem; fill: currentColor; }
 
 @media (min-width: 1024px) {
@@ -85,7 +82,8 @@
 }
 
 @media (max-width: 1023px) {
-  .fade { background-image: linear-gradient(0deg, #080908 2.5rem, transparent 6rem); }
+  .fade { background-image: linear-gradient(0deg, var(--ab-paper) 2.5rem, transparent 6rem); }
+  .stage .fade[data-edge='sharp'] { background-image: linear-gradient(0deg, color-mix(in srgb, var(--ab-paper) 92%, transparent) 2.5rem, transparent 4.5rem); }
 }
 
 /* Its layers stack among themselves, below everything else on the stage */

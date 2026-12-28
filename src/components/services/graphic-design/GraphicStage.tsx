@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { GOLD, INK, StageFrame, type HeroState } from '../story/StageFrame';
+import { GOLD, INK, PAGE, StageFrame, type HeroState } from '../story/StageFrame';
 import { Poster, type View } from './Poster';
 import { PATHS, countOf, type Kind } from './shapes';
 import {
@@ -58,7 +58,9 @@ export const GraphicStage: React.FC<{
   const printing = !inHero && step === STEP.print;
   const colours = printing
     ? (PLATES.find((p) => p.id === plate) ?? PLATES[2])
-    : palette(inHero ? HERO_PALETTE[subject.id] : (STEP_PALETTE[step] ?? colour));
+    : inHero
+      ? HERO_PALETTE[subject.id]
+      : palette(STEP_PALETTE[step] ?? colour);
 
   let view: View = 'poster';
   if (inHero) view = 'hero';
@@ -67,7 +69,7 @@ export const GraphicStage: React.FC<{
   else if (step === STEP.sizes) view = format;
 
   // The wall is always a different colour from the poster
-  const tone = inHero || printing || colours.ground === GOLD.bg ? INK : GOLD;
+  const tone = inHero ? PAGE : printing || colours.ground === GOLD.bg ? INK : GOLD;
   const on = (at: number) => !inHero && step === at;
 
   return (

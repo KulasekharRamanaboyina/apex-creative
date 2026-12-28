@@ -42,7 +42,15 @@ export const PALETTES: Palette[] = [
 export const palette = (id: PaletteId) => PALETTES.find((p) => p.id === id) ?? PALETTES[0];
 
 /** The colours each subject wears in the hero. */
-export const HERO_PALETTE: Record<SubjectId, PaletteId> = { music: 'yellow', coffee: 'white', flowers: 'yellow', bikes: 'white' };
+type Colours = Pick<Palette, 'ground' | 'main' | 'second'>;
+/** White with black shapes in the light theme, black with white shapes in the dark one. */
+const PAGE: Colours = { ground: 'var(--ab-paper)', main: 'var(--ab-ink)', second: YELLOW };
+export const HERO_PALETTE: Record<SubjectId, Colours> = {
+  music: PAGE,
+  coffee: PALETTES[0],
+  flowers: PAGE,
+  bikes: PALETTES[0],
+};
 
 export type Order = 'loose' | 'grid';
 export const ORDERS: { id: Order; label: string }[] = [

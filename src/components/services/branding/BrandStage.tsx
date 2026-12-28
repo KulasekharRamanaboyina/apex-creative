@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { GOLD, INK, StageFrame, type HeroState, type Tone } from '../story/StageFrame';
+import { GOLD, INK, PAGE, StageFrame, type HeroState, type Tone } from '../story/StageFrame';
 import { BrandMosaic } from './BrandMosaic';
 import { ColourScene, IdeaScene, LogoScene, PlacesScene, RulesScene, VoiceScene } from './BrandScenes';
 import { RAIL, STEP, type Brand, type BrandColours, type LogoStyle, type Misuse, type Place, type ToneId } from './content';
@@ -35,7 +35,7 @@ export const BrandStage: React.FC<{
   return (
     <StageFrame
       description="Animation: a sample brand being built step by step, from one idea to a logo, colours, a voice and the rules for using them."
-      tone={hero ? INK : toneFor(step, colours)}
+      tone={hero ? PAGE : toneFor(step, colours)}
       rail={RAIL}
       step={step}
       hero={hero}

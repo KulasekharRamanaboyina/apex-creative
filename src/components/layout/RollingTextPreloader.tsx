@@ -12,9 +12,9 @@ import gsap from 'gsap';
  * rolls in from underneath.
  */
 
-// APEX in off-white, CREATIVE in brand yellow (both faces of each letter).
+// APEX in off-white (black where the splash is white, see index.css), CREATIVE in brand yellow (both faces of each letter).
 const WORDS = [
-  { text: 'APEX', color: '#f5f3ef' },
+  { text: 'APEX', color: 'var(--splash-text, #f5f3ef)' },
   { text: 'CREATIVE', color: '#ffc900' },
 ];
 
@@ -82,7 +82,7 @@ export const RollingTextPreloader: React.FC<{ onComplete: () => void }> = ({ onC
                 {/* invisible copy keeps the letter's width in the line */}
                 <span className="invisible">{char}</span>
                 {/* front face */}
-                <span style={{ ...faceBase, color }}>{char}</span>
+                <span style={{ ...faceBase, color, WebkitTextFillColor: color }}>{char}</span>
                 {/* bottom face: rolls up to the front as the drum turns */}
                 <span
                   style={{
@@ -91,6 +91,8 @@ export const RollingTextPreloader: React.FC<{ onComplete: () => void }> = ({ onC
                     transformOrigin: '50% 50% -0.5em',
                     transform: 'rotateX(-90deg)',
                     color,
+                    // dark theme sets a white fill on <body>, which would win over color
+                    WebkitTextFillColor: color,
                   }}
                 >
                   {char}
