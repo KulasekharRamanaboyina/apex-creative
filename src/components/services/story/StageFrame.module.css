@@ -75,6 +75,7 @@
   cursor: pointer;
 }
 
+.toggle[data-pale='true'] { background-color: #080908; color: #f5f3ef; }
 .toggle svg { width: 1rem; height: 1rem; fill: currentColor; }
 
 @media (min-width: 1024px) {
