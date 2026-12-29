@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { Scene } from '../story/Scene';
 import { CAMERA, FRONT, LENS, SAMPLE_NAME, SIDE } from './content';
-import { fitLines, toLines } from './lines';
+import { fitLines, toLines } from '../story/lines';
 import { Product } from './Product';
 import s from './Photo.module.css';
 
