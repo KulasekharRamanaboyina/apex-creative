@@ -1,0 +1,87 @@
+/* A working shop. Whatever the visitor picks goes through the bag, the till and the post.
+   Drawn on a 600 by 440 board. Everything rests in its finished state; animations only play it in. */
+
+.scene { font-family: var(--font-inter), Inter, sans-serif; }
+.board { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #080908; }
+/* Something the visitor clicked still drops into the bag while paused */
+.board[data-playing='false'] *:not([data-live='true'], [data-live='true'] *) { animation-play-state: paused !important; }
+
+.head,
+.print,
+.price,
+.count text,
+.button text { font-family: var(--font-montserrat), Montserrat, sans-serif; font-weight: 900; letter-spacing: -0.045em; }
+.plain { font-weight: 500; }
+.print { pointer-events: none; }
+.print[data-on='ink'] { fill: #ffc900; }
+.button text { fill: #ffffff; letter-spacing: -0.03em; }
+.dashes { fill: none; stroke: #080908; stroke-width: 2; stroke-dasharray: 5 5; }
+.lens { fill: none; stroke: #080908; stroke-width: 3; }
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
+@keyframes riseIn { from { transform: translateY(60px); opacity: 0; } }
+.arrive { animation: riseIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.late { animation: riseIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s backwards; }
+.dealt { animation: riseIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards; }
+
+/* ---- Hero ---- */
+.stripe { pointer-events: none; }
+.forSale { cursor: pointer; transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.forSale:hover { transform: scale(1.06); }
+.across,
+.down { pointer-events: none; }
+.across { opacity: 0; animation: across 0.95s linear; }
+.down { transform-box: fill-box; transform-origin: center; animation: down 0.95s cubic-bezier(0.5, -0.45, 0.8, 0.6); }
+@keyframes across { 0% { opacity: 1; } 92% { opacity: 1; } 100% { transform: translateX(var(--dx)); opacity: 0; } }
+@keyframes down { 100% { transform: translateY(var(--dy)) scale(0.12); } }
+.count circle,
+.count text { transform-box: fill-box; transform-origin: center; animation: bump 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes bump { 40% { transform: scale(1.35); } }
+
+/* ---- Browse and choose ---- */
+.tile { transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.4s; }
+.tileBack { transition: height 0.5s; }
+.price { animation: appear 0.4s 0.4s backwards; }
+.typing { font-weight: 600; animation: wipe 0.5s steps(4) 0.1s backwards; }
+.swap { transform-box: fill-box; transform-origin: center; animation: swap 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes swap { from { transform: scale(0.92); opacity: 0.3; } }
+.ring { transform-box: fill-box; transform-origin: center; animation: ring 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes ring { from { transform: scale(1.5); opacity: 0; } }
+
+/* ---- Bag ---- */
+.drawer { animation: drawer 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.3s backwards; }
+@keyframes drawer { from { transform: translateX(300px); } }
+.slideIn { animation: slideIn 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) 0.1s backwards; }
+@keyframes slideIn { from { transform: translateX(60px); opacity: 0; } }
+.fill { transform-box: fill-box; transform-origin: 0 50%; transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1); }
+
+/* ---- Pay ---- */
+.stamp { animation: pop 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) 0.9s backwards; }
+.card { animation: card 0.8s cubic-bezier(0.3, 0.9, 0.3, 1) 0.1s backwards; }
+@keyframes card { from { transform: translateY(-280px); } }
+/* The till feeds paper in short pulls */
+.printing { animation: printing 1.5s steps(9) 1.2s backwards; }
+@keyframes printing { from { transform: translateY(-330px); } }
+
+/* ---- Stock ---- */
+.hanger { fill: none; stroke: #080908; stroke-width: 3; }
+.hung { transition: transform 0.55s cubic-bezier(0.6, 0, 0.3, 1) var(--wait), opacity 0.45s var(--wait); }
+.hung[data-gone='true'] { transform: translateY(70px); opacity: 0; }
+.note { animation: wipe 0.5s cubic-bezier(0.7, 0, 0.2, 1) 0.6s backwards; }
+
+/* ---- Send ---- */
+.drop { animation: drop 0.8s cubic-bezier(0.4, 0, 0.6, 1.25) 0.1s backwards; }
+@keyframes drop { from { transform: translateY(-160px); opacity: 0; } }
+.road { fill: none; stroke: #080908; stroke-width: 8; stroke-dasharray: 60 40; animation: road 0.7s linear infinite; }
+@keyframes road { to { stroke-dashoffset: 100; } }
+.van { animation: van 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), jolt 0.5s ease-in-out 0.9s infinite; }
+@keyframes van { from { transform: translateX(-640px); } }
+@keyframes jolt { 50% { transform: translateY(-3px); } }
+.bubble { transform-box: fill-box; transform-origin: 50% 100%; animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.9s backwards; }
+.dot { transition: fill 0.3s 0.4s; }
+
+/* ---- What you get ---- */
+.grow { animation: grow 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) var(--delay) backwards; }
+@keyframes grow { from { transform: translateY(var(--rise)); } }

@@ -7,6 +7,7 @@ import { ServiceDetailHero, ServiceProcess } from '@/components/services/Service
 import { BrandingStory } from '@/components/services/branding/BrandingStory';
 import { ContentMarketingStory } from '@/components/services/content-marketing/ContentMarketingStory';
 import { CreativeStrategyStory } from '@/components/services/creative-strategy/CreativeStrategyStory';
+import { EcommerceStory } from '@/components/services/ecommerce/EcommerceStory';
 import { GraphicDesignStory } from '@/components/services/graphic-design/GraphicDesignStory';
 import { LandingPagesStory } from '@/components/services/landing-pages/LandingPagesStory';
 import { MotionGraphicsStory } from '@/components/services/motion-graphics/MotionGraphicsStory';
@@ -19,6 +20,7 @@ const STORIES: Record<string, React.ComponentType<StoryProps> | undefined> = {
   branding: BrandingStory,
   'content-marketing': ContentMarketingStory,
   'creative-strategy': CreativeStrategyStory,
+  ecommerce: EcommerceStory,
   'graphic-design': GraphicDesignStory,
   'landing-pages': LandingPagesStory,
   'motion-graphics': MotionGraphicsStory,
