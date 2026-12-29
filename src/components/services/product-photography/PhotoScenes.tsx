@@ -25,7 +25,7 @@ import {
   type Use,
 } from './content';
 import { Marks } from './Marks';
-import { fitLines, toLines } from './lines';
+import { fitLines, toLines } from '../story/lines';
 import { Product } from './Product';
 import s from './Photo.module.css';
 

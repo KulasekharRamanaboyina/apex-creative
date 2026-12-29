@@ -1,0 +1,106 @@
+/* A sample campaign: visitors are paper planes, and there's one place to land.
+   Drawn on a 600 by 440 board. Everything rests in its finished state; animations only play it in. */
+
+.scene { font-family: var(--font-inter), Inter, sans-serif; }
+.board { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #080908; }
+/* A plane the visitor throws still flies while paused */
+.board[data-playing='false'] *:not([data-thrown] *) { animation-play-state: paused !important; }
+.board rect,
+.board path,
+.board image { vector-effect: none; }
+
+.brand,
+.headline,
+.cupName,
+.button text,
+.bubble text,
+.tag text,
+.question text,
+.plusOne text { font-family: var(--font-montserrat), Montserrat, sans-serif; font-weight: 900; letter-spacing: -0.045em; }
+.sub { font-weight: 500; opacity: 0.8; }
+.link { font-weight: 600; opacity: 0.75; }
+.check { fill: none; stroke: #080908; stroke-width: 6; }
+.cupName { fill: #080908; }
+
+@keyframes pop { from { transform: scale(0); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
+@keyframes riseIn { from { transform: translateY(60px); opacity: 0; } }
+
+/* ---- Planes ---- */
+.wing { fill: #ffffff; stroke: #080908; stroke-width: 2.5; }
+.fold { fill: #cfccc3; stroke: #080908; stroke-width: 2.5; }
+.flight { offset-distance: 100%; offset-rotate: auto; offset-anchor: 0 0; pointer-events: none; animation: fly var(--secs) cubic-bezier(0.35, 0, 0.35, 1) var(--delay) backwards; }
+@keyframes fly { 0% { offset-distance: 0%; opacity: 0; } 5% { opacity: 1; } 100% { offset-distance: 100%; } }
+/* Slips into the button it lands on */
+.flight[data-end='land'] { opacity: 0; animation-name: land; }
+@keyframes land { 0% { offset-distance: 0%; opacity: 0; } 5% { opacity: 1; } 88% { transform: none; } 97% { opacity: 1; } 100% { offset-distance: 100%; transform: scale(0.2); opacity: 0; } }
+/* Caught mid-air when motion is off */
+.flight[data-loop='true'] { offset-distance: 55%; opacity: 1; animation-name: circuit; animation-iteration-count: infinite; animation-timing-function: linear; }
+@keyframes circuit {
+  0% { offset-distance: 0%; opacity: 0; animation-timing-function: cubic-bezier(0.35, 0.1, 0.45, 1); }
+  4% { opacity: 1; }
+  43% { transform: none; opacity: 1; }
+  50%, 100% { offset-distance: 100%; transform: scale(0.2); opacity: 0; }
+}
+
+/* ---- The page ---- */
+.board [data-look='gold'] { --sheet: #ffc900; --text: #080908; --button: #080908; --label: #ffffff; }
+.board [data-look='white'] { --sheet: #ffffff; --text: #080908; --button: #080908; --label: #ffffff; --sun: #ffc900; }
+.board [data-look='ink'] { --sheet: #2b2d2a; --text: #ffffff; --button: #ffc900; --label: #080908; --sun: #ffc900; }
+.sheet { fill: var(--sheet); }
+.sun { fill: var(--sun); }
+.board [data-look] > .brand,
+.board [data-look] > .headline,
+.board [data-look] > .sub { fill: var(--text); }
+.button { transform-box: fill-box; transform-origin: center; }
+.button rect { fill: var(--button, #080908); }
+.button text { fill: var(--label, #ffffff); letter-spacing: -0.03em; }
+.pageCup { transform-box: fill-box; transform-origin: 50% 100%; animation: cupIn 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) 0.15s backwards; }
+@keyframes cupIn { from { transform: translateY(40px) scale(0.86); opacity: 0; } }
+[data-pulse='true'] .button { animation: bump 1.3s ease-out 1.7s infinite; }
+@keyframes bump { 0% { transform: scale(1.07); } 24%, 100% { transform: none; } }
+
+/* ---- Hero ---- */
+.hero { cursor: crosshair; }
+.plusOne { transform-box: fill-box; transform-origin: center; animation: plus 1.3s ease-out 1.7s infinite backwards; }
+.plusOne circle { fill: #ffffff; }
+@keyframes plus { 0% { transform: scale(0); } 18% { transform: scale(1.15); } 30%, 60% { transform: none; opacity: 1; } 85%, 100% { transform: translateY(-26px); opacity: 0; } }
+
+/* ---- Scenes ---- */
+.board [data-box='ink'] rect { fill: #080908; }
+.board [data-box='ink'] text { fill: #ffffff; }
+.board [data-box='gold'] rect { fill: #ffc900; }
+.board [data-box='grey'] rect { fill: #e4e1d9; }
+.arrive { animation: riseIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.late { animation: riseIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s backwards; }
+.dealt { animation: riseIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards; }
+.bubble { transform-box: fill-box; transform-origin: 50% 100%; animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) var(--delay) backwards; }
+.bubble path { fill: #080908; }
+.bubble text { fill: #ffffff; }
+
+.scroll { transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1); }
+.pointer { transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1); }
+.question rect { fill: #2b2d2a; transition: fill 0.4s 0.4s; }
+.question text { fill: #f5f3ef; transition: fill 0.4s 0.4s; }
+.question[data-state='now'] rect { fill: #ffc900; }
+.question[data-state='now'] text { fill: #080908; }
+.question[data-state='done'] rect { fill: #f5f3ef; }
+.question[data-state='done'] text { fill: #080908; text-decoration: line-through; text-decoration-thickness: 3px; }
+
+.box { fill: #f1efea; }
+.field { animation: riseIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards; }
+.typed { transform-box: fill-box; transform-origin: 0 50%; animation: typed 0.6s steps(8) var(--delay) backwards; }
+@keyframes typed { from { transform: scaleX(0); } }
+.typing { font-weight: 600; animation: wipe 1s steps(16) 0.7s backwards; }
+.tapped { animation: tapped 0.4s ease-out var(--delay); }
+@keyframes tapped { 45% { transform: scale(0.93); } }
+.done { animation: wipe 0.6s cubic-bezier(0.7, 0, 0.2, 1) 2.45s backwards; }
+
+.tag { animation: appear 0.3s backwards; }
+.mark { transform-box: fill-box; transform-origin: center; animation: pop 0.35s cubic-bezier(0.3, 1.7, 0.5, 1) var(--delay) backwards; }
+.verdict { animation: wipe 0.6s cubic-bezier(0.7, 0, 0.2, 1) var(--delay) backwards; }
+
+.row { animation: rowIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) var(--delay) backwards; }
+@keyframes rowIn { from { transform: translateX(80px); opacity: 0; } }
+.newest { fill: #ffc900; }
