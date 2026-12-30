@@ -53,7 +53,7 @@ const STEPS = [
     desc: "Launch isn't the finish line. We watch how people respond, test new ideas and keep improving search, ads and content based on what the numbers show.",
     points: ['Performance reviews', 'Creative testing', 'Search and ads improvements'],
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71',
-    imageAlt: 'Analytics dashboard with performance charts'
+    imageAlt: 'Analytics screen with performance charts'
   }
 ];
 

@@ -41,9 +41,9 @@ export const SERVICE_PILLARS: {
     id: 'DIGITAL',
     name: 'Websites & systems',
     short: 'Websites',
-    summary: 'Websites, landing pages, online stores, CRM, ERP and dashboards.',
+    summary: 'Websites, landing pages, online stores and ERP systems.',
     intro:
-      'Websites, landing pages and online stores that load fast and convert, plus the CRM, ERP and dashboards behind them, designed, built and connected in-house.',
+      'Websites, landing pages and online stores that load fast and convert, plus the ERP systems behind them, designed, built and connected in-house.',
   },
   {
     id: 'GROWTH',
@@ -130,7 +130,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       'Monthly Visual Content Libraries',
       'Custom Motion Reels & Short-Form Video',
       'Copywriting & Hashtag Taxonomies',
-      'Performance Analytics Dashboards'
+      'Performance Analytics Reports'
     ],
     process: [
       { step: '01', name: 'Channel Blueprint', desc: 'Defining channel-specific visual tone, posting rhythms, and pillar topics.' },
@@ -158,7 +158,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       'Ad Creative Matrices (Static & Video)',
       'Campaign Architecture Diagrams',
       'Custom Conversion Landing Pages',
-      'Real-Time Performance Dashboards'
+      'Real-Time Performance Reports'
     ],
     process: [
       { step: '01', name: 'Funnel Audit', desc: 'Mapping audience intent signals and high-converting landing touchpoints.' },
@@ -290,7 +290,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     capabilities: [
       'Campaign & Product Launch Landing Pages',
       'Conversion-Focused Copy Structure & Layout',
-      'Lead Capture Forms & CRM Hand-off',
+      'Lead Capture Forms & Sales Hand-off',
       'A/B Testing Variants & Experiment Setup',
       'Fast-Loading, Mobile-First Builds'
     ],
@@ -336,34 +336,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
     whyItMatters: 'E-commerce success hinges on combining luxury visual presentation with instant, frictionless purchasing.'
   },
 
-  // CRM SYSTEMS
-  {
-    slug: 'crm-systems',
-    title: 'CRM Systems',
-    category: 'DIGITAL',
-    shortDescription: 'CRM setup, custom pipelines and integrations so every lead and customer lives in one place.',
-    heroStatement: 'A CRM your team actually uses: pipelines that match how you sell, connected to your website, ads and email.',
-    capabilities: [
-      'CRM Selection, Setup & Data Migration',
-      'Custom Sales Pipelines, Stages & Fields',
-      'Website, Form & Ad Lead Integrations',
-      'Automated Follow-ups, Tasks & Notifications',
-      'Custom CRM Dashboards & Reporting'
-    ],
-    deliverables: [
-      'Configured CRM with Your Pipelines & Fields',
-      'Migrated Contact & Deal Records',
-      'Connected Lead Sources & Automations',
-      'Team Training Session & Usage Guide'
-    ],
-    process: [
-      { step: '01', name: 'Sales Process Mapping', desc: 'Documenting how leads arrive, who owns them and what moves a deal forward.' },
-      { step: '02', name: 'Build & Integrate', desc: 'Configuring the CRM and connecting it to your site, forms, ads and inbox.' },
-      { step: '03', name: 'Launch & Adoption', desc: 'Migrating data, training the team and refining the setup after real use.' }
-    ],
-    whyItMatters: 'Leads lost in inboxes and spreadsheets are revenue lost; one shared system makes every opportunity visible.'
-  },
-
   // ERP SYSTEMS
   {
     slug: 'erp-systems',
@@ -375,13 +347,13 @@ export const SERVICES_DATA: ServiceDetail[] = [
       'ERP Planning, Selection & Implementation',
       'Inventory, Order & Purchasing Workflows',
       'Custom Modules, Forms & Approval Flows',
-      'E-Commerce, CRM & Accounting Integrations',
-      'Operational Dashboards & Role-Based Access'
+      'E-Commerce & Accounting Integrations',
+      'Operational Reports & Role-Based Access'
     ],
     deliverables: [
       'Configured ERP Covering Agreed Modules',
       'Migrated Product, Customer & Supplier Data',
-      'Integrations with Store, CRM & Accounting',
+      'Integrations with Store & Accounting',
       'Process Documentation & Team Training'
     ],
     process: [
@@ -390,34 +362,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { step: '03', name: 'Migrate & Go Live', desc: 'Moving data across, running both systems in parallel, then switching over with support.' }
     ],
     whyItMatters: 'When stock, orders and finance live in separate tools, every decision waits on manual reconciliation.'
-  },
-
-  // DASHBOARDS
-  {
-    slug: 'dashboards',
-    title: 'Dashboards',
-    category: 'DIGITAL',
-    shortDescription: 'Custom business dashboards that bring sales, marketing and operations data into one clear view.',
-    heroStatement: 'See how the business is doing at a glance: live dashboards built around the numbers your team actually decides on.',
-    capabilities: [
-      'KPI Definition & Metric Mapping',
-      'Data Connections to CRM, ERP, Store & Ad Platforms',
-      'Custom Web Dashboards & Admin Panels',
-      'Role-Based Views for Leadership & Teams',
-      'Automated Alerts & Scheduled Reports'
-    ],
-    deliverables: [
-      'Live Dashboard Connected to Your Data Sources',
-      'Defined Metric Glossary',
-      'Role-Based Access Setup',
-      'Team Walkthrough & Handover'
-    ],
-    process: [
-      { step: '01', name: 'Decide What Matters', desc: 'Agreeing the questions the dashboard must answer and the metrics behind them.' },
-      { step: '02', name: 'Connect the Data', desc: 'Linking your CRM, ERP, store and marketing tools into one reliable source.' },
-      { step: '03', name: 'Design & Launch', desc: 'Building clear, fast views for each team, then refining them after real use.' }
-    ],
-    whyItMatters: 'When numbers live in five different tools, decisions wait on spreadsheets; one dashboard puts the answer in front of you.'
   },
 
   // 10. VIDEO EDITING
@@ -565,25 +509,25 @@ export const SERVICES_DATA: ServiceDetail[] = [
     slug: 'lead-generation',
     title: 'Lead Generation',
     category: 'GROWTH',
-    shortDescription: 'B2B lead generation funnels, gated content assets, qualification systems, and CRM integrations.',
+    shortDescription: 'B2B lead generation funnels, gated content assets, qualification systems, and sales hand-off.',
     heroStatement: 'Engineered lead acquisition systems that attract, qualify, and route high-value business prospects.',
     capabilities: [
       'High-Intent Landing Page Architecture',
       'Gated Lead Magnet Strategy (Whitepapers, Calculators)',
       'Multi-Step Lead Qualification Form Design',
-      'CRM Integration (HubSpot, Salesforce, Pipedrive)',
+      'Lead Hand-off to Your Sales Team',
       'Lead Scoring & Automated Nurture Flows'
     ],
     deliverables: [
       'High-Converting Custom Lead Landing Pages',
       'Interactive Assessment / Calculator Tools',
-      'Automated CRM Lead Routing Workflows',
+      'Automated Lead Routing Workflows',
       'Cost-Per-Qualified-Lead Reporting'
     ],
     process: [
       { step: '01', name: 'Value Prop Definition', desc: 'Creating irresistible lead magnets aligned with buyer intent.' },
       { step: '02', name: 'Funnels Engineering', desc: 'Building fast landing pages with multi-step qualification questions.' },
-      { step: '03', name: 'CRM Integration', desc: 'Connecting lead submissions directly into sales team CRM workflows.' }
+      { step: '03', name: 'Sales Hand-off', desc: 'Sending lead submissions directly to the right person on your sales team.' }
     ],
     whyItMatters: 'Predictable lead generation fuels business expansion with steady, qualified opportunities.'
   },
@@ -593,25 +537,25 @@ export const SERVICES_DATA: ServiceDetail[] = [
     slug: 'analytics-reporting',
     title: 'Analytics & Reporting',
     category: 'GROWTH',
-    shortDescription: 'Data architecture, conversion measurement, attribution modeling, and executive dashboards.',
+    shortDescription: 'Data architecture, conversion measurement, attribution modeling, and executive reports.',
     heroStatement: 'Transforming raw digital interaction signals into clear, actionable business growth intelligence.',
     capabilities: [
       'Google Analytics 4 (GA4) & Tag Manager Setup',
       'Custom Conversion Event Tracking Infrastructure',
       'Multi-Touch Attribution Modeling',
-      'Real-Time Executive Data Dashboards',
+      'Real-Time Executive Reporting',
       'Funnel Drop-Off & Behavioral Analysis'
     ],
     deliverables: [
       'GA4 / GTM Configuration Specifications',
-      'Live Executive Looker / PowerBI Dashboards',
+      'Live Executive Looker / PowerBI Reports',
       'Monthly Data Insight Reports',
       'Conversion Optimization Recommendations'
     ],
     process: [
       { step: '01', name: 'Data Taxonomies', desc: 'Defining exact user interaction events, conversion goals, and parameters.' },
       { step: '02', name: 'Tag Infrastructure', desc: 'Configuring server-side tracking, GTM triggers, and privacy controls.' },
-      { step: '03', name: 'Dashboard Build', desc: 'Building clear visual dashboards summarizing traffic, intent, and ROI.' }
+      { step: '03', name: 'Report Build', desc: 'Building clear visual reports summarizing traffic, intent, and ROI.' }
     ],
     whyItMatters: 'Accurate data measurement removes guesswork, allowing confident allocation of marketing capital.'
   },

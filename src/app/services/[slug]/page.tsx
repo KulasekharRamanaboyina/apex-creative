@@ -7,7 +7,6 @@ import { ServiceDetailHero, ServiceProcess } from '@/components/services/Service
 import { BrandingStory } from '@/components/services/branding/BrandingStory';
 import { ContentMarketingStory } from '@/components/services/content-marketing/ContentMarketingStory';
 import { CreativeStrategyStory } from '@/components/services/creative-strategy/CreativeStrategyStory';
-import { CrmSystemsStory } from '@/components/services/crm-systems/CrmSystemsStory';
 import { EcommerceStory } from '@/components/services/ecommerce/EcommerceStory';
 import { GraphicDesignStory } from '@/components/services/graphic-design/GraphicDesignStory';
 import { LandingPagesStory } from '@/components/services/landing-pages/LandingPagesStory';
@@ -21,7 +20,6 @@ const STORIES: Record<string, React.ComponentType<StoryProps> | undefined> = {
   branding: BrandingStory,
   'content-marketing': ContentMarketingStory,
   'creative-strategy': CreativeStrategyStory,
-  'crm-systems': CrmSystemsStory,
   ecommerce: EcommerceStory,
   'graphic-design': GraphicDesignStory,
   'landing-pages': LandingPagesStory,
@@ -58,7 +56,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
 
 const shortTitle = (title: string) => title.replace(/\s*\(.*\)$/, '');
 
-/** Lowercase for use mid-sentence, keeping acronyms like SEO, CRM, ERP. */
+/** Lowercase for use mid-sentence, keeping acronyms like SEO, ERP. */
 const inSentence = (title: string) =>
   shortTitle(title)
     .split(' ')
