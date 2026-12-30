@@ -12,6 +12,7 @@ import { ErpSystemsStory } from '@/components/services/erp-systems/ErpSystemsSto
 import { GraphicDesignStory } from '@/components/services/graphic-design/GraphicDesignStory';
 import { LandingPagesStory } from '@/components/services/landing-pages/LandingPagesStory';
 import { MotionGraphicsStory } from '@/components/services/motion-graphics/MotionGraphicsStory';
+import { PerformanceMarketingStory } from '@/components/services/performance-marketing/PerformanceMarketingStory';
 import { ProductPhotographyStory } from '@/components/services/product-photography/ProductPhotographyStory';
 import { VideoEditingStory } from '@/components/services/video-editing/VideoEditingStory';
 import { WebsiteDesignStory } from '@/components/services/website-design/WebsiteDesignStory';
@@ -26,6 +27,7 @@ const STORIES: Record<string, React.ComponentType<StoryProps> | undefined> = {
   'graphic-design': GraphicDesignStory,
   'landing-pages': LandingPagesStory,
   'motion-graphics': MotionGraphicsStory,
+  'performance-marketing': PerformanceMarketingStory,
   'product-photography': ProductPhotographyStory,
   'video-editing': VideoEditingStory,
   'website-design': WebsiteDesignStory,
