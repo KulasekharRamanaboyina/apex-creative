@@ -8,3 +8,24 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Services that were merged into others
+[[redirects]]
+  from = "/services/digital-advertising"
+  to = "/services/performance-marketing"
+  status = 301
+
+[[redirects]]
+  from = "/services/lead-generation"
+  to = "/services/performance-marketing"
+  status = 301
+
+[[redirects]]
+  from = "/services/influencer-marketing"
+  to = "/services/social-media-marketing"
+  status = 301
+
+[[redirects]]
+  from = "/services/online-reputation-management"
+  to = "/services#growth"
+  status = 301

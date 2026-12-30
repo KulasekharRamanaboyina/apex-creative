@@ -117,14 +117,15 @@ export const SERVICES_DATA: ServiceDetail[] = [
     slug: 'social-media-marketing',
     title: 'Social Media Marketing',
     category: 'GROWTH',
-    shortDescription: 'Strategic content architecture, visual feed design, and community engagement systems.',
+    shortDescription: 'Strategic content architecture, visual feed design, community engagement, and influencer partnerships.',
     heroStatement: 'Building social media presence through editorial visual craft and disciplined campaign scheduling.',
     capabilities: [
       'Social Visual Language & Feed Design',
       'Editorial Content Calendar Architecture',
       'Channel-Specific Motion Graphics & Reels',
       'Community Engagement Frameworks',
-      'Social Campaign Strategy & Execution'
+      'Social Campaign Strategy & Execution',
+      'Influencer & Creator Partnerships'
     ],
     deliverables: [
       'Monthly Visual Content Libraries',
@@ -140,32 +141,32 @@ export const SERVICES_DATA: ServiceDetail[] = [
     whyItMatters: 'Social channels are the daily front door of modern brands; visual craft builds lasting trust.'
   },
 
-  // 4. PERFORMANCE MARKETING
+  // 4. PERFORMANCE MARKETING (covers digital advertising and lead generation too)
   {
     slug: 'performance-marketing',
     title: 'Performance Marketing',
     category: 'GROWTH',
-    shortDescription: 'Data-driven paid media campaigns across search, social, and display channels.',
-    heroStatement: 'Fusing high-converting visual creative with rigorous audience targeting and algorithmic optimization.',
+    shortDescription: 'Paid ads on Google, Instagram, Facebook and other sites, made and run to bring in leads and sales.',
+    heroStatement: 'Ads made to sell, with numbers you can check.',
     capabilities: [
-      'Multi-Channel Paid Search & Social Architecture',
-      'Conversion Rate Creative Optimization (CRO)',
-      'Audience Segmentation & Intent Targeting',
-      'A/B Creative Testing Pipelines',
-      'ROAS & CAC Measurement Frameworks'
+      'Search & Social Ad Campaigns',
+      'Banner Ads & Retargeting for Returning Visitors',
+      'Audience Targeting',
+      'Ad Testing',
+      'Lead Forms & Sales Hand-off'
     ],
     deliverables: [
-      'Ad Creative Matrices (Static & Video)',
-      'Campaign Architecture Diagrams',
-      'Custom Conversion Landing Pages',
-      'Real-Time Performance Reports'
+      'Image & Video Ads in Every Size You Need',
+      'Campaigns Set Up & Managed',
+      'Leads Sent to Your Sales Team',
+      'Clear Monthly Report'
     ],
     process: [
-      { step: '01', name: 'Funnel Audit', desc: 'Mapping audience intent signals and high-converting landing touchpoints.' },
-      { step: '02', name: 'Creative Testing', desc: 'Deploying variant hooks, headlines, and visual assets to test resonance.' },
-      { step: '03', name: 'Algorithmic Scaling', desc: 'Allocating capital to winning creatives and optimizing bidding algorithms.' }
+      { step: '01', name: 'Find your buyers', desc: 'We work out who is likely to buy, where they spend time online and what a new lead or sale is worth to you.' },
+      { step: '02', name: 'Test the ads', desc: 'We design a few different ads, run them side by side and see which ones people respond to.' },
+      { step: '03', name: 'Spend more on what works', desc: 'We move the budget to the best ads, bring back people who left without buying, and show you what the money brought in.' }
     ],
-    whyItMatters: 'Performance marketing without high-end creative fails to stand out; combining both yields sustainable growth.'
+    whyItMatters: 'Good targeting can’t save a dull ad. We make the ads and run them, so each one learns from the last.'
   },
 
   // 5. SEO
@@ -222,34 +223,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { step: '03', name: 'Multi-Channel Distribution', desc: 'Formatting articles for web, email newsletters, and executive LinkedIn posts.' }
     ],
     whyItMatters: 'High-value editorial content builds deep customer trust long before a sales conversation begins.'
-  },
-
-  // 7. DIGITAL ADVERTISING
-  {
-    slug: 'digital-advertising',
-    title: 'Digital Advertising',
-    category: 'GROWTH',
-    shortDescription: 'High-impact display ads, programmatic visual campaigns, and digital billboard placements.',
-    heroStatement: 'Capturing market attention across high-traffic digital networks with striking visual creative.',
-    capabilities: [
-      'Programmatic Display Ad Creative Design',
-      'Rich Media & Interactive HTML5 Ads',
-      'Retargeting & Sequential Messaging Pipelines',
-      'Native Advertising Strategy',
-      'Digital Out-Of-Home (DOOH) Creative'
-    ],
-    deliverables: [
-      'Multi-Format Display Ad Packages',
-      'Animated HTML5 & Motion Ad Banners',
-      'Campaign Retargeting Architecture',
-      'Ad Performance Measurement Reports'
-    ],
-    process: [
-      { step: '01', name: 'Placement Mapping', desc: 'Identifying high-impact publisher environments and ad dimensions.' },
-      { step: '02', name: 'Ad Creative Design', desc: 'Designing attention-grabbing visual typography and clear CTA buttons.' },
-      { step: '03', name: 'Deployment & Optim', desc: 'Launching across DSPs, monitoring CTR, and refreshing creative variants.' }
-    ],
-    whyItMatters: 'Digital advertising extends brand reach into key digital venues with consistent visual authority.'
   },
 
   // 8. WEBSITE DESIGN
@@ -448,34 +421,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
     whyItMatters: 'High-end imagery builds consumer confidence and communicates craftsmanship.'
   },
 
-  // 13. INFLUENCER MARKETING
-  {
-    slug: 'influencer-marketing',
-    title: 'Influencer Marketing',
-    category: 'GROWTH',
-    shortDescription: 'Creator relationship architecture, campaign briefs, brand alignment, and content amplification.',
-    heroStatement: 'Connecting brands with influential creator voices through authentic briefs and disciplined campaign management.',
-    capabilities: [
-      'Creator Alignment & Vetting Strategy',
-      'Campaign Creative Brief Architecture',
-      'Contract Negotiation & Brand Usage Rights',
-      'Content Co-Creation & Quality Control',
-      'Attribution & Campaign Reach Tracking'
-    ],
-    deliverables: [
-      'Vetted Creator Roster Recommendations',
-      'Standard Operating Creative Briefs',
-      'Co-Branded Video & Image Assets',
-      'Campaign Engagement & ROI Reports'
-    ],
-    process: [
-      { step: '01', name: 'Creator Discovery', desc: 'Scouting creator audiences for genuine alignment with brand values.' },
-      { step: '02', name: 'Brief & Co-Creation', desc: 'Providing clear creative guidelines while preserving creator authenticity.' },
-      { step: '03', name: 'Tracking & Amplif.', desc: 'Amplifying top creator posts via paid media to maximize campaign ROI.' }
-    ],
-    whyItMatters: 'Authentic creator advocacy provides peer validation and expands brand awareness into new demographics.'
-  },
-
   // 14. EMAIL MARKETING
   {
     slug: 'email-marketing',
@@ -502,34 +447,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { step: '03', name: 'Automation & Testing', desc: 'Setting up ESP automation, testing inbox rendering, and optimizing send times.' }
     ],
     whyItMatters: 'Email is a direct owned communication line with your highest-value audience.'
-  },
-
-  // 15. LEAD GENERATION
-  {
-    slug: 'lead-generation',
-    title: 'Lead Generation',
-    category: 'GROWTH',
-    shortDescription: 'B2B lead generation funnels, gated content assets, qualification systems, and sales hand-off.',
-    heroStatement: 'Engineered lead acquisition systems that attract, qualify, and route high-value business prospects.',
-    capabilities: [
-      'High-Intent Landing Page Architecture',
-      'Gated Lead Magnet Strategy (Whitepapers, Calculators)',
-      'Multi-Step Lead Qualification Form Design',
-      'Lead Hand-off to Your Sales Team',
-      'Lead Scoring & Automated Nurture Flows'
-    ],
-    deliverables: [
-      'High-Converting Custom Lead Landing Pages',
-      'Interactive Assessment / Calculator Tools',
-      'Automated Lead Routing Workflows',
-      'Cost-Per-Qualified-Lead Reporting'
-    ],
-    process: [
-      { step: '01', name: 'Value Prop Definition', desc: 'Creating irresistible lead magnets aligned with buyer intent.' },
-      { step: '02', name: 'Funnels Engineering', desc: 'Building fast landing pages with multi-step qualification questions.' },
-      { step: '03', name: 'Sales Hand-off', desc: 'Sending lead submissions directly to the right person on your sales team.' }
-    ],
-    whyItMatters: 'Predictable lead generation fuels business expansion with steady, qualified opportunities.'
   },
 
   // 16. ANALYTICS & REPORTING
@@ -586,34 +503,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { step: '03', name: 'Execution Roadmap', desc: 'Translating strategy into actionable creative briefs across design and digital.' }
     ],
     whyItMatters: 'Without strategy, creative work is merely decoration; with strategy, it becomes a commercial catalyst.'
-  },
-
-  // 18. ONLINE REPUTATION MANAGEMENT
-  {
-    slug: 'online-reputation-management',
-    title: 'Online Reputation Management',
-    category: 'GROWTH',
-    shortDescription: 'Brand sentiment monitoring, executive perception protection, and search result control.',
-    heroStatement: 'Protecting and shaping public brand perception through active search landscape control and narrative framing.',
-    capabilities: [
-      'Search Engine Results Page (SERP) Suppression & Control',
-      'Brand Sentiment & Media Monitoring Systems',
-      'Executive Digital Footprint Audits',
-      'Crisis Communication Creative Support',
-      'Review Management & Feedback Architecture'
-    ],
-    deliverables: [
-      'Digital Reputation Audit Reports',
-      'Positive Brand Asset Search Ecosystems',
-      'Real-Time Sentiment Alert Systems',
-      'Executive Perception Guidelines'
-    ],
-    process: [
-      { step: '01', name: 'Perception Audit', desc: 'Analyzing search results, news mentions, and digital footprint risks.' },
-      { step: '02', name: 'Asset Engineering', desc: 'Publishing authoritative owned brand properties to occupy page-one search results.' },
-      { step: '03', name: 'Continuous Monitoring', desc: 'Tracking sentiment changes and proactively mitigating brand risk.' }
-    ],
-    whyItMatters: 'Your online reputation precedes every partnership; controlling your narrative protects brand equity.'
   }
 ];
 
