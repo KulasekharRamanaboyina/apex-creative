@@ -35,3 +35,8 @@
   from = "/services/email-marketing"
   to = "/services#growth"
   status = 301
+
+[[redirects]]
+  from = "/services/analytics-reporting"
+  to = "/services#growth"
+  status = 301

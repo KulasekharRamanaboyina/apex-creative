@@ -421,34 +421,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
     whyItMatters: 'High-end imagery builds consumer confidence and communicates craftsmanship.'
   },
 
-  // 16. ANALYTICS & REPORTING
-  {
-    slug: 'analytics-reporting',
-    title: 'Analytics & Reporting',
-    category: 'GROWTH',
-    shortDescription: 'Data architecture, conversion measurement, attribution modeling, and executive reports.',
-    heroStatement: 'Transforming raw digital interaction signals into clear, actionable business growth intelligence.',
-    capabilities: [
-      'Google Analytics 4 (GA4) & Tag Manager Setup',
-      'Custom Conversion Event Tracking Infrastructure',
-      'Multi-Touch Attribution Modeling',
-      'Real-Time Executive Reporting',
-      'Funnel Drop-Off & Behavioral Analysis'
-    ],
-    deliverables: [
-      'GA4 / GTM Configuration Specifications',
-      'Live Executive Looker / PowerBI Reports',
-      'Monthly Data Insight Reports',
-      'Conversion Optimization Recommendations'
-    ],
-    process: [
-      { step: '01', name: 'Data Taxonomies', desc: 'Defining exact user interaction events, conversion goals, and parameters.' },
-      { step: '02', name: 'Tag Infrastructure', desc: 'Configuring server-side tracking, GTM triggers, and privacy controls.' },
-      { step: '03', name: 'Report Build', desc: 'Building clear visual reports summarizing traffic, intent, and ROI.' }
-    ],
-    whyItMatters: 'Accurate data measurement removes guesswork, allowing confident allocation of marketing capital.'
-  },
-
   // 17. CREATIVE STRATEGY
   {
     slug: 'creative-strategy',
