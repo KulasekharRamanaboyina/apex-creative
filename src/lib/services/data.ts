@@ -174,27 +174,27 @@ export const SERVICES_DATA: ServiceDetail[] = [
     slug: 'seo',
     title: 'SEO (Search Engine Optimization)',
     category: 'GROWTH',
-    shortDescription: 'Technical search engine optimization, content architecture, and authority building.',
-    heroStatement: 'Engineering organic search visibility through technical precision, structured data, and high-value content.',
+    shortDescription: 'We help people find your business when they search for what you sell, without paying for each click.',
+    heroStatement: 'Be the one they find.',
     capabilities: [
-      'Technical SEO Audit & Infrastructure Optimization',
-      'Semantic Keyword Research & Entity Mapping',
-      'On-Page Schema Markup & Structured Data',
-      'Content Architecture & Internal Link Topology',
-      'Core Web Vitals & Speed Optimization'
+      'Finding the Words Your Customers Type',
+      'Pages Written to Answer Them',
+      'Faster Websites',
+      'Map Listings & Reviews',
+      'Links from Sites People Trust'
     ],
     deliverables: [
-      'Technical SEO Remediation Roadmap',
-      'Structured Schema.org Implementations',
-      'Content Gap Analysis Reports',
-      'Monthly Organic Growth Analytics'
+      'A Full Check-up of Your Site, with Fixes',
+      'Pages People Search For',
+      'Your Map Listing, Looked After',
+      'Clear Monthly Report'
     ],
     process: [
-      { step: '01', name: 'Technical Audit', desc: 'Inspecting indexability, crawl budget, canonicals, and Core Web Vitals.' },
-      { step: '02', name: 'Keyword Topology', desc: 'Mapping high-intent search queries to dedicated landing page architectures.' },
-      { step: '03', name: 'Authority Engine', desc: 'Publishing comprehensive authority content and optimizing structured data.' }
+      { step: '01', name: 'Check', desc: 'We look at your site and at what your customers search for.' },
+      { step: '02', name: 'Fix', desc: 'We mend what is slow or broken, and write the pages that are missing.' },
+      { step: '03', name: 'Grow', desc: 'We earn you links and reviews, and show you what changed each month.' }
     ],
-    whyItMatters: 'Organic search creates a defensible, long-term compound asset that brings qualified intent visitors.'
+    whyItMatters: 'Ads stop when you stop paying. A page that shows up in searches keeps bringing people in.'
   },
 
   // 6. CONTENT MARKETING
