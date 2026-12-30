@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { GOLD, INK, PAGE, StageFrame, type HeroState, type Tone } from '../story/StageFrame';
+import { GOLD, INK, StageFrame, type HeroState, type Tone } from '../story/StageFrame';
 import { vars } from '../story/AppKit';
 import { AdsHero } from './AdsHero';
 import { BudgetScene, BuyersScene, IncludedScene, PlacesScene, RemindersScene, ResultsScene, TestScene } from './AdsScenes';
@@ -33,7 +33,7 @@ export const AdsStage: React.FC<{
   return (
     <StageFrame
       description="A sample ad campaign for a small shoe shop, with made-up numbers. It goes through finding buyers, making ads, testing them, sharing out the budget, reminding people and the results."
-      tone={inHero ? PAGE : toneFor(step)}
+      tone={inHero ? GOLD : toneFor(step)}
       rail={RAIL}
       step={step}
       hero={inHero ? player : null}

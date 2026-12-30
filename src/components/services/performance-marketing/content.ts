@@ -5,10 +5,10 @@ export const PRICE = 40;
 export const BUDGET = 1000;
 
 export type Crowd = 'everyone' | 'nearby' | 'looking';
-export const CROWDS: { id: Crowd; label: string; pairs: number; verdict: string }[] = [
-  { id: 'everyone', label: 'Everyone', pairs: 1, verdict: 'Most of them don’t care' },
-  { id: 'nearby', label: 'People nearby', pairs: 3, verdict: 'Closer, but still a guess' },
-  { id: 'looking', label: 'Shoe shoppers', pairs: 8, verdict: 'They already want shoes' },
+export const CROWDS: { id: Crowd; label: string; pairs: number }[] = [
+  { id: 'everyone', label: 'Everyone', pairs: 1 },
+  { id: 'nearby', label: 'People nearby', pairs: 3 },
+  { id: 'looking', label: 'Shoe shoppers', pairs: 8 },
 ];
 /** Eight people, what they are up to, and whether they live near the shop. */
 export const PEOPLE: { who: string; doing: string; near: boolean; looking: boolean }[] = [
