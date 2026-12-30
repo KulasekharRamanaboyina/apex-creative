@@ -14,6 +14,7 @@ import { LandingPagesStory } from '@/components/services/landing-pages/LandingPa
 import { MotionGraphicsStory } from '@/components/services/motion-graphics/MotionGraphicsStory';
 import { PerformanceMarketingStory } from '@/components/services/performance-marketing/PerformanceMarketingStory';
 import { ProductPhotographyStory } from '@/components/services/product-photography/ProductPhotographyStory';
+import { SocialMediaStory } from '@/components/services/social-media-marketing/SocialMediaStory';
 import { VideoEditingStory } from '@/components/services/video-editing/VideoEditingStory';
 import { WebsiteDesignStory } from '@/components/services/website-design/WebsiteDesignStory';
 import type { StoryProps } from '@/components/services/story/StoryParts';
@@ -29,6 +30,7 @@ const STORIES: Record<string, React.ComponentType<StoryProps> | undefined> = {
   'motion-graphics': MotionGraphicsStory,
   'performance-marketing': PerformanceMarketingStory,
   'product-photography': ProductPhotographyStory,
+  'social-media-marketing': SocialMediaStory,
   'video-editing': VideoEditingStory,
   'website-design': WebsiteDesignStory,
 };
