@@ -73,7 +73,7 @@ export const TILES: Tile[] = [
     },
   },
   {
-    label: 'Growth Dashboard',
+    label: 'Growth Report',
     draw: (c, f) => {
       bg(c, D2);
       text(c, 'Growth', 20, 34, `700 15px ${f.sans}`, W);

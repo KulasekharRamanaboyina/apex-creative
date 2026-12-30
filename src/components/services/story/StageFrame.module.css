@@ -41,7 +41,7 @@
 }
 
 .steps { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
-.steps a { position: relative; padding: 0.75rem 0 0.5rem; font-size: 0.75rem; font-weight: 600; text-align: center; }
+.steps a { position: relative; padding: 0.75rem 0 0.5rem; font-size: var(--rail-size, 0.75rem); font-weight: 600; text-align: center; }
 
 .steps a::before,
 .steps a::after {
@@ -78,7 +78,7 @@
 @media (min-width: 1024px) {
   .stage { padding-top: 5rem; }
   .rail { gap: 1.25rem; padding: 0 2.5rem 1.25rem; min-height: 4.25rem; }
-  .steps a { font-size: 0.9375rem; text-align: left; }
+  .steps a { font-size: var(--rail-size-wide, 0.9375rem); text-align: left; }
 }
 
 @media (max-width: 1023px) {

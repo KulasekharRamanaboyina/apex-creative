@@ -79,7 +79,7 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     designExploration: [
       'Teal (#ffc900) metric highlights paired with Electric Blue anchors.',
       'Zero-clutter tabular typography for millisecond data readability.',
-      'Modular dashboard grid system designed for multi-monitor setups.'
+      'Modular panel grid system designed for multi-monitor setups.'
     ],
     deliverables: [
       'Trading Interface Wireframe & UI Package',

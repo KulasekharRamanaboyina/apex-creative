@@ -17,30 +17,30 @@ import {
 } from '../story/StoryParts';
 import { useTurns } from '../story/useTurns';
 import { usePreloaderDone } from '@/lib/preloader';
-import { CrmStage } from './CrmStage';
+import { ErpStage } from './ErpStage';
 import {
   INCLUDED,
-  MESSES,
-  MOMENTS,
-  SIDES,
-  SOURCES,
-  STAGES,
+  ITEMS,
+  MONEY,
+  ROLES,
+  SALES,
   STEP,
-  VIEWS,
+  SUPPLIES,
+  WEEKS,
   type Delivery,
-  type Mess,
-  type Moment,
-  type Side,
-  type Source,
-  type Stage,
-  type View,
+  type Item,
+  type Money,
+  type Role,
+  type Sale,
+  type Supply,
+  type Week,
 } from './content';
 
 /**
- * /services/crm-systems. Works like the other service stories: the page is a small CRM,
- * and one customer goes through it from the first hello to a finished job.
+ * /services/erp-systems. Works like the other service stories: the page is a small ERP
+ * for a warehouse, and one order goes through every part of it.
  */
-export const CrmSystemsStory: React.FC<StoryProps> = ({ pillarName, pillarHref, related }) => {
+export const ErpSystemsStory: React.FC<StoryProps> = ({ pillarName, pillarHref, related }) => {
   const reduceMotion = useReducedMotionSetting();
   const contentRef = useRef<HTMLDivElement>(null);
   const ready = usePreloaderDone();
@@ -48,24 +48,24 @@ export const CrmSystemsStory: React.FC<StoryProps> = ({ pillarName, pillarHref, 
   const [playing, setPlaying] = useState(true);
 
   const [typedName, setTypedName] = useState('');
-  const [source, setSource] = useState<Source>('website');
-  const [side, setSide] = useState<Side>('who');
-  const [stage, setStage] = useState<Stage>('new');
-  const [moment, setMoment] = useState<Moment>('asks');
-  const [mess, setMess] = useState<Mess>('sheet');
-  const [view, setView] = useState<View>('week');
-  const [open, setOpen] = useState<Delivery>('crm');
+  const [sale, setSale] = useState<Sale>('quote');
+  const [item, setItem] = useState<Item>('phones');
+  const [supply, setSupply] = useState<Supply>('compare');
+  const [week, setWeek] = useState<Week>('normal');
+  const [money, setMoney] = useState<Money>('in');
+  const [role, setRole] = useState<Role>('floor');
+  const [open, setOpen] = useState<Delivery>('erp');
 
   // Each step plays through by itself until the visitor picks something in it
   const [taken, setTaken] = useState<number[]>([]);
   const take = (step: number) => setTaken((steps) => [...steps, step]);
   const turns = (step: number) => !reduceMotion && playing && chapterStep === step && !taken.includes(step);
-  useTurns(SOURCES, source, setSource, turns(STEP.catch), 4200);
-  useTurns(SIDES, side, setSide, turns(STEP.know), 3400);
-  useTurns(STAGES, stage, setStage, turns(STEP.move), 2400);
-  useTurns(MOMENTS, moment, setMoment, turns(STEP.nudge), 5200);
-  useTurns(MESSES, mess, setMess, turns(STEP.switch), 4200);
-  useTurns(VIEWS, view, setView, turns(STEP.see), 3800);
+  useTurns(SALES, sale, setSale, turns(STEP.sales), 3600);
+  useTurns(ITEMS, item, setItem, turns(STEP.inventory), 2600);
+  useTurns(SUPPLIES, supply, setSupply, turns(STEP.procurement), 4200);
+  useTurns(WEEKS, week, setWeek, turns(STEP.production), 3400);
+  useTurns(MONEY, money, setMoney, turns(STEP.finance), 3800);
+  useTurns(ROLES, role, setRole, turns(STEP.team), 3600);
   useTurns(INCLUDED, open, setOpen, turns(STEP.included), 3800);
 
   const name = typedName.trim();
@@ -77,20 +77,16 @@ export const CrmSystemsStory: React.FC<StoryProps> = ({ pillarName, pillarHref, 
       <div className="apex-page">
         <div className={STORY_GRID}>
           <div className={STAGE_SLOT}>
-            <CrmStage
-              step={chapterStep ?? STEP.catch}
+            <ErpStage
+              step={chapterStep ?? STEP.sales}
               inHero={chapterStep === null}
               name={name}
-              source={source}
-              side={side}
-              stage={stage}
-              onStage={(next) => {
-                setStage(next);
-                take(STEP.move);
-              }}
-              moment={moment}
-              mess={mess}
-              view={view}
+              sale={sale}
+              item={item}
+              supply={supply}
+              week={week}
+              money={money}
+              role={role}
               open={open}
               reduceMotion={reduceMotion}
               ready={ready}
@@ -102,100 +98,100 @@ export const CrmSystemsStory: React.FC<StoryProps> = ({ pillarName, pillarHref, 
             <StoryHero
               pillarName={pillarName}
               pillarHref={pillarHref}
-              lines={['No lead', 'left', 'behind']}
-              intro="A CRM keeps everyone who asks about your business in one place, so each one gets an answer. We set it up around the way you work."
+              lines={['Every', 'box in', 'place']}
+              intro="An ERP runs your sales, stock, buying, making and money in one system, so they always agree. We set it up around the way you work."
               name={typedName}
               onName={setTypedName}
-              next={{ href: '#catch', label: 'Meet Maya' }}
+              next={{ href: '#sales', label: 'Follow an order' }}
               ready={ready}
             />
 
-            <Chapter id="catch" step={STEP.catch} title={'Catch every\u00a0one'}>
+            <Chapter id="sales" step={STEP.sales} title={'Quote it, sell\u00a0it'}>
               <Lead>
-                People ask in all sorts of places. We connect them to one list, so nobody gets stuck in an inbox you forgot to check.
+                Your quote turns into an order with one yes. Inventory, procurement, production and finance all hear about it in the same second.
               </Lead>
               <Choices
-                label="They come from"
-                options={SOURCES}
-                value={source}
+                label="Now there’s"
+                options={SALES}
+                value={sale}
                 onChange={(o) => {
-                  setSource(o.id);
-                  take(STEP.catch);
+                  setSale(o.id);
+                  take(STEP.sales);
                 }}
               />
             </Chapter>
 
-            <Chapter id="know" step={STEP.know} title={'Know who’s\u00a0who'}>
+            <Chapter id="inventory" step={STEP.inventory} title={'Know what’s in\u00a0stock'}>
               <Lead>
-                Everything about a customer sits on one card. Whoever picks up the phone already knows the story, and the dog’s name.
+                Every box has a place, and the system knows it. You see what’s there, where to find it and how long it will last.
               </Lead>
               <Choices
-                label="On the card"
-                options={SIDES}
-                value={side}
+                label="Look at the"
+                options={ITEMS}
+                value={item}
                 onChange={(o) => {
-                  setSide(o.id);
-                  take(STEP.know);
+                  setItem(o.id);
+                  take(STEP.inventory);
                 }}
               />
             </Chapter>
 
-            <Chapter id="move" step={STEP.move} title={'Keep things moving'}>
+            <Chapter id="procurement" step={STEP.procurement} title={'Buy it the smart\u00a0way'}>
               <Lead>
-                Every job has a place on the board, in steps that match how you really sell. One look tells you what’s stuck.
+                See who sells it, for how much and how soon. The right person says yes, and what arrives is counted straight into stock.
               </Lead>
               <Choices
-                label="Maya’s door is"
-                options={STAGES}
-                value={stage}
+                label="Next, you"
+                options={SUPPLIES}
+                value={supply}
                 onChange={(o) => {
-                  setStage(o.id);
-                  take(STEP.move);
+                  setSupply(o.id);
+                  take(STEP.procurement);
                 }}
               />
             </Chapter>
 
-            <Chapter id="nudge" step={STEP.nudge} title={'Never forget to\u00a0call'}>
+            <Chapter id="production" step={STEP.production} title={'Plan the week'}>
               <Lead>
-                Following up is easy to mean and hard to do. So we set up messages that send themselves at the right moment.
+                Gift sets, packing and van runs, all on one page. Drop in a rush job or a day off, and the week shuffles along.
               </Lead>
               <Choices
-                label="When a customer"
-                options={MOMENTS}
-                value={moment}
+                label="This week is"
+                options={WEEKS}
+                value={week}
                 onChange={(o) => {
-                  setMoment(o.id);
-                  take(STEP.nudge);
+                  setWeek(o.id);
+                  take(STEP.production);
                 }}
               />
             </Chapter>
 
-            <Chapter id="switch" step={STEP.switch} title={'Bring everyone along'}>
+            <Chapter id="finance" step={STEP.finance} title={'See where it\u00a0goes'}>
               <Lead>
-                Your customers are probably spread across a few places by now. We gather them up, tidy the doubles and move them in.
-              </Lead>
-              <Choices
-                label="Moving out of"
-                options={MESSES}
-                value={mess}
-                onChange={(o) => {
-                  setMess(o.id);
-                  take(STEP.switch);
-                }}
-              />
-            </Chapter>
-
-            <Chapter id="see" step={STEP.see} title={'See how it’s\u00a0going'}>
-              <Lead>
-                No more guessing on a Monday morning. Your numbers are on one screen, and they’re the ones you asked for.
+                Every sale and every bill is already in the books. You can see who owes you, what you owe and what’s really left.
               </Lead>
               <Choices
                 label="Show me"
-                options={VIEWS}
-                value={view}
+                options={MONEY}
+                value={money}
                 onChange={(o) => {
-                  setView(o.id);
-                  take(STEP.see);
+                  setMoney(o.id);
+                  take(STEP.finance);
+                }}
+              />
+            </Chapter>
+
+            <Chapter id="team" step={STEP.team} title={'Everyone gets their own\u00a0view'}>
+              <Lead>
+                The floor needs the next box and the office needs the bills. Each person opens the bit they use, and private things stay private.
+              </Lead>
+              <Choices
+                label="Take a look"
+                options={ROLES}
+                value={role}
+                onChange={(o) => {
+                  setRole(o.id);
+                  take(STEP.team);
                 }}
               />
             </Chapter>
@@ -244,11 +240,11 @@ export const CrmSystemsStory: React.FC<StoryProps> = ({ pillarName, pillarHref, 
 
             <Chapter
               id="start"
-              step={STEP.see}
+              step={STEP.team}
               className="ab-gold [--ab-line:rgb(8_9_8/35%)] [--ab-muted:rgb(8_9_8/80%)]"
-              title={fitsTitle ? `Ready to say hello, ${name}?` : 'Ready to say hello?'}
+              title={fitsTitle ? `Ready to stack up, ${name}?` : 'Ready to stack\u00a0up?'}
             >
-              <Lead>Tell us how you keep track of customers today, and we&apos;ll come back with next steps.</Lead>
+              <Lead>Tell us how you keep track of things today, and we&apos;ll come back with next steps.</Lead>
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link href="/contact" className="ab-btn ab-btn-ink">
                   Start a project
@@ -259,7 +255,7 @@ export const CrmSystemsStory: React.FC<StoryProps> = ({ pillarName, pillarHref, 
               </div>
             </Chapter>
 
-            <RelatedServices pillarName={pillarName} related={related} step={STEP.see} />
+            <RelatedServices pillarName={pillarName} related={related} step={STEP.team} />
           </div>
         </div>
       </div>

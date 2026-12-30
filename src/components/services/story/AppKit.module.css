@@ -1,0 +1,29 @@
+/* The look and movement of the sample apps on the service pages, drawn on a 600 by 440 board.
+   Everything rests in its finished state; animations only play it in. */
+
+.scene { font-family: var(--font-inter), Inter, sans-serif; }
+.board { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #080908; }
+.board[data-playing='false'] * { animation-play-state: paused !important; }
+.head,
+.button text { font-family: var(--font-montserrat), Montserrat, sans-serif; font-weight: 900; letter-spacing: -0.045em; }
+.plain { font-weight: 500; }
+.soft { font-weight: 500; fill: #5d5a53; }
+.button text { fill: #ffffff; letter-spacing: -0.03em; }
+.button[data-gold='true'] rect { fill: #ffc900; }
+.button[data-gold='true'] text { fill: #080908; }
+.tint { transition: fill 0.4s; }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
+@keyframes riseIn { from { transform: translateY(50px); opacity: 0; } }
+.arrive { animation: riseIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.dealt { animation: riseIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards; }
+.stamp { transform-box: fill-box; transform-origin: center; animation: pop 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) 0.6s backwards; }
+.popped { transform-box: fill-box; transform-origin: var(--from, center); animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) var(--delay) backwards; }
+.typed { animation: wipe 0.6s steps(9) var(--delay) backwards; }
+.moving { transition: transform 0.75s cubic-bezier(0.6, 0, 0.2, 1); }
+.bar { transform-box: fill-box; transform-origin: 0 50%; animation: bar 0.7s cubic-bezier(0.3, 0.9, 0.3, 1) var(--delay) backwards; }
+@keyframes bar { from { transform: scaleX(0); } }
+.number { animation: appear 0.3s var(--delay) backwards; }
+.wire { fill: none; stroke: #ffc900; stroke-width: 4; stroke-dasharray: 7 5; animation: wire 0.9s linear infinite; }
+@keyframes wire { to { stroke-dashoffset: -24; } }
