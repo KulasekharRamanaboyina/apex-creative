@@ -22,7 +22,7 @@ import {
   type Place,
   type Report,
 } from './content';
-import { AdArt, Shoe, Shot, Words } from './Pieces';
+import { AdArt, Shoe, Shot, photoOf, type Art } from './Pieces';
 import s from './Ads.module.css';
 
 interface SceneProps {
@@ -37,7 +37,7 @@ const lineOf = (ad: Ad) => ADS.find(({ id }) => id === ad)?.line;
 /* ---- Buyers: who gets to see the ad ---- */
 
 export const BuyersScene: React.FC<SceneProps & { crowd: Crowd }> = ({ crowd, name: _name, ...scene }) => {
-  const { pairs, verdict } = CROWDS.find(({ id }) => id === crowd) ?? CROWDS[0];
+  const { pairs } = CROWDS.find(({ id }) => id === crowd) ?? CROWDS[0];
   return (
     <Board {...scene} play="">
       {PEOPLE.map(({ who, doing, near, looking }, i) => {
@@ -50,121 +50,171 @@ export const BuyersScene: React.FC<SceneProps & { crowd: Crowd }> = ({ crowd, na
               <text x="73.5" y="152.5" textAnchor="middle" fontSize="16" fill={sees ? INK : WHITE} className={k.tint} style={{ fontWeight: 600 }}>
                 {doing}
               </text>
-              <rect width="147" height="129" fill={INK} className={s.fade} style={{ opacity: sees ? 0 : 0.72 }} />
+              <g className={s.gild}>
+                <rect width="147" height="129" fill={sees ? GOLD : '#6f6d68'} className={k.tint} />
+              </g>
             </g>
           </g>
         );
       })}
       <rect y="348" width="600" height="82" fill={WHITE} />
-      <text x="20" y="384" fontSize="17" className={k.plain}>
-        Spend $100, sell
-      </text>
-      <text x="20" y="409" fontSize="17" className={k.soft}>
-        {verdict}
-      </text>
-      <g key={crowd} className={k.number} style={delay(0.25)}>
-        <text x="582" y="407" textAnchor="end" fontSize="46" className={k.head}>
+      <g key={crowd}>
+        <text x="20" y="389" fontSize="36" className={`${k.head} ${k.number}`} style={delay(0.1)}>
           {pairs} {pairs === 1 ? 'pair' : 'pairs'}
         </text>
+        {Array.from({ length: pairs }, (_, i) => (
+          <g key={i} className={k.popped} style={delay(0.2 + i * 0.07)}>
+            <Shoe x={562 - (pairs - 1 - i) * 43} y={389} h={54} />
+          </g>
+        ))}
       </g>
+      <text x="21" y="414" fontSize="16" className={k.plain}>
+        sold for every $100
+      </text>
     </Board>
   );
 };
 
 /* ---- Ads: the same shoe, made for each place people look ---- */
 
+const OTHERS: { photo: string; what: string; shop: string; price: number }[] = [
+  { photo: 'jeans', what: 'Canvas low-tops', shop: 'Foot Works', price: 65 },
+  { photo: 'dark', what: 'Plain trainers', shop: 'Street & Co', price: 72 },
+];
+
 const Search: React.FC<{ name: string }> = ({ name }) => (
   <>
     <rect y="10" width="600" height="420" fill={WHITE} />
-    <rect x="24" y="30" width="552" height="52" rx="26" fill={WHITE} stroke={INK} strokeWidth="3" />
-    <text x="50" y="63" fontSize="21" className={`${k.plain} ${k.typed}`} style={delay(0.1)}>
+    <rect x="20" y="26" width="560" height="48" rx="24" fill={WHITE} stroke={INK} strokeWidth="3" />
+    <text x="44" y="57" fontSize="20" className={`${k.plain} ${k.typed}`} style={delay(0.1)}>
       white sneakers
     </text>
-    <path d="M541 52a8 8 0 1 0 0.01 0M547 65l7 7" transform="translate(0 -4)" fill="none" stroke={INK} strokeWidth="3.5" />
-    <g className={k.dealt} style={delay(0.7)}>
-      <rect x="24" y="100" width="552" height="196" fill={GOLD} />
-      <rect x="396" y="100" width="180" height="196" fill={INK} />
-      <Shoe x={486} y={198} h={180} white />
-      <rect x="44" y="120" width="38" height="26" fill={INK} />
-      <text x="63" y="139" textAnchor="middle" fontSize="16" fill={WHITE} className={k.head}>
+    <path d="M547 42a7.5 7.5 0 1 0 0.01 0M553 55l6 6" fill="none" stroke={INK} strokeWidth="3.5" />
+    <g className={k.dealt} style={delay(0.6)}>
+      <rect x="20" y="88" width="276" height="342" fill={GOLD} />
+      <Shoe x={158} y={186} h={192} white turn={14} />
+      <rect x="20" y="88" width="42" height="28" fill={INK} />
+      <text x="41" y="108" textAnchor="middle" fontSize="16" fill={WHITE} className={k.head}>
         Ad
       </text>
-      <Brand x={94} y={140} width={286} size={18} name={name} />
-      <text x="44" y="186" fontSize="29" className={k.head}>
-        White sneakers, {dollars(PRICE)}
+      <text x="36" y="312" fontSize="22" className={k.head}>
+        White sneakers
       </text>
-      <text x="44" y="214" fontSize="18" className={k.plain}>
+      <text x="280" y="312" textAnchor="end" fontSize="22" className={k.head}>
+        {dollars(PRICE)}
+      </text>
+      <Brand x={36} y={338} width={244} size={17} name={name} />
+      <text x="36" y="360" fontSize="16" className={k.plain}>
         Free delivery, easy returns
       </text>
-      <Button x={44} y={234} w={136} h={44} label="Shop now" />
+      <Button x={36} y={374} w={244} h={42} label="Shop now" />
     </g>
-    <Words x={24} y={328} widths={[230]} tall={16} />
-    <Words x={24} y={352} widths={[470]} />
-    <Words x={24} y={388} widths={[190]} tall={16} />
-    <Words x={24} y={412} widths={[420]} />
+    {OTHERS.map(({ photo, what, shop, price }, i) => (
+      <g key={what} transform={`translate(312 ${88 + i * 98})`} className={k.soft}>
+        <Shot photo={photo} w={96} h={88} />
+        <text x="110" y="30" fontSize="18" fill={INK} className={k.head}>
+          {what}
+        </text>
+        <text x="110" y="53" fontSize="16">
+          {shop}
+        </text>
+        <text x="110" y="76" fontSize="16">
+          {dollars(price)}
+        </text>
+      </g>
+    ))}
+    {[
+      ['Keep white shoes white', 'Baking soda, water and an', 'old toothbrush will do it.'],
+      ['Do white shoes suit me?', 'Yes. They go with nearly', 'everything you own.'],
+    ].map(([title, one, two], i) => (
+      <g key={title} transform={`translate(312 ${304 + i * 70})`}>
+        <text fontSize="17.5" className={k.head}>
+          {title}
+        </text>
+        <text y="21" fontSize="15.5" className={k.soft}>
+          {one}
+        </text>
+        <text y="40" fontSize="15.5" className={k.soft}>
+          {two}
+        </text>
+      </g>
+    ))}
   </>
 );
 
+const PHONE = 192;
+const FEED: { ad: Art; button: string }[] = [
+  { ad: 'five', button: 'Shop now' },
+  { ad: 'shoe', button: 'Shop now' },
+  { ad: 'stairs', button: 'Shop now' },
+];
+
 const Feed: React.FC<{ name: string }> = ({ name }) => (
   <>
-    <g className={k.dealt} style={delay(0)}>
-      <g transform="translate(66 10)">
-        <rect width="224" height="420" rx="26" fill={INK} />
-        <rect x="9" y="9" width="206" height="402" rx="18" fill={WHITE} />
-        <circle cx="36" cy="38" r="15" fill={GOLD} />
-        <text x="36" y="44" textAnchor="middle" fontSize="18" className={k.head}>
-          {Array.from(name)[0]?.toUpperCase()}
-        </text>
-        <Brand x={60} y={37} width={146} size={17} name={name} />
-        <text x="60" y="53" fontSize="13" className={k.soft}>
-          Ad
-        </text>
-        <g transform="translate(9 66)">
-          <AdArt ad="shoe" w={206} h={276} size={27} />
+    {FEED.map(({ ad, button }, i) => (
+      <g key={ad} transform={`translate(${i * 204} 10)`}>
+        <g className={k.dealt} style={delay(i * 0.12)}>
+          <rect width={PHONE} height="420" rx="26" fill={INK} />
+          <svg x="8" y="8" width={PHONE - 16} height="404">
+            <clipPath id={`ad-screen-${i}`}>
+              <rect width={PHONE - 16} height="404" rx="19" />
+            </clipPath>
+            <g clipPath={`url(#ad-screen-${i})`}>
+              <rect width={PHONE - 16} height="404" fill={WHITE} />
+              <circle cx="27" cy="29" r="14" fill={GOLD} />
+              <text x="27" y="35" textAnchor="middle" fontSize="16" className={k.head}>
+                {Array.from(name)[0]?.toUpperCase()}
+              </text>
+              <Brand x={49} y={28} width={118} size={15} name={name} />
+              <text x="49" y="43" fontSize="12" className={k.soft}>
+                Ad
+              </text>
+              <g transform="translate(0 56)">
+                <AdArt ad={ad} w={PHONE - 16} h={288} size={23} />
+              </g>
+              <Button x={12} y={353} w={PHONE - 40} h={40} label={button} gold={i === 1} />
+            </g>
+          </svg>
         </g>
-        <Button x={24} y={354} w={176} h={42} label="Shop now" />
       </g>
-    </g>
-    <g className={k.dealt} style={delay(0.15)}>
-      <g transform="translate(310 10)">
-        <rect width="224" height="420" rx="26" fill={INK} />
-        <rect x="9" y="9" width="206" height="402" rx="18" fill={WHITE} />
-        <path d="M24 24H108" stroke={INK} strokeWidth="4" />
-        <path d="M116 24H200" stroke={LINE} strokeWidth="4" />
-        <Shot photo="feetup" x={9} y={38} w={206} h={278} at="xMidYMax" />
-        <text x="24" y="343" fontSize="24" className={k.head}>
-          Feet up.
-        </text>
-        <Button x={24} y={354} w={176} h={42} label="Shop now" gold />
-      </g>
-    </g>
+    ))}
   </>
 );
 
 const Website: React.FC = () => (
   <>
     <rect y="10" width="600" height="420" fill={WHITE} />
-    <rect y="10" width="600" height="48" fill={INK} />
-    <text x="24" y="42" fontSize="23" fill={WHITE} className={k.head}>
+    <text x="20" y="46" fontSize="26" className={k.head}>
       The Morning News
     </text>
+    <text x="580" y="45" textAnchor="end" fontSize="16" className={k.plain}>
+      Food
+    </text>
+    <path d="M20 60H580" stroke={INK} strokeWidth="3" />
     <g className={k.dealt} style={delay(0.35)}>
-      <rect x="24" y="74" width="552" height="100" fill={GOLD} />
-      <Shoe x={100} y={124} h={128} white turn={28} />
-      <text x="190" y="134" fontSize="32" className={k.head}>
-        Fresh pair.
-      </text>
-      <Button x={428} y={102} w={128} h={44} label="Shop now" />
+      <svg x="20" y="74" width="560" height="92" viewBox="0 0 560 92">
+        <rect width="560" height="92" fill={GOLD} />
+        <Shoe x={78} y={50} h={136} white turn={28} />
+        <text x="168" y="57" fontSize="31" className={k.head}>
+          Fresh pair.
+        </text>
+        <Button x={418} y={25} w={126} h={42} label="Shop now" />
+      </svg>
     </g>
-    <text x="24" y="216" fontSize="28" className={k.head}>
+    <text x="20" y="206" fontSize="29" className={k.head}>
       Mangoes are back
     </text>
-    <Words x={24} y={242} widths={[330, 350, 310, 340]} />
-    <Shot photo="lata" x={24} y={314} w={168} h={116} />
-    <Words x={208} y={328} widths={[150, 166, 140, 160, 120]} />
+    <Shot photo="mango" x={20} y={222} w={176} h={208} />
+    <text fontSize="16" className={k.soft}>
+      {['The first boxes were', 'gone by noon. “People', 'queued from six,” says', 'Lata, who has sold', 'fruit here for years.', '', 'Her tip? Buy them firm', 'and wait two days.'].map((line, i) => (
+        <tspan key={i} x="210" y={236 + i * 23}>
+          {line}
+        </tspan>
+      ))}
+    </text>
     <g className={k.dealt} style={delay(0.6)}>
-      <g transform="translate(398 190)">
-        <AdArt ad="grass" w={178} h={240} size={23} />
+      <g transform="translate(396 180)">
+        <AdArt ad="grass" w={184} h={250} size={25} at="xMidYMin" />
       </g>
     </g>
   </>
@@ -187,8 +237,11 @@ export const TestScene: React.FC<SceneProps & { guess: Ad | null }> = ({ guess, 
       return (
         <g key={ad.id} transform={`translate(${i * 203} 10)`}>
           <g className={k.dealt} style={delay(i * 0.12)}>
-            <AdArt ad={ad.id} w={194} h={306} size={28} />
-            <rect width="194" height="306" fill={INK} className={s.fade} style={{ opacity: guess && !won ? 0.6 : 0 }} />
+            <AdArt ad={ad.id} w={194} h={306} size={30} at={ad.id === 'grass' ? 'xMidYMin' : undefined} />
+            <g className={s.drain}>
+              <rect width="194" height="306" fill="#808080" className={s.fade} style={{ opacity: guess && !won ? 1 : 0 }} />
+            </g>
+            <rect width="194" height="306" fill={INK} className={s.fade} style={{ opacity: guess && !won ? 0.45 : 0 }} />
             <rect y="306" width="194" height="114" fill={won ? GOLD : guess ? '#232422' : WHITE} className={k.tint} />
             {guess ? (
               <g className={k.number} style={delay(0.15 + i * 0.15)}>
@@ -227,8 +280,8 @@ export const TestScene: React.FC<SceneProps & { guess: Ad | null }> = ({ guess, 
 
 /* ---- Budget: the slider moves the money between the ads ---- */
 
-const TALL = 190;
-const BASE = 262;
+const TALL = 240;
+const BASE = 306;
 
 export const splitOf = (best: number): Record<Ad, number> => ({ grass: best, shoe: (BUDGET - best) / 2, offer: (BUDGET - best) / 2 });
 export const pairsFor = (best: number) => ADS.reduce((all, ad) => all + soldBy(ad, splitOf(best)[ad.id]), 0);
@@ -240,23 +293,25 @@ export const BudgetScene: React.FC<SceneProps & { best: number }> = ({ best, nam
       <rect y="10" width="600" height="420" fill={WHITE} />
       {ADS.map((ad, i) => {
         const money = split[ad.id];
+        const tall = Math.max(money, 15) / BUDGET;
         return (
           <g key={ad.id} transform={`translate(${i * 200} 0)`}>
-            {i > 0 && <path d="M0 30V332" stroke={LINE} strokeWidth="2" />}
-            <rect x="20" y={BASE - TALL} width="160" height={TALL} fill={ad.id === WINNER ? GOLD : INK} className={s.column2} style={{ transform: `scaleY(${Math.max(money, 6) / BUDGET})` }} />
+            {/* More of the photo shows as its money grows */}
+            <svg x="8" y={BASE - TALL} width="184" height={TALL}>
+              <g className={s.lift} style={{ transform: `translateY(${TALL * (1 - tall) * (ad.id === 'grass' ? 0.85 : 0.5)}px)` }}>
+                <Shot photo={photoOf(ad.id)} x={1} w={182} h={TALL} at={ad.id === 'grass' ? 'xMidYMin' : 'xMidYMid'} />
+              </g>
+              <rect x="-1" width="186" height={TALL} fill={MIST} className={s.lift} style={{ transform: `translateY(${-TALL * tall}px)` }} />
+            </svg>
             <g className={s.lift} style={{ transform: `translateY(${-(TALL * money) / BUDGET}px)` }}>
-              <text x="100" y={BASE - 11} textAnchor="middle" fontSize="27" className={k.head}>
+              <text x="100" y={BASE - 11} textAnchor="middle" fontSize="28" className={k.head}>
                 {dollars(money)}
               </text>
             </g>
-            <svg x="20" y={BASE + 10} width="62" height="62" viewBox="0 0 62 62">
-              <rect width="62" height="62" fill={ad.id === 'offer' ? INK : MIST} />
-              {ad.id === 'grass' ? <Shot photo="feetup" w={62} h={62} at="xMidYMin" /> : <Shoe x={31} y={31} h={58} />}
-            </svg>
-            <text x="92" y={BASE + 34} fontSize="17.5" className={k.head}>
+            <text x="10" y={BASE + 27} fontSize="17.5" className={k.head}>
               {ad.line}
             </text>
-            <text x="92" y={BASE + 59} fontSize="18" className={k.plain}>
+            <text x="190" y={BASE + 27} textAnchor="end" fontSize="17" className={k.plain}>
               {soldBy(ad, money)} pairs
             </text>
           </g>
@@ -296,7 +351,7 @@ export const RemindersScene: React.FC<SceneProps & { day: Day }> = ({ name, day,
           <rect x="236" y="10" width="364" height="356" fill={WHITE} />
           <Brand x={256} y={44} width={320} size={21} name={name} />
           <rect x="256" y="60" width="324" height="196" fill={GOLD} />
-          <Shoe x={418} y={158} h={190} white />
+          <Shoe x={418} y={158} h={216} white turn={14} />
           <text x="256" y="292" fontSize="25" className={k.head}>
             White sneakers
           </text>
@@ -314,38 +369,53 @@ export const RemindersScene: React.FC<SceneProps & { day: Day }> = ({ name, day,
       {day === 'two' && (
         <>
           <rect x="236" y="10" width="364" height="356" fill={WHITE} />
-          <text x="256" y="48" fontSize="25" className={k.head}>
-            Perfect masala chai
+          <Shot photo="chai" x={236} y={10} w={118} h={150} />
+          <text fontSize="25" className={k.head}>
+            <tspan x="372" y="48">
+              Perfect
+            </tspan>
+            <tspan x="372" y="74">
+              masala chai
+            </tspan>
           </text>
-          <Words x={256} y={72} widths={[310, 324, 280]} />
+          <text fontSize="16" className={k.soft}>
+            <tspan x="372" y="102">
+              Crush the ginger first.
+            </tspan>
+            <tspan x="372" y="123">
+              Then let it boil twice,
+            </tspan>
+            <tspan x="372" y="144">
+              and don’t rush it.
+            </tspan>
+          </text>
           <g className={k.dealt} style={delay(0.4)}>
-            <rect x="256" y="126" width="324" height="170" fill={GOLD} />
-            <Shoe x={504} y={208} h={160} white />
-            <Brand x={272} y={154} width={150} size={16} name={name} />
-            <text fontSize="28" className={k.head}>
-              <tspan x="272" y="190">
+            <rect x="236" y="168" width="364" height="198" fill={GOLD} />
+            <Shoe x={506} y={266} h={196} white />
+            <Brand x={256} y={200} width={160} size={17} name={name} />
+            <text fontSize="33" className={k.head}>
+              <tspan x="256" y="242">
                 Still
               </tspan>
-              <tspan x="272" y="217">
+              <tspan x="256" y="273">
                 thinking?
               </tspan>
             </text>
-            <Button x={272} y={236} w={134} h={42} label="Take a look" />
+            <Button x={256} y={300} w={144} h={46} label="Take a look" />
           </g>
-          <Words x={256} y={322} widths={[324, 290]} />
         </>
       )}
       {day === 'three' && (
         <>
-          <rect x="236" y="10" width="364" height="356" fill={GOLD} />
-          <Shoe x={440} y={150} h={270} white />
-          <Tick x={278} y={52} r={20} bg={INK} fg={WHITE} className={k.stamp} />
-          <text x="256" y="312" fontSize="42" className={k.head}>
+          <Shot photo="jeans" x={236} y={10} w={364} h={266} at="xMinYMid" />
+          <rect x="236" y="276" width="364" height="90" fill={GOLD} />
+          <text x="256" y="320" fontSize="36" className={k.head}>
             Sold
           </text>
-          <text x="257" y="342" fontSize="19" className={k.plain}>
+          <text x="257" y="348" fontSize="19" className={k.plain}>
             1 pair, {dollars(PRICE)}
           </text>
+          <Tick x={562} y={321} r={21} bg={INK} fg={WHITE} className={k.stamp} />
         </>
       )}
     </g>
@@ -376,14 +446,14 @@ const Page: React.FC<{ name: string; children: React.ReactNode }> = ({ name, chi
 
 const Sold: React.FC = () => (
   <>
-    <rect y="50" width="222" height="370" fill={GOLD} />
-    <text x="20" y="112" fontSize="50" className={`${k.head} ${k.number}`} style={delay(0.1)}>
+    <Shot photo="low" x={0} y={50} w={222} h={262} at="xMidYMax" />
+    <rect y="312" width="222" height="108" fill={GOLD} />
+    <text x="20" y="366" fontSize="50" className={`${k.head} ${k.number}`} style={delay(0.1)}>
       {dollars(PAIRS * PRICE)}
     </text>
-    <text x="21" y="140" fontSize="19" className={k.plain}>
+    <text x="21" y="394" fontSize="18" className={k.plain}>
       from {PAIRS} pairs
     </text>
-    <Shoe x={111} y={276} h={220} white />
     {WEEKS.map((pairs, i) => {
       const tall = pairs * 8;
       return (
@@ -407,10 +477,7 @@ const Spent: React.FC = () => (
       <g key={id} transform={`translate(0 ${50 + i * 123.4})`}>
         <g className={k.dealt} style={delay(0.1 + i * 0.12)}>
           {i > 0 && <path d="M0 0H600" stroke={LINE} strokeWidth="2" />}
-          <svg x="20" y="14" width="96" height="96" viewBox="0 0 96 96">
-            <rect width="96" height="96" fill={id === 'offer' ? INK : MIST} />
-            {id === 'grass' ? <Shot photo="feetup" w={96} h={96} at="xMidYMin" /> : <Shoe x={48} y={48} h={90} />}
-          </svg>
+          <Shot photo={photoOf(id)} x={20} y={14} w={96} h={96} at={id === 'grass' ? 'xMidYMin' : 'xMidYMid'} />
           <text x="134" y="54" fontSize="25" className={k.head}>
             {line}
           </text>
@@ -425,31 +492,24 @@ const Spent: React.FC = () => (
   </>
 );
 
-const NEXT: { verb: string; why: string; art: React.ReactNode }[] = [
-  { verb: 'Keep', why: 'It sells the most', art: <AdArt ad="grass" w={180} h={250} size={24} /> },
-  { verb: 'Stop', why: 'It sells the least', art: <AdArt ad="shoe" w={180} h={250} size={24} /> },
-  {
-    verb: 'Try',
-    why: 'A new one to test',
-    art: (
-      <>
-        <Shot photo="road" w={180} h={204} at="xMinYMid" />
-        <rect y="204" width="180" height="46" fill={INK} />
-        <text x="14" y="235" fontSize="24" fill={WHITE} className={k.head}>
-          Late?
-        </text>
-      </>
-    ),
-  },
+const NEXT: { verb: string; why: string; ad: Art }[] = [
+  { verb: 'Keep', why: 'It sells the most', ad: 'grass' },
+  { verb: 'Stop', why: 'It sells the least', ad: 'shoe' },
+  { verb: 'Try', why: 'A new one to test', ad: 'light' },
 ];
 
 const Next: React.FC = () => (
   <>
-    {NEXT.map(({ verb, why, art }, i) => (
+    {NEXT.map(({ verb, why, ad }, i) => (
       <g key={verb} transform={`translate(${18 + i * 192} 66)`}>
         <g className={k.dealt} style={delay(0.1 + i * 0.15)}>
-          {art}
-          {verb === 'Stop' && <rect width="180" height="250" fill={WHITE} opacity="0.65" />}
+          <AdArt ad={ad} w={180} h={250} size={26} at={ad === 'grass' ? 'xMidYMin' : undefined} />
+          {verb === 'Stop' && (
+            <>
+              <rect width="180" height="250" fill="#808080" className={s.drain} />
+              <rect width="180" height="250" fill={WHITE} opacity="0.5" />
+            </>
+          )}
           <text x="0" y="292" fontSize="33" className={k.head}>
             {verb}
           </text>
@@ -474,36 +534,22 @@ export const ResultsScene: React.FC<SceneProps & { report: Report }> = ({ name, 
 
 /* ---- What you get ---- */
 
+const SIZES: { ad: Art; x: number; y: number; w: number; h: number; size: number }[] = [
+  { ad: 'grass', x: 0, y: 10, w: 196, h: 420, size: 30 },
+  { ad: 'offer', x: 204, y: 10, w: 396, h: 134, size: 32 },
+  { ad: 'stairs', x: 204, y: 152, w: 194, h: 278, size: 25 },
+  { ad: 'shoe', x: 406, y: 152, w: 194, h: 278, size: 30 },
+];
+
 const EverySize: React.FC = () => (
   <>
-    <g className={k.dealt} style={delay(0)}>
-      <g transform="translate(0 10)">
-        <AdArt ad="grass" w={196} h={420} size={30} />
+    {SIZES.map(({ ad, x, y, w, h, size }, i) => (
+      <g key={ad} transform={`translate(${x} ${y})`}>
+        <g className={k.dealt} style={delay(i * 0.12)}>
+          <AdArt ad={ad} w={w} h={h} size={size} />
+        </g>
       </g>
-    </g>
-    <g className={k.dealt} style={delay(0.12)}>
-      <rect x="204" y="10" width="396" height="102" fill={GOLD} />
-      <Shoe x={278} y={61} h={128} white turn={28} />
-      <text x="366" y="72" fontSize="33" className={k.head}>
-        Fresh pair.
-      </text>
-    </g>
-    <g className={k.dealt} style={delay(0.24)}>
-      <g transform="translate(204 120)">
-        <AdArt ad="offer" w={194} h={310} size={30} />
-      </g>
-    </g>
-    <g className={k.dealt} style={delay(0.36)}>
-      <Shot photo="road" x={406} y={120} w={194} h={110} at="xMinYMid" />
-      <rect x="406" y="230" width="194" height="45" fill={WHITE} />
-      <text x="420" y="261" fontSize="24" className={k.head}>
-        Late?
-      </text>
-    </g>
-    <g className={k.dealt} style={delay(0.48)}>
-      <rect x="406" y="283" width="194" height="147" fill={WHITE} />
-      <Shoe x={503} y={356} h={142} />
-    </g>
+    ))}
   </>
 );
 

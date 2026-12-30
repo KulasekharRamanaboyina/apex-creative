@@ -1,24 +1,24 @@
 /* The performance marketing page's own movement. The shared type and entrances are in ../story/AppKit. */
 
 /* ---- Hero ---- */
-/* The ads cover the stage. On a tall, narrow one they stop early and the page's colour takes over. */
 .wall { position: absolute; inset: 0; z-index: 1; container-type: size; overflow: hidden; line-height: 1.1; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
 .wall[data-on='true'] { opacity: 1; visibility: visible; transition: opacity 0.4s ease, visibility 0s; }
 .wall[data-on='false'] * { animation: none; }
-.stage { display: block; width: 100%; height: min(100cqb, calc(100cqi / 0.92)); fill: #080908; }
-.stage[data-playing='false'] * { animation-play-state: paused; }
-.column { animation: slideIn 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay) backwards; }
-@keyframes slideIn { from { transform: translateY(var(--from)); } }
-.tile { cursor: pointer; }
-.dim { transition: opacity 0.45s; pointer-events: none; }
+/* Never so tall and narrow that the words beside the phone are cut off */
+.stage { position: absolute; bottom: 0; width: 100%; height: min(100cqb, calc(100cqi / 0.92)); fill: #080908; cursor: pointer; }
+.scroll { animation: scroll 0.7s cubic-bezier(0.6, 0, 0.15, 1); }
+@keyframes scroll { from { transform: translateY(404px); } }
+@media (prefers-reduced-motion: reduce) { .scroll { animation: none; } }
 /* Keeps the step links readable */
-.floor { --solid: 3.25rem; position: absolute; inset: auto 0 0; height: 7rem; pointer-events: none; background-image: linear-gradient(0deg, var(--ab-paper) var(--solid), transparent); }
+.floor { --solid: 3.25rem; position: absolute; inset: auto 0 0; height: 6rem; pointer-events: none; background-image: linear-gradient(0deg, #ffc900 var(--solid), rgb(255 201 0 / 0%)); }
 @media (max-width: 1023px) { .floor { --solid: 2.75rem; height: 4.5rem; } }
 
 /* ---- Budget and test ---- */
-.column2 { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1); }
 .lift { transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1); }
-.fade { transition: opacity 0.4s; }
+.fade { transition: opacity 0.4s; pointer-events: none; }
+/* Turns what's under it gold, or grey */
+.gild { mix-blend-mode: multiply; }
+.drain { mix-blend-mode: saturation; }
 
 /* ---- Results ---- */
 .grow { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 0.7s cubic-bezier(0.3, 0.9, 0.3, 1) var(--delay) backwards; }
