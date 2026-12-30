@@ -29,3 +29,9 @@
   from = "/services/online-reputation-management"
   to = "/services#growth"
   status = 301
+
+# Services we no longer offer
+[[redirects]]
+  from = "/services/email-marketing"
+  to = "/services#growth"
+  status = 301

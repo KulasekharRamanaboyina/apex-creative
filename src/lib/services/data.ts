@@ -49,9 +49,9 @@ export const SERVICE_PILLARS: {
     id: 'GROWTH',
     name: 'Growth marketing',
     short: 'Growth',
-    summary: 'Paid, organic and lifecycle channels, measured and improved over time.',
+    summary: 'Search, social and paid ads, measured and improved over time.',
     intro:
-      'Search, social, paid media and email run as one plan, with reporting that shows what each channel brings in and where the next budget should go.',
+      'Search, social and paid ads run as one plan, with reporting that shows what each channel brings in and where the next budget should go.',
   },
 ];
 
@@ -419,34 +419,6 @@ export const SERVICES_DATA: ServiceDetail[] = [
       { step: '03', name: 'Retouching & Color', desc: 'Cleaning dust, color matching to physical specs, and shadow blending.' }
     ],
     whyItMatters: 'High-end imagery builds consumer confidence and communicates craftsmanship.'
-  },
-
-  // 14. EMAIL MARKETING
-  {
-    slug: 'email-marketing',
-    title: 'Email Marketing',
-    category: 'GROWTH',
-    shortDescription: 'Lifecycle email automation, newsletter design, list segmentation, and retention campaigns.',
-    heroStatement: 'Building long-term customer relationships with editorial newsletter design and automated lifecycle sequences.',
-    capabilities: [
-      'Automated Welcome & Retention Sequences',
-      'Custom HTML/CSS Email Template Design',
-      'List Segmentation & Lifecycle Personalization',
-      'Deliverability & Domain Reputation Management',
-      'A/B Subject Line & Creative Testing'
-    ],
-    deliverables: [
-      'Responsive HTML Email Templates',
-      'Automated Workflow Logic Maps',
-      'Copywriting & Visual Content Kits',
-      'Engagement & Revenue Tracking Metrics'
-    ],
-    process: [
-      { step: '01', name: 'Sequence Mapping', desc: 'Designing trigger events for onboarding, win-back, and transactional emails.' },
-      { step: '02', name: 'Template Craft', desc: 'Designing mobile-responsive email layouts matching official brand fonts.' },
-      { step: '03', name: 'Automation & Testing', desc: 'Setting up ESP automation, testing inbox rendering, and optimizing send times.' }
-    ],
-    whyItMatters: 'Email is a direct owned communication line with your highest-value audience.'
   },
 
   // 16. ANALYTICS & REPORTING
