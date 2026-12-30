@@ -3,7 +3,8 @@
 
 .scene { font-family: var(--font-inter), Inter, sans-serif; }
 .board { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #080908; }
-.board[data-playing='false'] * { animation-play-state: paused !important; }
+/* Paused: skip to the finished picture, so a step opened while paused isn't left empty */
+.board[data-playing='false'] * { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 .head,
 .button text { font-family: var(--font-montserrat), Montserrat, sans-serif; font-weight: 900; letter-spacing: -0.045em; }
 .plain { font-weight: 500; }

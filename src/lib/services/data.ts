@@ -117,28 +117,28 @@ export const SERVICES_DATA: ServiceDetail[] = [
     slug: 'social-media-marketing',
     title: 'Social Media Marketing',
     category: 'GROWTH',
-    shortDescription: 'Strategic content architecture, visual feed design, community engagement, and influencer partnerships.',
-    heroStatement: 'Building social media presence through editorial visual craft and disciplined campaign scheduling.',
+    shortDescription: 'Social media posts planned, made and shared for you, with every comment answered.',
+    heroStatement: 'A page people want to follow, with posts that bring them in.',
     capabilities: [
-      'Social Visual Language & Feed Design',
-      'Editorial Content Calendar Architecture',
-      'Channel-Specific Motion Graphics & Reels',
-      'Community Engagement Frameworks',
-      'Social Campaign Strategy & Execution',
-      'Influencer & Creator Partnerships'
+      'Monthly Post Planning',
+      'One Clear Look for Your Page',
+      'Photos, Short Videos & Stories',
+      'Posting at the Right Time',
+      'Replies to Comments & Messages',
+      'Working with Local Creators'
     ],
     deliverables: [
-      'Monthly Visual Content Libraries',
-      'Custom Motion Reels & Short-Form Video',
-      'Copywriting & Hashtag Taxonomies',
-      'Performance Analytics Reports'
+      'A Month of Posts, Ready to Go',
+      'Photos & Videos for Each Place You Post',
+      'Comments Answered in Your Voice',
+      'Clear Monthly Report'
     ],
     process: [
-      { step: '01', name: 'Channel Blueprint', desc: 'Defining channel-specific visual tone, posting rhythms, and pillar topics.' },
-      { step: '02', name: 'Content Production', desc: 'Creating high-production short-form video, motion cards, and carousels.' },
-      { step: '03', name: 'Execution & Iteration', desc: 'Deploying content, analyzing engagement signals, and refining creative.' }
+      { step: '01', name: 'Plan', desc: 'We learn about your customers and plan the month with you.' },
+      { step: '02', name: 'Make', desc: 'We shoot, design and write the posts. You see everything before it goes out.' },
+      { step: '03', name: 'Post & Reply', desc: 'We post, answer comments and do more of what people like.' }
     ],
-    whyItMatters: 'Social channels are the daily front door of modern brands; visual craft builds lasting trust.'
+    whyItMatters: 'Many people look at your page before they visit or buy. It should make them want to.'
   },
 
   // 4. PERFORMANCE MARKETING (covers digital advertising and lead generation too)
