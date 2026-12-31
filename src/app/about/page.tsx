@@ -7,6 +7,7 @@ export const metadata = constructMetadata({
   title: 'About',
   description:
     'APEX CREATIVE is a design and digital marketing agency founded in 2026: brand strategy, creative craft, websites and growth marketing under one senior team.',
+  canonicalUrl: '/about',
 });
 
 
