@@ -1,20 +1,27 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RollingTextPreloader } from './RollingTextPreloader';
 import { TileTransition } from './TileTransition';
 import { markPreloaderDone } from '@/lib/preloader';
 
-export const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [isLoading, setIsLoading] = useState(true);
+/** Pages that open straight away, without the logo splash. */
+const NO_SPLASH = ['/services'];
 
-  // Initial splash: plays on every full page load / reload (~1.5s).
+export const PageTransition: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const pathname = usePathname();
+  const [isLoading, setIsLoading] = useState(() => !NO_SPLASH.includes(pathname.replace(/\/+$/, '')));
+
+  // With no splash to wait for, let page intros start right away.
+  useEffect(() => {
+    if (!isLoading) markPreloaderDone();
+  }, [isLoading]);
+
+  // Initial splash: plays on full page loads / reloads (~1.5s), except on NO_SPLASH pages.
   // RollingTextPreloader calls this when its GSAP timeline completes.
-  const finishSplash = () => {
-    setIsLoading(false);
-    markPreloaderDone();
-  };
+  const finishSplash = () => setIsLoading(false);
 
   return (
     <>
