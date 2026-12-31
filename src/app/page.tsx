@@ -6,7 +6,8 @@ import { ServiceProcess } from '@/components/services/ServicesSections';
 import { constructMetadata } from '@/lib/seo/metadata';
 
 export const metadata = constructMetadata({
-  description: 'APEX CREATIVE is a new creative design and digital marketing agency combining strategy, craft, design, and digital growth.'
+  description: 'APEX CREATIVE is a new creative design and digital marketing agency combining strategy, craft, design, and digital growth.',
+  canonicalUrl: '/',
 });
 
 /** The five stages from the Approach page, in short. */

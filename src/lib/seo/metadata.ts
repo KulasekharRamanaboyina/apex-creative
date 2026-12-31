@@ -18,6 +18,7 @@ export function constructMetadata({
   title?: string;
   description?: string;
   image?: string;
+  /** The page's own path, e.g. '/about'. Left out, the page gets no canonical. */
   canonicalUrl?: string;
   noIndex?: boolean;
 } = {}): Metadata {
@@ -41,13 +42,11 @@ export function constructMetadata({
     creator: 'APEX CREATIVE',
     publisher: 'APEX CREATIVE',
     metadataBase: new URL(SITE_CONFIG.url),
-    alternates: {
-      canonical: canonicalUrl || '/',
-    },
+    alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
     openGraph: {
       title: pageTitle,
       description,
-      url: canonicalUrl || '/',
+      url: canonicalUrl,
       siteName: SITE_CONFIG.name,
       images: [
         {

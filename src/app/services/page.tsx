@@ -7,6 +7,7 @@ export const metadata = constructMetadata({
   title: 'Services',
   description:
     'Explore APEX CREATIVE services across brand strategy, creative craft, websites and growth marketing, all delivered by one senior team.',
+  canonicalUrl: '/services',
 });
 
 /** Starting points that pair services for common goals. */

@@ -6,6 +6,7 @@ export const metadata = constructMetadata({
   title: 'Insights',
   description:
     'Articles on brand identity, visual design science, performance marketing, and digital web architecture by APEX CREATIVE.',
+  canonicalUrl: '/insights',
 });
 
 export default function InsightsOverviewPage() {
